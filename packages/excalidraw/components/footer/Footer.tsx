@@ -34,8 +34,8 @@ const Footer = ({
             appState.zenModeEnabled,
         })}
       >
-        <Stack.Col gap={2}>
-          <Section heading="canvasActions">
+        <Section heading="canvasActions">
+          <Stack.Row gap={2} align="center">
             <ZoomActions
               renderAction={actionManager.renderAction}
               zoom={appState.zoom}
@@ -50,10 +50,12 @@ const Footer = ({
                 })}
               />
             )}
-          </Section>
-        </Stack.Col>
+          </Stack.Row>
+        </Section>
       </div>
-      <FooterCenterTunnel.Out />
+      <div className="footer-center">
+        <FooterCenterTunnel.Out />
+      </div>
       <div
         className={clsx("layer-ui__wrapper__footer-right zen-mode-transition", {
           "transition-right": appState.zenModeEnabled,
