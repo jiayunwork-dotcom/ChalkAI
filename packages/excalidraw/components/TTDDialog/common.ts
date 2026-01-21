@@ -1,18 +1,18 @@
 import { DEFAULT_EXPORT_PADDING, EDITOR_LS_KEYS } from "@excalidraw/common";
 
 import type {
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
   Theme,
 } from "@excalidraw/element/types";
 
 import { EditorLocalStorage } from "../../data/EditorLocalStorage";
 import {
-  convertToExcalidrawElements,
+  convertToChalkAIElements,
   exportToCanvas,
   THEME,
 } from "../../index";
 
-import type { MermaidToExcalidrawLibProps } from "./types";
+import type { MermaidToChalkAILibProps } from "./types";
 
 import type { AppClassProperties, BinaryFiles } from "../../types";
 
@@ -39,18 +39,18 @@ export const resetPreview = ({
 
 export const convertMermaidToExcalidraw = async ({
   canvasRef,
-  mermaidToExcalidrawLib,
+  mermaidToChalkAILib,
   mermaidDefinition,
   setError,
   data,
   theme,
 }: {
   canvasRef: React.RefObject<HTMLDivElement | null>;
-  mermaidToExcalidrawLib: MermaidToExcalidrawLibProps;
+  mermaidToChalkAILib: MermaidToChalkAILibProps;
   mermaidDefinition: string;
   setError: (error: Error | null) => void;
   data: React.MutableRefObject<{
-    elements: readonly NonDeletedExcalidrawElement[];
+    elements: readonly NonDeletedChalkAIElement[];
     files: BinaryFiles | null;
   }>;
   theme: Theme;
@@ -69,7 +69,7 @@ export const convertMermaidToExcalidraw = async ({
 
   let ret;
   try {
-    const api = await mermaidToExcalidrawLib.api;
+    const api = await mermaidToChalkAILib.api;
 
     try {
       try {
@@ -87,7 +87,7 @@ export const convertMermaidToExcalidraw = async ({
     setError(null);
 
     data.current = {
-      elements: convertToExcalidrawElements(elements, {
+      elements: convertToChalkAIElements(elements, {
         regenerateIds: true,
       }),
       files,
@@ -133,7 +133,7 @@ export const insertToEditor = ({
 }: {
   app: AppClassProperties;
   data: React.MutableRefObject<{
-    elements: readonly NonDeletedExcalidrawElement[];
+    elements: readonly NonDeletedChalkAIElement[];
     files: BinaryFiles | null;
   }>;
   text?: string;

@@ -3,6 +3,9 @@
     --padding: 0;
     box-sizing: border-box;
     background-color: var(--island-bg-color);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: var(--shadow-island);
     border-radius: var(--border-radius-lg);
     padding: calc(var(--padding) * var(--space-factor));

@@ -8,7 +8,7 @@ import {
 } from "@excalidraw/common";
 
 import type { ValueOf } from "@excalidraw/common/utility-types";
-import type { ExcalidrawElement, FileId } from "@excalidraw/element/types";
+import type { ChalkAIElement, FileId } from "@excalidraw/element/types";
 
 import { cleanAppStateForExport } from "../appState";
 
@@ -18,7 +18,7 @@ import { decodeSvgBase64Payload } from "../scene/export";
 
 import { base64ToString, stringToBase64, toByteString } from "./encode";
 import { nativeFileSystemSupported } from "./filesystem";
-import { isValidExcalidrawData, isValidLibrary } from "./json";
+import { isValidChalkAIData, isValidLibrary } from "./json";
 import {
   restoreAppState,
   restoreElements,
@@ -138,7 +138,7 @@ export const loadSceneOrLibraryFromBlob = async (
   blob: Blob | File,
   /** @see restore.localAppState */
   localAppState: AppState | null,
-  localElements: readonly ExcalidrawElement[] | null,
+  localElements: readonly ChalkAIElement[] | null,
   /** FileSystemHandle. Defaults to `blob.handle` if defined, otherwise null. */
   fileHandle?: FileSystemHandle | null,
 ) => {
@@ -156,7 +156,7 @@ export const loadSceneOrLibraryFromBlob = async (
       }
       throw error;
     }
-    if (isValidExcalidrawData(data)) {
+    if (isValidChalkAIData(data)) {
       return {
         type: MIME_TYPES.excalidraw,
         data: {
@@ -197,7 +197,7 @@ export const loadFromBlob = async (
   blob: Blob,
   /** @see restore.localAppState */
   localAppState: AppState | null,
-  localElements: readonly ExcalidrawElement[] | null,
+  localElements: readonly ChalkAIElement[] | null,
   /** FileSystemHandle. Defaults to `blob.handle` if defined, otherwise null. */
   fileHandle?: FileSystemHandle | null,
 ) => {

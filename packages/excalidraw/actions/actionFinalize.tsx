@@ -29,8 +29,8 @@ import { CaptureUpdateAction } from "@excalidraw/element";
 
 import type { GlobalPoint, LocalPoint } from "@excalidraw/math";
 import type {
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
   NonDeleted,
   PointsPositionUpdates,
 } from "@excalidraw/element/types";
@@ -188,7 +188,7 @@ export const actionFinalize = register<FormData>({
       focusContainer();
     }
 
-    let element: NonDeleted<ExcalidrawElement> | null = null;
+    let element: NonDeleted<ChalkAIElement> | null = null;
     if (appState.multiElement) {
       element = appState.multiElement;
     } else if (
@@ -199,7 +199,7 @@ export const actionFinalize = register<FormData>({
     } else if (Object.keys(appState.selectedElementIds).length === 1) {
       const candidate = elementsMap.get(
         Object.keys(appState.selectedElementIds)[0],
-      ) as NonDeleted<ExcalidrawLinearElement> | undefined;
+      ) as NonDeleted<ChalkAILinearElement> | undefined;
       if (candidate) {
         element = candidate;
       }

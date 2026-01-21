@@ -1,5 +1,5 @@
 import {
-  Excalidraw,
+  ChalkAI,
   LiveCollaborationTrigger,
   TTDDialogTrigger,
   CaptureUpdateAction,
@@ -61,18 +61,18 @@ import {
   useHandleLibrary,
 } from "@excalidraw/excalidraw/data/library";
 
-import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
+import type { RemoteChalkAIElement } from "@excalidraw/excalidraw/data/reconcile";
 import type { RestoredDataState } from "@excalidraw/excalidraw/data/restore";
 import type {
   FileId,
-  NonDeletedExcalidrawElement,
-  OrderedExcalidrawElement,
+  NonDeletedChalkAIElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 import type {
   AppState,
-  ExcalidrawImperativeAPI,
+  ChalkAIImperativeAPI,
   BinaryFiles,
-  ExcalidrawInitialDataState,
+  ChalkAIInitialDataState,
   UIAppState,
 } from "@excalidraw/excalidraw/types";
 import type { ResolutionType } from "@excalidraw/common/utility-types";
@@ -88,7 +88,7 @@ import {
 } from "./app-jotai";
 import {
   FIREBASE_STORAGE_PREFIXES,
-  isExcalidrawPlusSignedUser,
+  isChalkAIPlusSignedUser,
   STORAGE_KEYS,
   SYNC_BROWSER_TABS_TIMEOUT,
 } from "./app_constants";
@@ -101,9 +101,9 @@ import { AppFooter } from "./components/AppFooter";
 import { AppMainMenu } from "./components/AppMainMenu";
 import { AppWelcomeScreen } from "./components/AppWelcomeScreen";
 import {
-  ExportToExcalidrawPlus,
-  exportToExcalidrawPlus,
-} from "./components/ExportToExcalidrawPlus";
+  ExportToChalkAIPlus,
+  exportToChalkAIPlus,
+} from "./components/ExportToChalkAIPlus";
 import { TopErrorBoundary } from "./components/TopErrorBoundary";
 
 import {
@@ -138,11 +138,11 @@ import DebugCanvas, {
   loadSavedDebugState,
 } from "./components/DebugCanvas";
 import { AIComponents } from "./components/AI";
-import { ExcalidrawPlusIframeExport } from "./ExcalidrawPlusIframeExport";
+import { ChalkAIPlusIframeExport } from "./ChalkAIPlusIframeExport";
 
 import "./index.scss";
 
-import { ExcalidrawPlusPromoBanner } from "./components/ExcalidrawPlusPromoBanner";
+import { ChalkAIPlusPromoBanner } from "./components/ChalkAIPlusPromoBanner";
 import { AppSidebar } from "./components/AppSidebar";
 
 import type { CollabAPI } from "./collab/Collab";
@@ -212,9 +212,9 @@ const shareableLinkConfirmDialog = {
 
 const initializeScene = async (opts: {
   collabAPI: CollabAPI | null;
-  excalidrawAPI: ExcalidrawImperativeAPI;
+  excalidrawAPI: ChalkAIImperativeAPI;
 }): Promise<
-  { scene: ExcalidrawInitialDataState | null } & (
+  { scene: ChalkAIInitialDataState | null } & (
     | { isExternalScene: true; id: string; key: string }
     | { isExternalScene: false; id?: null; key?: null }
   )
@@ -347,7 +347,7 @@ const initializeScene = async (opts: {
         },
         elements: reconcileElements(
           scene?.elements || [],
-          excalidrawAPI.getSceneElementsIncludingDeleted() as RemoteExcalidrawElement[],
+          excalidrawAPI.getSceneElementsIncludingDeleted() as RemoteChalkAIElement[],
           excalidrawAPI.getAppState(),
         ),
       },
@@ -368,7 +368,7 @@ const initializeScene = async (opts: {
   return { scene: null, isExternalScene: false };
 };
 
-const ExcalidrawWrapper = () => {
+const ChalkAIWrapper = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const isCollabDisabled = isRunningInIframe();
 
@@ -382,11 +382,11 @@ const ExcalidrawWrapper = () => {
   // ---------------------------------------------------------------------------
 
   const initialStatePromiseRef = useRef<{
-    promise: ResolvablePromise<ExcalidrawInitialDataState | null>;
+    promise: ResolvablePromise<ChalkAIInitialDataState | null>;
   }>({ promise: null! });
   if (!initialStatePromiseRef.current.promise) {
     initialStatePromiseRef.current.promise =
-      resolvablePromise<ExcalidrawInitialDataState | null>();
+      resolvablePromise<ChalkAIInitialDataState | null>();
   }
 
   const debugCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -400,7 +400,7 @@ const ExcalidrawWrapper = () => {
   }, []);
 
   const [excalidrawAPI, excalidrawRefCallback] =
-    useCallbackRefState<ExcalidrawImperativeAPI>();
+    useCallbackRefState<ChalkAIImperativeAPI>();
 
   const [, setShareDialogState] = useAtom(shareDialogStateAtom);
   const [collabAPI] = useAtom(collabAPIAtom);
@@ -656,7 +656,7 @@ const ExcalidrawWrapper = () => {
   }, [excalidrawAPI]);
 
   const onChange = (
-    elements: readonly OrderedExcalidrawElement[],
+    elements: readonly OrderedChalkAIElement[],
     appState: AppState,
     files: BinaryFiles,
   ) => {
@@ -712,7 +712,7 @@ const ExcalidrawWrapper = () => {
   );
 
   const onExportToBackend = async (
-    exportedElements: readonly NonDeletedExcalidrawElement[],
+    exportedElements: readonly NonDeletedChalkAIElement[],
     appState: Partial<AppState>,
     files: BinaryFiles,
   ) => {
@@ -752,7 +752,7 @@ const ExcalidrawWrapper = () => {
   };
 
   const renderCustomStats = (
-    elements: readonly NonDeletedExcalidrawElement[],
+    elements: readonly NonDeletedChalkAIElement[],
     appState: UIAppState,
   ) => {
     return (
@@ -792,8 +792,8 @@ const ExcalidrawWrapper = () => {
     );
   }
 
-  const ExcalidrawPlusCommand = {
-    label: "Excalidraw+",
+  const ChalkAIPlusCommand = {
+    label: "ChalkAI+",
     category: DEFAULT_CATEGORIES.links,
     predicate: true,
     icon: <div style={{ width: 14 }}>{ExcalLogo}</div>,
@@ -807,7 +807,7 @@ const ExcalidrawWrapper = () => {
       );
     },
   };
-  const ExcalidrawPlusAppCommand = {
+  const ChalkAIPlusAppCommand = {
     label: "Sign up",
     category: DEFAULT_CATEGORIES.links,
     predicate: true,
@@ -838,7 +838,7 @@ const ExcalidrawWrapper = () => {
         "is-collaborating": isCollaborating,
       })}
     >
-      <Excalidraw
+      <ChalkAI
         excalidrawAPI={excalidrawRefCallback}
         onChange={onChange}
         initialData={initialStatePromiseRef.current.promise}
@@ -852,7 +852,7 @@ const ExcalidrawWrapper = () => {
               renderCustomUI: excalidrawAPI
                 ? (elements, appState, files) => {
                     return (
-                      <ExportToExcalidrawPlus
+                      <ExportToChalkAIPlus
                         elements={elements}
                         appState={appState}
                         files={files}
@@ -890,8 +890,8 @@ const ExcalidrawWrapper = () => {
           return (
             <div className="excalidraw-ui-top-right">
               {excalidrawAPI?.getEditorInterface().formFactor === "desktop" && (
-                <ExcalidrawPlusPromoBanner
-                  isSignedIn={isExcalidrawPlusSignedUser}
+                <ChalkAIPlusPromoBanner
+                  isSignedIn={isChalkAIPlusSignedUser}
                 />
               )}
 
@@ -933,7 +933,7 @@ const ExcalidrawWrapper = () => {
               title={t("overwriteConfirm.action.excalidrawPlus.title")}
               actionLabel={t("overwriteConfirm.action.excalidrawPlus.button")}
               onClick={() => {
-                exportToExcalidrawPlus(
+                exportToChalkAIPlus(
                   excalidrawAPI.getSceneElements(),
                   excalidrawAPI.getAppState(),
                   excalidrawAPI.getFiles(),
@@ -1133,14 +1133,14 @@ const ExcalidrawWrapper = () => {
                 );
               },
             },
-            ...(isExcalidrawPlusSignedUser
+            ...(isChalkAIPlusSignedUser
               ? [
                   {
-                    ...ExcalidrawPlusAppCommand,
-                    label: "Sign in / Go to Excalidraw+",
+                    ...ChalkAIPlusAppCommand,
+                    label: "Sign in / Go to ChalkAI+",
                   },
                 ]
-              : [ExcalidrawPlusCommand, ExcalidrawPlusAppCommand]),
+              : [ChalkAIPlusCommand, ChalkAIPlusAppCommand]),
 
             {
               label: t("overwriteConfirm.action.excalidrawPlus.button"),
@@ -1150,7 +1150,7 @@ const ExcalidrawWrapper = () => {
               keywords: ["plus", "export", "save", "backup"],
               perform: () => {
                 if (excalidrawAPI) {
-                  exportToExcalidrawPlus(
+                  exportToChalkAIPlus(
                     excalidrawAPI.getSceneElements(),
                     excalidrawAPI.getAppState(),
                     excalidrawAPI.getFiles(),
@@ -1191,25 +1191,25 @@ const ExcalidrawWrapper = () => {
             ref={debugCanvasRef}
           />
         )}
-      </Excalidraw>
+      </ChalkAI>
     </div>
   );
 };
 
-const ExcalidrawApp = () => {
+const ChalkAIApp = () => {
   const isCloudExportWindow =
     window.location.pathname === "/excalidraw-plus-export";
   if (isCloudExportWindow) {
-    return <ExcalidrawPlusIframeExport />;
+    return <ChalkAIPlusIframeExport />;
   }
 
   return (
     <TopErrorBoundary>
       <Provider store={appJotaiStore}>
-        <ExcalidrawWrapper />
+        <ChalkAIWrapper />
       </Provider>
     </TopErrorBoundary>
   );
 };
 
-export default ExcalidrawApp;
+export default ChalkAIApp;

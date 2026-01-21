@@ -7,7 +7,7 @@ import {
   getLinkIdAndTypeFromSelection,
 } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
 
@@ -29,7 +29,7 @@ const ElementLinkDialog = ({
   scene,
   generateLinkForSelection = defaultGetElementLinkFromSelection,
 }: {
-  sourceElementId: ExcalidrawElement["id"];
+  sourceElementId: ChalkAIElement["id"];
   appState: UIAppState;
   scene: Scene;
   onClose?: () => void;

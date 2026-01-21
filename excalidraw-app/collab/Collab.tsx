@@ -32,19 +32,19 @@ import { PureComponent } from "react";
 import { bumpElementVersions } from "@excalidraw/excalidraw/data/restore";
 
 import type {
-  ReconciledExcalidrawElement,
-  RemoteExcalidrawElement,
+  ReconciledChalkAIElement,
+  RemoteChalkAIElement,
 } from "@excalidraw/excalidraw/data/reconcile";
 import type { ImportedDataState } from "@excalidraw/excalidraw/data/types";
 import type {
-  ExcalidrawElement,
+  ChalkAIElement,
   FileId,
-  InitializedExcalidrawImageElement,
-  OrderedExcalidrawElement,
+  InitializedChalkAIImageElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 import type {
   BinaryFileData,
-  ExcalidrawImperativeAPI,
+  ChalkAIImperativeAPI,
   SocketId,
   Collaborator,
   Gesture,
@@ -91,7 +91,7 @@ import Portal from "./Portal";
 
 import type {
   SocketUpdateDataSource,
-  SyncableExcalidrawElement,
+  SyncableChalkAIElement,
 } from "../data";
 
 export const collabAPIAtom = atom<CollabAPI | null>(null);
@@ -125,7 +125,7 @@ export interface CollabAPI {
 }
 
 interface CollabProps {
-  excalidrawAPI: ExcalidrawImperativeAPI;
+  excalidrawAPI: ChalkAIImperativeAPI;
 }
 
 class Collab extends PureComponent<CollabProps, CollabState> {
@@ -311,7 +311,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   });
 
   saveCollabRoomToFirebase = async (
-    syncableElements: readonly SyncableExcalidrawElement[],
+    syncableElements: readonly SyncableChalkAIElement[],
   ) => {
     syncableElements = cloneJSON(syncableElements);
     try {
@@ -416,7 +416,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   };
 
   private fetchImageFilesFromFirebase = async (opts: {
-    elements: readonly ExcalidrawElement[];
+    elements: readonly ChalkAIElement[];
     /**
      * Indicates whether to fetch files that are errored or pending and older
      * than 10 seconds.
@@ -438,7 +438,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
             : element.status === "saved")
         );
       })
-      .map((element) => (element as InitializedExcalidrawImageElement).fileId);
+      .map((element) => (element as InitializedChalkAIImageElement).fileId);
 
     return await this.fileManager.getFiles(unfetchedImages);
   };
@@ -496,7 +496,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
 
     // TODO: `ImportedDataState` type here seems abused
     const scenePromise = resolvablePromise<
-      | (ImportedDataState & { elements: readonly OrderedExcalidrawElement[] })
+      | (ImportedDataState & { elements: readonly OrderedChalkAIElement[] })
       | null
     >();
 
@@ -583,7 +583,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
             if (!this.portal.socketInitialized) {
               this.initializeRoom({ fetchScene: false });
               const remoteElements = toBrandedType<
-                readonly RemoteExcalidrawElement[]
+                readonly RemoteChalkAIElement[]
               >(decryptedData.payload.elements);
               const reconciledElements =
                 this._reconcileElements(remoteElements);
@@ -599,7 +599,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
           case WS_SUBTYPES.UPDATE:
             this.handleRemoteSceneUpdate(
               this._reconcileElements(
-                toBrandedType<readonly RemoteExcalidrawElement[]>(
+                toBrandedType<readonly RemoteChalkAIElement[]>(
                   decryptedData.payload.elements,
                 ),
               ),
@@ -751,8 +751,8 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   };
 
   private _reconcileElements = (
-    remoteElements: readonly RemoteExcalidrawElement[],
-  ): ReconciledExcalidrawElement[] => {
+    remoteElements: readonly RemoteChalkAIElement[],
+  ): ReconciledChalkAIElement[] => {
     const appState = this.excalidrawAPI.getAppState();
 
     const existingElements = this.getSceneElementsIncludingDeleted();
@@ -800,7 +800,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   }, LOAD_IMAGES_TIMEOUT);
 
   private handleRemoteSceneUpdate = (
-    elements: ReconciledExcalidrawElement[],
+    elements: ReconciledChalkAIElement[],
   ) => {
     this.excalidrawAPI.updateScene({
       elements,
@@ -939,7 +939,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     this.portal.broadcastIdleChange(userState);
   };
 
-  broadcastElements = (elements: readonly OrderedExcalidrawElement[]) => {
+  broadcastElements = (elements: readonly OrderedChalkAIElement[]) => {
     if (
       getSceneVersion(elements) >
       this.getLastBroadcastedOrReceivedSceneVersion()
@@ -950,7 +950,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     }
   };
 
-  syncElements = (elements: readonly OrderedExcalidrawElement[]) => {
+  syncElements = (elements: readonly OrderedChalkAIElement[]) => {
     this.broadcastElements(elements);
     this.queueSaveToFirebase();
   };

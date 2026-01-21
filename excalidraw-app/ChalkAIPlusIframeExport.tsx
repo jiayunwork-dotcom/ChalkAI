@@ -1,10 +1,10 @@
 import { base64urlToString } from "@excalidraw/excalidraw/data/encode";
-import { ExcalidrawError } from "@excalidraw/excalidraw/errors";
+import { ChalkAIError } from "@excalidraw/excalidraw/errors";
 import { useLayoutEffect, useRef } from "react";
 
 import type {
   FileId,
-  OrderedExcalidrawElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 import type { AppState, BinaryFileData } from "@excalidraw/excalidraw/types";
 
@@ -31,7 +31,7 @@ type MESSAGE_READY = { type: "READY" };
 type MESSAGE_ERROR = { type: "ERROR"; message: string };
 type MESSAGE_SCENE_DATA = {
   type: "SCENE_DATA";
-  elements: OrderedExcalidrawElement[];
+  elements: OrderedChalkAIElement[];
   appState: Pick<AppState, "viewBackgroundColor">;
   files: { loadedFiles: BinaryFileData[]; erroredFiles: Map<FileId, true> };
 };
@@ -47,16 +47,16 @@ const parseSceneData = async ({
   rawAppStateString: string | null;
 }): Promise<MESSAGE_SCENE_DATA> => {
   if (!rawElementsString || !rawAppStateString) {
-    throw new ExcalidrawError("Elements or appstate is missing.");
+    throw new ChalkAIError("Elements or appstate is missing.");
   }
 
   try {
     const elements = JSON.parse(
       rawElementsString,
-    ) as OrderedExcalidrawElement[];
+    ) as OrderedChalkAIElement[];
 
     if (!elements.length) {
-      throw new ExcalidrawError("Scene is empty, nothing to export.");
+      throw new ChalkAIError("Scene is empty, nothing to export.");
     }
 
     const appState = JSON.parse(rawAppStateString) as Pick<
@@ -80,9 +80,9 @@ const parseSceneData = async ({
       files,
     };
   } catch (error: any) {
-    throw error instanceof ExcalidrawError
+    throw error instanceof ChalkAIError
       ? error
-      : new ExcalidrawError("Failed to parse scene data.");
+      : new ChalkAIError("Failed to parse scene data.");
   }
 };
 
@@ -95,13 +95,13 @@ const verifyJWT = async ({
 }) => {
   try {
     if (!publicKey) {
-      throw new ExcalidrawError("Public key is undefined");
+      throw new ChalkAIError("Public key is undefined");
     }
 
     const [header, payload, signature] = token.split(".");
 
     if (!header || !payload || !signature) {
-      throw new ExcalidrawError("Invalid JWT format");
+      throw new ChalkAIError("Invalid JWT format");
     }
 
     // JWT is using Base64URL encoding
@@ -150,18 +150,18 @@ const verifyJWT = async ({
   }
 };
 
-export const ExcalidrawPlusIframeExport = () => {
+export const ChalkAIPlusIframeExport = () => {
   const readyRef = useRef(false);
 
   useLayoutEffect(() => {
     const handleMessage = async (event: MessageEvent<MESSAGE_FROM_PLUS>) => {
       if (event.origin !== EXCALIDRAW_PLUS_ORIGIN) {
-        throw new ExcalidrawError("Invalid origin");
+        throw new ChalkAIError("Invalid origin");
       }
 
       if (event.data.type === EVENT_REQUEST_SCENE) {
         if (!event.data.jwt) {
-          throw new ExcalidrawError("JWT is missing");
+          throw new ChalkAIError("JWT is missing");
         }
 
         try {
@@ -172,7 +172,7 @@ export const ExcalidrawPlusIframeExport = () => {
             });
           } catch (error: any) {
             console.error(`Failed to verify JWT: ${error.message}`);
-            throw new ExcalidrawError("Failed to verify JWT");
+            throw new ChalkAIError("Failed to verify JWT");
           }
 
           const parsedSceneData: MESSAGE_SCENE_DATA = await parseSceneData({
@@ -191,7 +191,7 @@ export const ExcalidrawPlusIframeExport = () => {
           const responseData: MESSAGE_ERROR = {
             type: "ERROR",
             message:
-              error instanceof ExcalidrawError
+              error instanceof ChalkAIError
                 ? error.message
                 : "Failed to export scene data",
           };

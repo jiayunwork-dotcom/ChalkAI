@@ -7,14 +7,14 @@ import {
   STROKE_WIDTH,
 } from "@excalidraw/common";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import { API } from "../tests/helpers/api";
 import { UI } from "../tests/helpers/ui";
 import { render } from "../tests/test-utils";
 
 describe("element locking", () => {
   beforeEach(async () => {
-    await render(<Excalidraw />);
+    await render(<ChalkAI />);
   });
 
   describe("properties when tool selected", () => {

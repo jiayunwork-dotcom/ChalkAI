@@ -1,11 +1,11 @@
 import React from "react";
 
-import { Excalidraw } from "../..";
+import { ChalkAI } from "../..";
 import {
   GlobalTestState,
   queryByTestId,
   render,
-  withExcalidrawDimensions,
+  withChalkAIDimensions,
 } from "../../tests/test-utils";
 
 export const assertSidebarDockButton = async <T extends boolean>(
@@ -29,15 +29,15 @@ export const assertSidebarDockButton = async <T extends boolean>(
   return { dockButton: null, sidebar: sidebar! } as any;
 };
 
-export const assertExcalidrawWithSidebar = async (
+export const assertChalkAIWithSidebar = async (
   sidebar: React.ReactNode,
   name: string,
   test: () => void,
 ) => {
   await render(
-    <Excalidraw initialData={{ appState: { openSidebar: { name } } }}>
+    <ChalkAI initialData={{ appState: { openSidebar: { name } } }}>
       {sidebar}
-    </Excalidraw>,
+    </ChalkAI>,
   );
-  await withExcalidrawDimensions({ width: 1920, height: 1080 }, test);
+  await withChalkAIDimensions({ width: 1920, height: 1080 }, test);
 };

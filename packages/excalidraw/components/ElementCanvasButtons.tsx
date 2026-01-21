@@ -3,10 +3,10 @@ import { getElementAbsoluteCoords } from "@excalidraw/element";
 
 import type {
   ElementsMap,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
-import { useExcalidrawAppState } from "../components/App";
+import { useChalkAIAppState } from "../components/App";
 
 import "./ElementCanvasButtons.scss";
 
@@ -15,7 +15,7 @@ import type { AppState } from "../types";
 const CONTAINER_PADDING = 5;
 
 const getContainerCoords = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
@@ -35,10 +35,10 @@ export const ElementCanvasButtons = ({
   elementsMap,
 }: {
   children: React.ReactNode;
-  element: NonDeletedExcalidrawElement;
+  element: NonDeletedChalkAIElement;
   elementsMap: ElementsMap;
 }) => {
-  const appState = useExcalidrawAppState();
+  const appState = useChalkAIAppState();
 
   if (
     appState.contextMenu ||

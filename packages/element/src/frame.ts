@@ -27,26 +27,26 @@ import {
   isTextElement,
 } from "./typeChecks";
 
-import type { ExcalidrawElementsIncludingDeleted } from "./Scene";
+import type { ChalkAIElementsIncludingDeleted } from "./Scene";
 
 import type {
   ElementsMap,
   ElementsMapOrArray,
-  ExcalidrawElement,
-  ExcalidrawFrameLikeElement,
+  ChalkAIElement,
+  ChalkAIFrameLikeElement,
   NonDeleted,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "./types";
 
 // --------------------------- Frame State ------------------------------------
 export const bindElementsToFramesAfterDuplication = (
-  nextElements: readonly ExcalidrawElement[],
-  origElements: readonly ExcalidrawElement[],
-  origIdToDuplicateId: Map<ExcalidrawElement["id"], ExcalidrawElement["id"]>,
+  nextElements: readonly ChalkAIElement[],
+  origElements: readonly ChalkAIElement[],
+  origIdToDuplicateId: Map<ChalkAIElement["id"], ChalkAIElement["id"]>,
 ) => {
   const nextElementMap = arrayToMap(nextElements) as Map<
-    ExcalidrawElement["id"],
-    ExcalidrawElement
+    ChalkAIElement["id"],
+    ChalkAIElement
   >;
 
   for (const element of origElements) {
@@ -65,8 +65,8 @@ export const bindElementsToFramesAfterDuplication = (
 };
 
 export function isElementIntersectingFrame(
-  element: ExcalidrawElement,
-  frame: ExcalidrawFrameLikeElement,
+  element: ChalkAIElement,
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) {
   const frameLineSegments = getElementLineSegments(frame, elementsMap);
@@ -83,8 +83,8 @@ export function isElementIntersectingFrame(
 }
 
 export const getElementsCompletelyInFrame = (
-  elements: readonly ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: readonly ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) =>
   omitGroupsContainingFrameLikes(
@@ -96,8 +96,8 @@ export const getElementsCompletelyInFrame = (
   );
 
 export const isElementContainingFrame = (
-  element: ExcalidrawElement,
-  frame: ExcalidrawFrameLikeElement,
+  element: ChalkAIElement,
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) => {
   return getElementsWithinSelection([frame], element, elementsMap).some(
@@ -106,8 +106,8 @@ export const isElementContainingFrame = (
 };
 
 export const getElementsIntersectingFrame = (
-  elements: readonly ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: readonly ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
 ) => {
   const elementsMap = arrayToMap(elements);
   return elements.filter((element) =>
@@ -116,8 +116,8 @@ export const getElementsIntersectingFrame = (
 };
 
 export const elementsAreInFrameBounds = (
-  elements: readonly ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: readonly ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) => {
   const [frameX1, frameY1, frameX2, frameY2] = getElementAbsoluteCoords(
@@ -137,8 +137,8 @@ export const elementsAreInFrameBounds = (
 };
 
 export const elementOverlapsWithFrame = (
-  element: ExcalidrawElement,
-  frame: ExcalidrawFrameLikeElement,
+  element: ChalkAIElement,
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) => {
   return (
@@ -153,7 +153,7 @@ export const isCursorInFrame = (
     x: number;
     y: number;
   },
-  frame: NonDeleted<ExcalidrawFrameLikeElement>,
+  frame: NonDeleted<ChalkAIFrameLikeElement>,
   elementsMap: ElementsMap,
 ) => {
   const [fx1, fy1, fx2, fy2] = getElementAbsoluteCoords(frame, elementsMap);
@@ -166,9 +166,9 @@ export const isCursorInFrame = (
 };
 
 export const groupsAreAtLeastIntersectingTheFrame = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   groupIds: readonly string[],
-  frame: ExcalidrawFrameLikeElement,
+  frame: ChalkAIFrameLikeElement,
 ) => {
   const elementsMap = arrayToMap(elements);
   const elementsInGroup = groupIds.flatMap((groupId) =>
@@ -187,9 +187,9 @@ export const groupsAreAtLeastIntersectingTheFrame = (
 };
 
 export const groupsAreCompletelyOutOfFrame = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   groupIds: readonly string[],
-  frame: ExcalidrawFrameLikeElement,
+  frame: ChalkAIFrameLikeElement,
 ) => {
   const elementsMap = arrayToMap(elements);
   const elementsInGroup = groupIds.flatMap((groupId) =>
@@ -214,10 +214,10 @@ export const groupsAreCompletelyOutOfFrame = (
 /**
  * Returns a map of frameId to frame elements. Includes empty frames.
  */
-export const groupByFrameLikes = (elements: readonly ExcalidrawElement[]) => {
+export const groupByFrameLikes = (elements: readonly ChalkAIElement[]) => {
   const frameElementsMap = new Map<
-    ExcalidrawElement["id"],
-    ExcalidrawElement[]
+    ChalkAIElement["id"],
+    ChalkAIElement[]
   >();
 
   for (const element of elements) {
@@ -234,7 +234,7 @@ export const getFrameChildren = (
   allElements: ElementsMapOrArray,
   frameId: string,
 ) => {
-  const frameChildren: ExcalidrawElement[] = [];
+  const frameChildren: ChalkAIElement[] = [];
   for (const element of allElements.values()) {
     if (element.frameId === frameId) {
       frameChildren.push(element);
@@ -244,15 +244,15 @@ export const getFrameChildren = (
 };
 
 export const getFrameLikeElements = (
-  allElements: ExcalidrawElementsIncludingDeleted,
-): ExcalidrawFrameLikeElement[] => {
-  return allElements.filter((element): element is ExcalidrawFrameLikeElement =>
+  allElements: ChalkAIElementsIncludingDeleted,
+): ChalkAIFrameLikeElement[] => {
+  return allElements.filter((element): element is ChalkAIFrameLikeElement =>
     isFrameLikeElement(element),
   );
 };
 
 /**
- * Returns ExcalidrawFrameElements and non-frame-children elements.
+ * Returns ChalkAIFrameElements and non-frame-children elements.
  *
  * Considers children as root elements if they point to a frame parent
  * non-existing in the elements set.
@@ -260,7 +260,7 @@ export const getFrameLikeElements = (
  * Considers non-frame bound elements (container or arrow labels) as root.
  */
 export const getRootElements = (
-  allElements: ExcalidrawElementsIncludingDeleted,
+  allElements: ChalkAIElementsIncludingDeleted,
 ) => {
   const frameElements = arrayToMap(getFrameLikeElements(allElements));
   return allElements.filter(
@@ -272,13 +272,13 @@ export const getRootElements = (
 };
 
 export const getElementsInResizingFrame = (
-  allElements: ExcalidrawElementsIncludingDeleted,
-  frame: ExcalidrawFrameLikeElement,
+  allElements: ChalkAIElementsIncludingDeleted,
+  frame: ChalkAIFrameLikeElement,
   appState: AppState,
   elementsMap: ElementsMap,
-): ExcalidrawElement[] => {
+): ChalkAIElement[] => {
   const prevElementsInFrame = getFrameChildren(allElements, frame.id);
-  const nextElementsInFrame = new Set<ExcalidrawElement>(prevElementsInFrame);
+  const nextElementsInFrame = new Set<ChalkAIElement>(prevElementsInFrame);
 
   const elementsCompletelyInFrame = new Set([
     ...getElementsCompletelyInFrame(allElements, frame, elementsMap),
@@ -366,8 +366,8 @@ export const getElementsInResizingFrame = (
 };
 
 export const getElementsInNewFrame = (
-  elements: ExcalidrawElementsIncludingDeleted,
-  frame: ExcalidrawFrameLikeElement,
+  elements: ChalkAIElementsIncludingDeleted,
+  frame: ChalkAIFrameLikeElement,
   elementsMap: ElementsMap,
 ) => {
   return omitPartialGroups(
@@ -381,8 +381,8 @@ export const getElementsInNewFrame = (
 };
 
 export const omitPartialGroups = (
-  elements: ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
   allElementsMap: ElementsMap,
 ) => {
   const elementsToReturn = [];
@@ -422,24 +422,24 @@ export const omitPartialGroups = (
 };
 
 export const getContainingFrame = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
 ) => {
   if (!element.frameId) {
     return null;
   }
   return (elementsMap.get(element.frameId) ||
-    null) as null | ExcalidrawFrameLikeElement;
+    null) as null | ChalkAIFrameLikeElement;
 };
 
 // --------------------------- Frame Operations -------------------------------
 
 /** */
 export const filterElementsEligibleAsFrameChildren = (
-  elements: readonly ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: readonly ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
 ) => {
-  const otherFrames = new Set<ExcalidrawFrameLikeElement["id"]>();
+  const otherFrames = new Set<ChalkAIFrameLikeElement["id"]>();
   const elementsMap = arrayToMap(elements);
   elements = omitGroupsContainingFrameLikes(elements);
 
@@ -449,9 +449,9 @@ export const filterElementsEligibleAsFrameChildren = (
     }
   }
 
-  const processedGroups = new Set<ExcalidrawElement["id"]>();
+  const processedGroups = new Set<ChalkAIElement["id"]>();
 
-  const eligibleElements: ExcalidrawElement[] = [];
+  const eligibleElements: ChalkAIElement[] = [];
 
   for (const element of elements) {
     // don't add frames or their children
@@ -497,12 +497,12 @@ export const filterElementsEligibleAsFrameChildren = (
  */
 export const addElementsToFrame = <T extends ElementsMapOrArray>(
   allElements: T,
-  elementsToAdd: NonDeletedExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elementsToAdd: NonDeletedChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
   appState: AppState,
 ): T => {
   const elementsMap = arrayToMap(allElements);
-  const currTargetFrameChildrenMap = new Map<ExcalidrawElement["id"], true>();
+  const currTargetFrameChildrenMap = new Map<ChalkAIElement["id"], true>();
   for (const element of allElements.values()) {
     if (element.frameId === frame.id) {
       currTargetFrameChildrenMap.set(element.id, true);
@@ -511,9 +511,9 @@ export const addElementsToFrame = <T extends ElementsMapOrArray>(
 
   const suppliedElementsToAddSet = new Set(elementsToAdd.map((el) => el.id));
 
-  const finalElementsToAdd: ExcalidrawElement[] = [];
+  const finalElementsToAdd: ChalkAIElement[] = [];
 
-  const otherFrames = new Set<ExcalidrawFrameLikeElement["id"]>();
+  const otherFrames = new Set<ChalkAIFrameLikeElement["id"]>();
 
   for (const element of elementsToAdd) {
     if (isFrameLikeElement(element) && element.id !== frame.id) {
@@ -570,17 +570,17 @@ export const addElementsToFrame = <T extends ElementsMapOrArray>(
 };
 
 export const removeElementsFromFrame = (
-  elementsToRemove: ReadonlySetLike<NonDeletedExcalidrawElement>,
+  elementsToRemove: ReadonlySetLike<NonDeletedChalkAIElement>,
   elementsMap: ElementsMap,
 ) => {
   const _elementsToRemove = new Map<
-    ExcalidrawElement["id"],
-    ExcalidrawElement
+    ChalkAIElement["id"],
+    ChalkAIElement
   >();
 
   const toRemoveElementsByFrame = new Map<
-    ExcalidrawFrameLikeElement["id"],
-    ExcalidrawElement[]
+    ChalkAIFrameLikeElement["id"],
+    ChalkAIElement[]
   >();
 
   for (const element of elementsToRemove) {
@@ -607,19 +607,19 @@ export const removeElementsFromFrame = (
   }
 };
 
-export const removeAllElementsFromFrame = <T extends ExcalidrawElement>(
+export const removeAllElementsFromFrame = <T extends ChalkAIElement>(
   allElements: readonly T[],
-  frame: ExcalidrawFrameLikeElement,
+  frame: ChalkAIFrameLikeElement,
 ) => {
   const elementsInFrame = getFrameChildren(allElements, frame.id);
   removeElementsFromFrame(elementsInFrame, arrayToMap(allElements));
   return allElements;
 };
 
-export const replaceAllElementsInFrame = <T extends ExcalidrawElement>(
+export const replaceAllElementsInFrame = <T extends ChalkAIElement>(
   allElements: readonly T[],
-  nextElementsInFrame: ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  nextElementsInFrame: ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
   app: AppClassProperties,
 ): T[] => {
   return addElementsToFrame(
@@ -643,7 +643,7 @@ export const updateFrameMembershipOfSelectedElements = <
     // supplying elements explicitly in case we're passed non-state elements
     elements: allElements,
   });
-  const elementsToFilter = new Set<ExcalidrawElement>(selectedElements);
+  const elementsToFilter = new Set<ChalkAIElement>(selectedElements);
 
   if (appState.editingGroupId) {
     for (const element of selectedElements) {
@@ -657,7 +657,7 @@ export const updateFrameMembershipOfSelectedElements = <
     }
   }
 
-  const elementsToRemove = new Set<ExcalidrawElement>();
+  const elementsToRemove = new Set<ChalkAIElement>();
 
   const elementsMap = arrayToMap(allElements);
 
@@ -686,7 +686,7 @@ export const omitGroupsContainingFrameLikes = (
   /** subset of elements you want to filter. Optional perf optimization so we
    * don't have to filter all elements unnecessarily
    */
-  selectedElements?: readonly ExcalidrawElement[],
+  selectedElements?: readonly ChalkAIElement[],
 ) => {
   const uniqueGroupIds = new Set<string>();
   const elements = selectedElements || allElements;
@@ -709,7 +709,7 @@ export const omitGroupsContainingFrameLikes = (
     }
   }
 
-  const ret: ExcalidrawElement[] = [];
+  const ret: ChalkAIElement[] = [];
 
   for (const element of elements.values()) {
     if (!rejectedGroupIds.has(element.groupIds[element.groupIds.length - 1])) {
@@ -725,7 +725,7 @@ export const omitGroupsContainingFrameLikes = (
  * is going to be added to or remove from
  */
 export const getTargetFrame = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
   appState: StaticCanvasAppState,
 ) => {
@@ -752,11 +752,11 @@ export const getTargetFrame = (
 // TODO: this a huge bottleneck for large scenes, optimise
 // given an element, return if the element is in some frame
 export const isElementInFrame = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   allElementsMap: ElementsMap,
   appState: StaticCanvasAppState,
   opts?: {
-    targetFrame?: ExcalidrawFrameLikeElement;
+    targetFrame?: ChalkAIFrameLikeElement;
     checkedGroups?: Map<string, boolean>;
   },
 ) => {
@@ -846,8 +846,8 @@ export const isElementInFrame = (
 };
 
 export const shouldApplyFrameClip = (
-  element: ExcalidrawElement,
-  frame: ExcalidrawFrameLikeElement,
+  element: ChalkAIElement,
+  frame: ChalkAIFrameLikeElement,
   appState: StaticCanvasAppState,
   elementsMap: ElementsMap,
   checkedGroups?: Map<string, boolean>,
@@ -908,18 +908,18 @@ export const shouldApplyFrameClip = (
 const DEFAULT_FRAME_NAME = "Frame";
 const DEFAULT_AI_FRAME_NAME = "AI Frame";
 
-export const getDefaultFrameName = (element: ExcalidrawFrameLikeElement) => {
+export const getDefaultFrameName = (element: ChalkAIFrameLikeElement) => {
   // TODO name frames "AI" only if specific to AI frames
   return isFrameElement(element) ? DEFAULT_FRAME_NAME : DEFAULT_AI_FRAME_NAME;
 };
 
-export const getFrameLikeTitle = (element: ExcalidrawFrameLikeElement) => {
+export const getFrameLikeTitle = (element: ChalkAIFrameLikeElement) => {
   return element.name === null ? getDefaultFrameName(element) : element.name;
 };
 
 export const getElementsOverlappingFrame = (
-  elements: readonly ExcalidrawElement[],
-  frame: ExcalidrawFrameLikeElement,
+  elements: readonly ChalkAIElement[],
+  frame: ChalkAIFrameLikeElement,
 ) => {
   return (
     elementsOverlappingBBox({
@@ -934,7 +934,7 @@ export const getElementsOverlappingFrame = (
 };
 
 export const frameAndChildrenSelectedTogether = (
-  selectedElements: readonly ExcalidrawElement[],
+  selectedElements: readonly ChalkAIElement[],
 ) => {
   const selectedElementsMap = arrayToMap(selectedElements);
 

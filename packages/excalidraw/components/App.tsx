@@ -248,36 +248,36 @@ import {
   doBoundsIntersect,
   isPointInElement,
   maxBindingDistance_simple,
-  convertToExcalidrawElements,
-  type ExcalidrawElementSkeleton,
+  convertToChalkAIElements,
+  type ChalkAIElementSkeleton,
 } from "@excalidraw/element";
 
 import type { GlobalPoint, LocalPoint, Radians } from "@excalidraw/math";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawGenericElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
+  ChalkAIElement,
+  ChalkAIFreeDrawElement,
+  ChalkAIGenericElement,
+  ChalkAILinearElement,
+  ChalkAITextElement,
   NonDeleted,
-  InitializedExcalidrawImageElement,
-  ExcalidrawImageElement,
+  InitializedChalkAIImageElement,
+  ChalkAIImageElement,
   FileId,
-  NonDeletedExcalidrawElement,
-  ExcalidrawTextContainer,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawIframeLikeElement,
+  NonDeletedChalkAIElement,
+  ChalkAITextContainer,
+  ChalkAIFrameLikeElement,
+  ChalkAIMagicFrameElement,
+  ChalkAIIframeLikeElement,
   IframeData,
-  ExcalidrawIframeElement,
-  ExcalidrawEmbeddableElement,
+  ChalkAIIframeElement,
+  ChalkAIEmbeddableElement,
   Ordered,
   MagicGenerationData,
-  ExcalidrawArrowElement,
-  ExcalidrawElbowArrowElement,
+  ChalkAIArrowElement,
+  ChalkAIElbowArrowElement,
   SceneElementsMap,
-  ExcalidrawBindableElement,
+  ChalkAIBindableElement,
 } from "@excalidraw/element/types";
 
 import type { Mutable, ValueOf } from "@excalidraw/common/utility-types";
@@ -447,7 +447,7 @@ import { findShapeByKey } from "./shapes";
 
 import UnlockPopup from "./UnlockPopup";
 
-import type { ExcalidrawLibraryIds } from "../data/types";
+import type { ChalkAILibraryIds } from "../data/types";
 
 import type {
   RenderInteractiveSceneCallback,
@@ -464,7 +464,7 @@ import type {
   AppProps,
   AppState,
   BinaryFileData,
-  ExcalidrawImperativeAPI,
+  ChalkAIImperativeAPI,
   BinaryFiles,
   Gesture,
   GestureEvent,
@@ -506,37 +506,37 @@ const EditorInterfaceContext = React.createContext<EditorInterface>(
 );
 EditorInterfaceContext.displayName = "EditorInterfaceContext";
 
-export const ExcalidrawContainerContext = React.createContext<{
+export const ChalkAIContainerContext = React.createContext<{
   container: HTMLDivElement | null;
   id: string | null;
 }>({ container: null, id: null });
-ExcalidrawContainerContext.displayName = "ExcalidrawContainerContext";
+ChalkAIContainerContext.displayName = "ChalkAIContainerContext";
 
-const ExcalidrawElementsContext = React.createContext<
-  readonly NonDeletedExcalidrawElement[]
+const ChalkAIElementsContext = React.createContext<
+  readonly NonDeletedChalkAIElement[]
 >([]);
-ExcalidrawElementsContext.displayName = "ExcalidrawElementsContext";
+ChalkAIElementsContext.displayName = "ChalkAIElementsContext";
 
-const ExcalidrawAppStateContext = React.createContext<AppState>({
+const ChalkAIAppStateContext = React.createContext<AppState>({
   ...getDefaultAppState(),
   width: 0,
   height: 0,
   offsetLeft: 0,
   offsetTop: 0,
 });
-ExcalidrawAppStateContext.displayName = "ExcalidrawAppStateContext";
+ChalkAIAppStateContext.displayName = "ChalkAIAppStateContext";
 
-const ExcalidrawSetAppStateContext = React.createContext<
+const ChalkAISetAppStateContext = React.createContext<
   React.Component<any, AppState>["setState"]
 >(() => {
-  console.warn("Uninitialized ExcalidrawSetAppStateContext context!");
+  console.warn("Uninitialized ChalkAISetAppStateContext context!");
 });
-ExcalidrawSetAppStateContext.displayName = "ExcalidrawSetAppStateContext";
+ChalkAISetAppStateContext.displayName = "ChalkAISetAppStateContext";
 
-const ExcalidrawActionManagerContext = React.createContext<ActionManager>(
+const ChalkAIActionManagerContext = React.createContext<ActionManager>(
   null!,
 );
-ExcalidrawActionManagerContext.displayName = "ExcalidrawActionManagerContext";
+ChalkAIActionManagerContext.displayName = "ChalkAIActionManagerContext";
 
 export const useApp = () => useContext(AppContext);
 export const useAppProps = () => useContext(AppPropsContext);
@@ -544,16 +544,16 @@ export const useEditorInterface = () =>
   useContext<EditorInterface>(EditorInterfaceContext);
 export const useStylesPanelMode = () =>
   deriveStylesPanelMode(useEditorInterface());
-export const useExcalidrawContainer = () =>
-  useContext(ExcalidrawContainerContext);
-export const useExcalidrawElements = () =>
-  useContext(ExcalidrawElementsContext);
-export const useExcalidrawAppState = () =>
-  useContext(ExcalidrawAppStateContext);
-export const useExcalidrawSetAppState = () =>
-  useContext(ExcalidrawSetAppStateContext);
-export const useExcalidrawActionManager = () =>
-  useContext(ExcalidrawActionManagerContext);
+export const useChalkAIContainer = () =>
+  useContext(ChalkAIContainerContext);
+export const useChalkAIElements = () =>
+  useContext(ChalkAIElementsContext);
+export const useChalkAIAppState = () =>
+  useContext(ChalkAIAppStateContext);
+export const useChalkAISetAppState = () =>
+  useContext(ChalkAISetAppStateContext);
+export const useChalkAIActionManager = () =>
+  useContext(ChalkAIActionManagerContext);
 
 let didTapTwice: boolean = false;
 let tappedTwiceTimer = 0;
@@ -569,7 +569,7 @@ let invalidateContextMenu = false;
  * Map of youtube embed video states
  */
 const YOUTUBE_VIDEO_STATES = new Map<
-  ExcalidrawElement["id"],
+  ChalkAIElement["id"],
   ValueOf<typeof YOUTUBE_STATES>
 >();
 
@@ -601,7 +601,7 @@ class App extends React.Component<AppProps, AppState> {
   public scene: Scene;
   public fonts: Fonts;
   public renderer: Renderer;
-  public visibleElements: readonly NonDeletedExcalidrawElement[];
+  public visibleElements: readonly NonDeletedChalkAIElement[];
   private resizeObserver: ResizeObserver | undefined;
   public library: AppClassProperties["library"];
   public libraryItemsFromStorage: LibraryItems | undefined;
@@ -615,7 +615,7 @@ class App extends React.Component<AppProps, AppState> {
 
   public files: BinaryFiles = {};
   public imageCache: AppClassProperties["imageCache"] = new Map();
-  private iFrameRefs = new Map<ExcalidrawElement["id"], HTMLIFrameElement>();
+  private iFrameRefs = new Map<ChalkAIElement["id"], HTMLIFrameElement>();
   /**
    * Indicates whether the embeddable's url has been validated for rendering.
    * If value not set, indicates that the validation is pending.
@@ -625,7 +625,7 @@ class App extends React.Component<AppProps, AppState> {
   private embedsValidationStatus: EmbedsValidationStatus = new Map();
   /** embeds that have been inserted to DOM (as a perf optim, we don't want to
    * insert to DOM before user initially scrolls to them) */
-  private initializedEmbeds = new Set<ExcalidrawIframeLikeElement["id"]>();
+  private initializedEmbeds = new Set<ChalkAIIframeLikeElement["id"]>();
 
   private handleToastClose = () => {
     this.setToast(null);
@@ -638,7 +638,7 @@ class App extends React.Component<AppProps, AppState> {
 
   bindModeHandler: ReturnType<typeof setTimeout> | null = null;
 
-  hitLinkElement?: NonDeletedExcalidrawElement;
+  hitLinkElement?: NonDeletedChalkAIElement;
   lastPointerDownEvent: React.PointerEvent<HTMLElement> | null = null;
   lastPointerUpEvent: React.PointerEvent<HTMLElement> | PointerEvent | null =
     null;
@@ -654,7 +654,7 @@ class App extends React.Component<AppProps, AppState> {
 
   onChangeEmitter = new Emitter<
     [
-      elements: readonly ExcalidrawElement[],
+      elements: readonly ChalkAIElement[],
       appState: AppState,
       files: BinaryFiles,
     ]
@@ -733,7 +733,7 @@ class App extends React.Component<AppProps, AppState> {
     this.history = new History(this.store);
 
     if (excalidrawAPI) {
-      const api: ExcalidrawImperativeAPI = {
+      const api: ChalkAIImperativeAPI = {
         updateScene: this.updateScene,
         applyDeltas: this.applyDeltas,
         mutateElement: this.mutateElement,
@@ -817,7 +817,7 @@ class App extends React.Component<AppProps, AppState> {
 
     switch (event.origin) {
       case "https://player.vimeo.com":
-        //Allowing for multiple instances of Excalidraw running in the window
+        //Allowing for multiple instances of ChalkAI running in the window
         if (data.method === "paused") {
           let source: Window | null = null;
           const iframes = document.body.querySelectorAll(
@@ -966,12 +966,12 @@ class App extends React.Component<AppProps, AppState> {
     }
   }
 
-  private previousHoveredBindableElement: NonDeletedExcalidrawElement | null =
+  private previousHoveredBindableElement: NonDeletedChalkAIElement | null =
     null;
 
   private handleDelayedBindModeChange(
-    arrow: ExcalidrawArrowElement,
-    hoveredElement: NonDeletedExcalidrawElement | null,
+    arrow: ChalkAIArrowElement,
+    hoveredElement: NonDeletedChalkAIElement | null,
   ) {
     if (arrow.isDeleted || isElbowArrow(arrow)) {
       return;
@@ -1177,7 +1177,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private cacheEmbeddableRef(
-    element: ExcalidrawIframeLikeElement,
+    element: ChalkAIIframeLikeElement,
     ref: HTMLIFrameElement | null,
   ) {
     if (ref) {
@@ -1196,12 +1196,12 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private getHTMLIFrameElement(
-    element: ExcalidrawIframeLikeElement,
+    element: ChalkAIIframeLikeElement,
   ): HTMLIFrameElement | undefined {
     return this.iFrameRefs.get(element.id);
   }
 
-  private handleEmbeddableCenterClick(element: ExcalidrawIframeLikeElement) {
+  private handleEmbeddableCenterClick(element: ChalkAIIframeLikeElement) {
     if (
       this.state.activeEmbeddable?.element === element &&
       this.state.activeEmbeddable?.state === "active"
@@ -1281,7 +1281,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private isIframeLikeElementCenter(
-    el: ExcalidrawIframeLikeElement | null,
+    el: ChalkAIIframeLikeElement | null,
     event: React.PointerEvent<HTMLElement> | PointerEvent,
     sceneX: number,
     sceneY: number,
@@ -1303,7 +1303,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private updateEmbedValidationStatus = (
-    element: ExcalidrawEmbeddableElement,
+    element: ChalkAIEmbeddableElement,
     status: boolean,
   ) => {
     this.embedsValidationStatus.set(element.id, status);
@@ -1311,7 +1311,7 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private updateEmbeddables = () => {
-    const iframeLikes = new Set<ExcalidrawIframeLikeElement["id"]>();
+    const iframeLikes = new Set<ChalkAIIframeLikeElement["id"]>();
 
     let updated = false;
     this.scene.getNonDeletedElements().filter((element) => {
@@ -1353,7 +1353,7 @@ class App extends React.Component<AppProps, AppState> {
     const embeddableElements = this.scene
       .getNonDeletedElements()
       .filter(
-        (el): el is Ordered<NonDeleted<ExcalidrawIframeLikeElement>> =>
+        (el): el is Ordered<NonDeleted<ChalkAIIframeLikeElement>> =>
           (isEmbeddableElement(el) &&
             this.embedsValidationStatus.get(el.id) === true) ||
           isIframeElement(el),
@@ -1616,7 +1616,7 @@ class App extends React.Component<AppProps, AppState> {
                       // https://stackoverflow.com/q/18470015
                       scrolling="no"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Excalidraw Embedded Content"
+                      title="ChalkAI Embedded Content"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen={true}
                       sandbox={`${
@@ -1633,7 +1633,7 @@ class App extends React.Component<AppProps, AppState> {
     );
   }
 
-  private getFrameNameDOMId = (frameElement: ExcalidrawElement) => {
+  private getFrameNameDOMId = (frameElement: ChalkAIElement) => {
     return `${this.id}-frame-name-${frameElement.id}`;
   };
 
@@ -1685,7 +1685,7 @@ class App extends React.Component<AppProps, AppState> {
     _cache: new Map(),
   };
 
-  private resetEditingFrame = (frame: ExcalidrawFrameLikeElement | null) => {
+  private resetEditingFrame = (frame: ChalkAIFrameLikeElement | null) => {
     if (frame) {
       this.scene.mutateElement(frame, { name: frame.name?.trim() || null });
     }
@@ -1927,16 +1927,16 @@ class App extends React.Component<AppProps, AppState> {
       >
         <AppContext.Provider value={this}>
           <AppPropsContext.Provider value={this.props}>
-            <ExcalidrawContainerContext.Provider
+            <ChalkAIContainerContext.Provider
               value={this.excalidrawContainerValue}
             >
               <EditorInterfaceContext.Provider value={this.editorInterface}>
-                <ExcalidrawSetAppStateContext.Provider value={this.setAppState}>
-                  <ExcalidrawAppStateContext.Provider value={this.state}>
-                    <ExcalidrawElementsContext.Provider
+                <ChalkAISetAppStateContext.Provider value={this.setAppState}>
+                  <ChalkAIAppStateContext.Provider value={this.state}>
+                    <ChalkAIElementsContext.Provider
                       value={this.scene.getNonDeletedElements()}
                     >
-                      <ExcalidrawActionManagerContext.Provider
+                      <ChalkAIActionManagerContext.Provider
                         value={this.actionManager}
                       >
                         <LayerUI
@@ -2192,13 +2192,13 @@ class App extends React.Component<AppProps, AppState> {
                         {showShapeSwitchPanel && (
                           <ConvertElementTypePopup app={this} />
                         )}
-                      </ExcalidrawActionManagerContext.Provider>
+                      </ChalkAIActionManagerContext.Provider>
                       {this.renderEmbeddables()}
-                    </ExcalidrawElementsContext.Provider>
-                  </ExcalidrawAppStateContext.Provider>
-                </ExcalidrawSetAppStateContext.Provider>
+                    </ChalkAIElementsContext.Provider>
+                  </ChalkAIAppStateContext.Provider>
+                </ChalkAISetAppStateContext.Provider>
               </EditorInterfaceContext.Provider>
-            </ExcalidrawContainerContext.Provider>
+            </ChalkAIContainerContext.Provider>
           </AppPropsContext.Provider>
         </AppContext.Provider>
       </div>
@@ -2221,7 +2221,7 @@ class App extends React.Component<AppProps, AppState> {
     return this.scene.getNonDeletedElements();
   };
 
-  public onInsertElements = (elements: readonly ExcalidrawElement[]) => {
+  public onInsertElements = (elements: readonly ChalkAIElement[]) => {
     this.addElementsFromPasteOrLibrary({
       elements,
       position: "center",
@@ -2232,7 +2232,7 @@ class App extends React.Component<AppProps, AppState> {
   public onExportImage = async (
     type: keyof typeof EXPORT_IMAGE_TYPES,
     elements: ExportedElements,
-    opts: { exportingFrame: ExcalidrawFrameLikeElement | null },
+    opts: { exportingFrame: ChalkAIFrameLikeElement | null },
   ) => {
     trackEvent("export", type, "ui");
     const fileHandle = await exportCanvas(
@@ -2263,7 +2263,7 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private magicGenerations = new Map<
-    ExcalidrawIframeElement["id"],
+    ChalkAIIframeElement["id"],
     MagicGenerationData
   >();
 
@@ -2271,7 +2271,7 @@ class App extends React.Component<AppProps, AppState> {
     frameElement,
     data,
   }: {
-    frameElement: ExcalidrawIframeElement;
+    frameElement: ChalkAIIframeElement;
     data: MagicGenerationData;
   }) => {
     if (data.status === "pending") {
@@ -2310,7 +2310,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private async onMagicFrameGenerate(
-    magicFrame: ExcalidrawMagicFrameElement,
+    magicFrame: ChalkAIMagicFrameElement,
     source: "button" | "upstream",
   ) {
     const generateDiagramToCode = this.plugins.diagramToCode?.generate;
@@ -2403,7 +2403,7 @@ class App extends React.Component<AppProps, AppState> {
     }
   }
 
-  private onIframeSrcCopy(element: ExcalidrawIframeElement) {
+  private onIframeSrcCopy(element: ChalkAIIframeElement) {
     if (element.customData?.generationData?.status === "done") {
       copyTextToSystemClipboard(element.customData.generationData.html);
       this.setToast({
@@ -2423,7 +2423,7 @@ class App extends React.Component<AppProps, AppState> {
       this.setActiveTool({ type: TOOL_TYPE.magicframe });
       trackEvent("ai", "tool-select (empty-selection)", "d2c");
     } else {
-      const selectedMagicFrame: ExcalidrawMagicFrameElement | false =
+      const selectedMagicFrame: ChalkAIMagicFrameElement | false =
         selectedElements.length === 1 &&
         isMagicFrameElement(selectedElements[0]) &&
         selectedElements[0];
@@ -2441,7 +2441,7 @@ class App extends React.Component<AppProps, AppState> {
 
       trackEvent("ai", "tool-select (existing selection)", "d2c");
 
-      let frame: ExcalidrawMagicFrameElement;
+      let frame: ChalkAIMagicFrameElement;
       if (selectedMagicFrame) {
         // a single magicframe already selected -> use it
         frame = selectedMagicFrame;
@@ -3299,10 +3299,10 @@ class App extends React.Component<AppProps, AppState> {
   // Copy/paste
 
   private onCut = withBatchedUpdates((event: ClipboardEvent) => {
-    const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
+    const isChalkAIActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
-    if (!isExcalidrawActive || isWritableElement(event.target)) {
+    if (!isChalkAIActive || isWritableElement(event.target)) {
       return;
     }
     this.actionManager.executeAction(actionCut, "keyboard", event);
@@ -3311,10 +3311,10 @@ class App extends React.Component<AppProps, AppState> {
   });
 
   private onCopy = withBatchedUpdates((event: ClipboardEvent) => {
-    const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
+    const isChalkAIActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
-    if (!isExcalidrawActive || isWritableElement(event.target)) {
+    if (!isChalkAIActive || isWritableElement(event.target)) {
       return;
     }
     this.actionManager.executeAction(actionCopy, "keyboard", event);
@@ -3465,11 +3465,11 @@ class App extends React.Component<AppProps, AppState> {
     if (data.elements) {
       const elements = (
         data.programmaticAPI
-          ? convertToExcalidrawElements(
-              data.elements as ExcalidrawElementSkeleton[],
+          ? convertToChalkAIElements(
+              data.elements as ChalkAIElementSkeleton[],
             )
           : data.elements
-      ) as readonly ExcalidrawElement[];
+      ) as readonly ChalkAIElement[];
       // TODO: remove formatting from elements if isPlainPaste
       this.addElementsFromPasteOrLibrary({
         elements,
@@ -3493,7 +3493,7 @@ class App extends React.Component<AppProps, AppState> {
         const { elements: skeletonElements, files } =
           await api.parseMermaidToExcalidraw(data.text);
 
-        const elements = convertToExcalidrawElements(skeletonElements, {
+        const elements = convertToChalkAIElements(skeletonElements, {
           regenerateIds: true,
         });
 
@@ -3531,9 +3531,9 @@ class App extends React.Component<AppProps, AppState> {
       embbeddableUrls.length > 0 &&
       embbeddableUrls.length === nonEmptyLines.length
     ) {
-      const embeddables: NonDeleted<ExcalidrawEmbeddableElement>[] = [];
+      const embeddables: NonDeleted<ChalkAIEmbeddableElement>[] = [];
       for (const url of embbeddableUrls) {
-        const prevEmbeddable: ExcalidrawEmbeddableElement | undefined =
+        const prevEmbeddable: ChalkAIEmbeddableElement | undefined =
           embeddables[embeddables.length - 1];
         const embeddable = this.insertEmbeddableElement({
           sceneX: prevEmbeddable
@@ -3567,9 +3567,9 @@ class App extends React.Component<AppProps, AppState> {
 
       // #686
       const target = document.activeElement;
-      const isExcalidrawActive =
+      const isChalkAIActive =
         this.excalidrawContainerRef.current?.contains(target);
-      if (event && !isExcalidrawActive) {
+      if (event && !isChalkAIActive) {
         return;
       }
 
@@ -3615,7 +3615,7 @@ class App extends React.Component<AppProps, AppState> {
   );
 
   addElementsFromPasteOrLibrary = (opts: {
-    elements: readonly ExcalidrawElement[];
+    elements: readonly ChalkAIElement[];
     files: BinaryFiles | null;
     position: { clientX: number; clientY: number } | "cursor" | "center";
     retainSeed?: boolean;
@@ -3735,7 +3735,7 @@ class App extends React.Component<AppProps, AppState> {
           {
             editingGroupId: null,
             selectedElementIds: nextElementsToSelect.reduce(
-              (acc: Record<ExcalidrawElement["id"], true>, element) => {
+              (acc: Record<ChalkAIElement["id"], true>, element) => {
                 if (!isBoundToContainer(element)) {
                   acc[element.id] = true;
                 }
@@ -3858,7 +3858,7 @@ class App extends React.Component<AppProps, AppState> {
 
     const lines = isPlainPaste ? [text] : text.split("\n");
     const textElements = lines.reduce(
-      (acc: ExcalidrawTextElement[], line, idx) => {
+      (acc: ChalkAITextElement[], line, idx) => {
         const originalText = normalizeText(line).trim();
         if (originalText.length) {
           const topLayerFrame = this.getTopLayerFrameAtSceneCoords({
@@ -4041,12 +4041,12 @@ class App extends React.Component<AppProps, AppState> {
      * target to scroll to
      *
      * - string - id of element or group, or url containing elementLink
-     * - ExcalidrawElement | ExcalidrawElement[] - element(s) objects
+     * - ChalkAIElement | ChalkAIElement[] - element(s) objects
      */
     target:
       | string
-      | ExcalidrawElement
-      | readonly ExcalidrawElement[] = this.scene.getNonDeletedElements(),
+      | ChalkAIElement
+      | readonly ChalkAIElement[] = this.scene.getNonDeletedElements(),
     opts?: (
       | {
           fitToContent?: boolean;
@@ -4101,7 +4101,7 @@ class App extends React.Component<AppProps, AppState> {
 
     this.cancelInProgressAnimation?.();
 
-    // convert provided target into ExcalidrawElement[] if necessary
+    // convert provided target into ChalkAIElement[] if necessary
     const targetElements = Array.isArray(target) ? target : [target];
 
     let zoom = this.state.zoom;
@@ -4224,7 +4224,7 @@ class App extends React.Component<AppProps, AppState> {
    * adds supplied files to existing files in the appState.
    * NOTE if file already exists in editor state, the file data is not updated
    * */
-  public addFiles: ExcalidrawImperativeAPI["addFiles"] = withBatchedUpdates(
+  public addFiles: ChalkAIImperativeAPI["addFiles"] = withBatchedUpdates(
     (files) => {
       const { addedFiles } = this.addMissingFiles(files);
 
@@ -4345,7 +4345,7 @@ class App extends React.Component<AppProps, AppState> {
     );
   };
 
-  public mutateElement = <TElement extends Mutable<ExcalidrawElement>>(
+  public mutateElement = <TElement extends Mutable<ChalkAIElement>>(
     element: TElement,
     updates: ElementUpdate<TElement>,
     informMutation = true,
@@ -4764,7 +4764,7 @@ class App extends React.Component<AppProps, AppState> {
         const arrowIdsToRemove = new Set<string>();
 
         selectedElements
-          .filter((el): el is NonDeleted<ExcalidrawArrowElement> =>
+          .filter((el): el is NonDeleted<ChalkAIArrowElement> =>
             isBindingElement(el),
           )
           .filter((arrow) => {
@@ -4849,7 +4849,7 @@ class App extends React.Component<AppProps, AppState> {
           ) {
             let container;
             if (!isTextElement(selectedElement)) {
-              container = selectedElement as ExcalidrawTextContainer;
+              container = selectedElement as ChalkAITextContainer;
             }
             const midPoint = getContainerCenter(
               selectedElement,
@@ -5088,7 +5088,7 @@ class App extends React.Component<AppProps, AppState> {
                   element,
                   elementsMap.get(
                     element.startBinding.elementId,
-                  ) as ExcalidrawBindableElement,
+                  ) as ChalkAIBindableElement,
                   "start",
                   elementsMap,
                 ),
@@ -5103,7 +5103,7 @@ class App extends React.Component<AppProps, AppState> {
                   element,
                   elementsMap.get(
                     element.endBinding.elementId,
-                  ) as ExcalidrawBindableElement,
+                  ) as ChalkAIBindableElement,
                   "end",
                   elementsMap,
                 ),
@@ -5360,7 +5360,7 @@ class App extends React.Component<AppProps, AppState> {
   });
 
   private handleTextWysiwyg(
-    element: ExcalidrawTextElement,
+    element: ChalkAITextElement,
     {
       isExistingElement = false,
     }: {
@@ -5493,7 +5493,7 @@ class App extends React.Component<AppProps, AppState> {
   private getTextElementAtPosition(
     x: number,
     y: number,
-  ): NonDeleted<ExcalidrawTextElement> | null {
+  ): NonDeleted<ChalkAITextElement> | null {
     const element = this.getElementAtPosition(x, y, {
       includeBoundTextElement: true,
     });
@@ -5513,13 +5513,13 @@ class App extends React.Component<AppProps, AppState> {
           includeLockedElements?: boolean;
         }
       | {
-          allHitElements: NonDeleted<ExcalidrawElement>[];
+          allHitElements: NonDeleted<ChalkAIElement>[];
         }
     ) & {
       preferSelected?: boolean;
     },
-  ): NonDeleted<ExcalidrawElement> | null {
-    let allHitElements: NonDeleted<ExcalidrawElement>[] = [];
+  ): NonDeleted<ChalkAIElement> | null {
+    let allHitElements: NonDeleted<ChalkAIElement>[] = [];
     if (opts && "allHitElements" in opts) {
       allHitElements = opts?.allHitElements || [];
     } else {
@@ -5571,8 +5571,8 @@ class App extends React.Component<AppProps, AppState> {
       includeBoundTextElement?: boolean;
       includeLockedElements?: boolean;
     },
-  ): NonDeleted<ExcalidrawElement>[] {
-    const iframeLikes: Ordered<ExcalidrawIframeElement>[] = [];
+  ): NonDeleted<ChalkAIElement>[] {
+    const iframeLikes: Ordered<ChalkAIIframeElement>[] = [];
 
     const elementsMap = this.scene.getNonDeletedElementsMap();
 
@@ -5609,12 +5609,12 @@ class App extends React.Component<AppProps, AppState> {
         }
         return true;
       })
-      .concat(iframeLikes) as NonDeleted<ExcalidrawElement>[];
+      .concat(iframeLikes) as NonDeleted<ChalkAIElement>[];
 
     return elements;
   }
 
-  getElementHitThreshold(element: ExcalidrawElement) {
+  getElementHitThreshold(element: ChalkAIElement) {
     return Math.max(
       element.strokeWidth / 2 + 0.1,
       // NOTE: Here be dragons. Do not go under the 0.63 multiplier unless you're
@@ -5627,7 +5627,7 @@ class App extends React.Component<AppProps, AppState> {
   private hitElement(
     x: number,
     y: number,
-    element: ExcalidrawElement,
+    element: ChalkAIElement,
     considerBoundingBox = true,
   ) {
     // if the element is selected, then hit test is done against its bounding box
@@ -5722,7 +5722,7 @@ class App extends React.Component<AppProps, AppState> {
     sceneY: number;
     /** whether to attempt to insert at element center if applicable */
     insertAtParentCenter?: boolean;
-    container?: ExcalidrawTextContainer | null;
+    container?: ChalkAITextContainer | null;
     autoEdit?: boolean;
   }) => {
     let shouldBindToContainer = false;
@@ -5744,7 +5744,7 @@ class App extends React.Component<AppProps, AppState> {
         shouldBindToContainer = true;
       }
     }
-    let existingTextElement: NonDeleted<ExcalidrawTextElement> | null = null;
+    let existingTextElement: NonDeleted<ChalkAITextElement> | null = null;
 
     const selectedElements = this.scene.getSelectedElements(this.state);
 
@@ -5871,7 +5871,7 @@ class App extends React.Component<AppProps, AppState> {
     }
   };
 
-  private startImageCropping = (image: ExcalidrawImageElement) => {
+  private startImageCropping = (image: ChalkAIImageElement) => {
     this.store.scheduleCapture();
     this.setState({
       croppingElementId: image.id,
@@ -5908,7 +5908,7 @@ class App extends React.Component<AppProps, AppState> {
     );
 
     if (selectedElements.length === 1 && isLinearElement(selectedElements[0])) {
-      const selectedLinearElement: ExcalidrawLinearElement =
+      const selectedLinearElement: ChalkAILinearElement =
         selectedElements[0];
       if (
         ((event[KEYS.CTRL_OR_CMD] && isSimpleArrow(selectedLinearElement)) ||
@@ -6079,8 +6079,8 @@ class App extends React.Component<AppProps, AppState> {
 
   private getElementLinkAtPosition = (
     scenePointer: Readonly<{ x: number; y: number }>,
-    hitElementMightBeLocked: NonDeletedExcalidrawElement | null,
-  ): ExcalidrawElement | undefined => {
+    hitElementMightBeLocked: NonDeletedChalkAIElement | null,
+  ): ChalkAIElement | undefined => {
     if (hitElementMightBeLocked && hitElementMightBeLocked.locked) {
       return undefined;
     }
@@ -6189,7 +6189,7 @@ class App extends React.Component<AppProps, AppState> {
     const frames = this.scene
       .getNonDeletedFramesLikes()
       .filter(
-        (frame): frame is ExcalidrawFrameLikeElement =>
+        (frame): frame is ChalkAIFrameLikeElement =>
           !frame.locked && isCursorInFrame(sceneCoords, frame, elementsMap),
       );
 
@@ -6677,7 +6677,7 @@ class App extends React.Component<AppProps, AppState> {
       },
     );
 
-    let hitElement: ExcalidrawElement | null = null;
+    let hitElement: ChalkAIElement | null = null;
     if (hitElementMightBeLocked && hitElementMightBeLocked.locked) {
       hitElement = null;
     } else {
@@ -6995,7 +6995,7 @@ class App extends React.Component<AppProps, AppState> {
       this.state.newElement &&
       this.state.newElement.type === "freedraw"
     ) {
-      const element = this.state.newElement as ExcalidrawFreeDrawElement;
+      const element = this.state.newElement as ChalkAIFreeDrawElement;
       this.updateScene({
         ...(element.points.length < 10
           ? {
@@ -7203,7 +7203,7 @@ class App extends React.Component<AppProps, AppState> {
             [pointerDownState.hit.element!.id]: true,
           };
 
-          const previouslySelectedElements: ExcalidrawElement[] = [];
+          const previouslySelectedElements: ChalkAIElement[] = [];
 
           Object.keys(prevState.selectedElementIds).forEach((id) => {
             const element = this.scene.getElement(id);
@@ -8027,7 +8027,7 @@ class App extends React.Component<AppProps, AppState> {
                   [hitElement.id]: true,
                 };
 
-                const previouslySelectedElements: ExcalidrawElement[] = [];
+                const previouslySelectedElements: ChalkAIElement[] = [];
 
                 Object.keys(prevState.selectedElementIds).forEach((id) => {
                   const element = this.scene.getElement(id);
@@ -8139,13 +8139,13 @@ class App extends React.Component<AppProps, AppState> {
     return false;
   };
 
-  private isASelectedElement(hitElement: ExcalidrawElement | null): boolean {
+  private isASelectedElement(hitElement: ChalkAIElement | null): boolean {
     return hitElement != null && this.state.selectedElementIds[hitElement.id];
   }
 
   private isHittingCommonBoundingBoxOfSelectedElements(
     point: Readonly<{ x: number; y: number }>,
-    selectedElements: readonly ExcalidrawElement[],
+    selectedElements: readonly ChalkAIElement[],
   ): boolean {
     if (selectedElements.length < 2) {
       return false;
@@ -8186,7 +8186,7 @@ class App extends React.Component<AppProps, AppState> {
     let container = this.getTextBindableContainerAtPosition(sceneX, sceneY);
 
     if (hasBoundTextElement(element)) {
-      container = element as ExcalidrawTextContainer;
+      container = element as ChalkAITextContainer;
       sceneX = element.x + element.width / 2;
       sceneY = element.y + element.height / 2;
     }
@@ -8210,7 +8210,7 @@ class App extends React.Component<AppProps, AppState> {
 
   private handleFreeDrawElementOnPointerDown = (
     event: React.PointerEvent<HTMLElement>,
-    elementType: ExcalidrawFreeDrawElement["type"],
+    elementType: ChalkAIFreeDrawElement["type"],
     pointerDownState: PointerDownState,
   ) => {
     // Begin a mark capture. This does not have to update state yet.
@@ -8419,7 +8419,7 @@ class App extends React.Component<AppProps, AppState> {
 
   private handleLinearElementOnPointerDown = (
     event: React.PointerEvent<HTMLElement>,
-    elementType: ExcalidrawLinearElement["type"],
+    elementType: ChalkAILinearElement["type"],
     pointerDownState: PointerDownState,
   ): void => {
     if (event.ctrlKey) {
@@ -8706,7 +8706,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private createGenericElementOnPointerDown = (
-    elementType: ExcalidrawGenericElement["type"] | "embeddable",
+    elementType: ChalkAIGenericElement["type"] | "embeddable",
     pointerDownState: PointerDownState,
   ): void => {
     const [gridX, gridY] = getGridPoint(
@@ -8798,7 +8798,7 @@ class App extends React.Component<AppProps, AppState> {
 
   private maybeCacheReferenceSnapPoints(
     event: KeyboardModifiersObject,
-    selectedElements: ExcalidrawElement[],
+    selectedElements: ChalkAIElement[],
     recomputeAnyways: boolean = false,
   ) {
     if (
@@ -8822,7 +8822,7 @@ class App extends React.Component<AppProps, AppState> {
 
   private maybeCacheVisibleGaps(
     event: KeyboardModifiersObject,
-    selectedElements: ExcalidrawElement[],
+    selectedElements: ChalkAIElement[],
     recomputeAnyways: boolean = false,
   ) {
     if (
@@ -9654,7 +9654,7 @@ class App extends React.Component<AppProps, AppState> {
             const nextSelectedElementIds = {
               ...(shouldReuseSelection && prevState.selectedElementIds),
               ...elementsWithinSelection.reduce(
-                (acc: Record<ExcalidrawElement["id"], true>, element) => {
+                (acc: Record<ChalkAIElement["id"], true>, element) => {
                   acc[element.id] = true;
                   return acc;
                 },
@@ -9894,7 +9894,7 @@ class App extends React.Component<AppProps, AppState> {
           );
           if (element) {
             this.scene.mutateElement(
-              element as ExcalidrawElbowArrowElement,
+              element as ChalkAIElbowArrowElement,
               {},
             );
           }
@@ -10209,7 +10209,7 @@ class App extends React.Component<AppProps, AppState> {
           let nextElements = this.scene.getElementsMapIncludingDeleted();
 
           const updateGroupIdsAfterEditingGroup = (
-            elements: ExcalidrawElement[],
+            elements: ChalkAIElement[],
           ) => {
             if (elements.length > 0) {
               for (const element of elements) {
@@ -10316,7 +10316,7 @@ class App extends React.Component<AppProps, AppState> {
 
         const selectedFrames = this.scene
           .getSelectedElements(this.state)
-          .filter((element): element is ExcalidrawFrameLikeElement =>
+          .filter((element): element is ChalkAIFrameLikeElement =>
             isFrameLikeElement(element),
           );
 
@@ -10746,7 +10746,7 @@ class App extends React.Component<AppProps, AppState> {
           if (boundElement.type === "arrow") {
             const arrow = this.scene.getElement(
               boundElement.id,
-            ) as ExcalidrawArrowElement;
+            ) as ChalkAIArrowElement;
             if (arrow?.startBinding?.elementId === element.id) {
               // NOTE: We use the raw mutateElement() because we don't want history
               // entries or multiplayer updates
@@ -10796,7 +10796,7 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private initializeImage = async (
-    placeholderImageElement: ExcalidrawImageElement,
+    placeholderImageElement: ChalkAIImageElement,
     imageFile: File,
   ) => {
     // at this point this should be guaranteed image file, but we do this check
@@ -10858,7 +10858,7 @@ class App extends React.Component<AppProps, AppState> {
     const dataURL =
       this.files[fileId]?.dataURL || (await getDataURL(imageFile));
 
-    return new Promise<NonDeleted<InitializedExcalidrawImageElement>>(
+    return new Promise<NonDeleted<InitializedChalkAIImageElement>>(
       async (resolve, reject) => {
         try {
           let initializedImageElement = this.getLatestInitializedImageElement(
@@ -10923,14 +10923,14 @@ class App extends React.Component<AppProps, AppState> {
    * and when you don't want to loose those modifications
    */
   private getLatestInitializedImageElement = (
-    imagePlaceholder: ExcalidrawImageElement,
+    imagePlaceholder: ChalkAIImageElement,
     fileId: FileId,
   ) => {
     const latestImageElement =
       this.scene.getElement(imagePlaceholder.id) ?? imagePlaceholder;
 
     return newElementWith(
-      latestImageElement as InitializedExcalidrawImageElement,
+      latestImageElement as InitializedChalkAIImageElement,
       {
         fileId,
       },
@@ -10977,7 +10977,7 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private getImageNaturalDimensions = (
-    imageElement: ExcalidrawImageElement,
+    imageElement: ChalkAIImageElement,
     imageHTML: HTMLImageElement,
   ) => {
     const minHeight = Math.max(this.state.height - 120, 160);
@@ -11007,7 +11007,7 @@ class App extends React.Component<AppProps, AppState> {
   /** updates image cache, refreshing updated elements and/or setting status
       to error for images that fail during <img> element creation */
   private updateImageCache = async (
-    elements: readonly InitializedExcalidrawImageElement[],
+    elements: readonly InitializedChalkAIImageElement[],
     files = this.files,
   ) => {
     const { updatedFiles, erroredFiles } = await _updateImageCache({
@@ -11038,7 +11038,7 @@ class App extends React.Component<AppProps, AppState> {
 
   /** adds new images to imageCache and re-renders if needed */
   private addNewImagesToImageCache = async (
-    imageElements: InitializedExcalidrawImageElement[] = getInitializedImageElements(
+    imageElements: InitializedChalkAIImageElement[] = getInitializedImageElements(
       this.scene.getNonDeletedElements(),
     ),
     files: BinaryFiles = this.files,
@@ -11082,7 +11082,7 @@ class App extends React.Component<AppProps, AppState> {
     }
   };
 
-  private clearSelection(hitElement: ExcalidrawElement | null): void {
+  private clearSelection(hitElement: ChalkAIElement | null): void {
     this.setState((prevState) => ({
       selectedElementIds: makeNextSelectedElementIds({}, prevState),
       activeEmbeddable: null,
@@ -11256,7 +11256,7 @@ class App extends React.Component<AppProps, AppState> {
         if (excalidrawLibrary_ids) {
           const { itemIds } = JSON.parse(
             excalidrawLibrary_ids,
-          ) as ExcalidrawLibraryIds;
+          ) as ChalkAILibraryIds;
           const allLibraryItems = await this.library.getLatestLibrary();
           libraryItems = allLibraryItems.filter((item) =>
             itemIds.includes(item.id),
@@ -11579,7 +11579,7 @@ class App extends React.Component<AppProps, AppState> {
       this.setState({
         elementsToHighlight: getElementsInResizingFrame(
           this.scene.getNonDeletedElements(),
-          newElement as ExcalidrawFrameLikeElement,
+          newElement as ChalkAIFrameLikeElement,
           this.state,
           this.scene.getNonDeletedElementsMap(),
         ),
@@ -11685,7 +11685,7 @@ class App extends React.Component<AppProps, AppState> {
   ): boolean => {
     const selectedElements = this.scene.getSelectedElements(this.state);
     const selectedFrames = selectedElements.filter(
-      (element): element is ExcalidrawFrameLikeElement =>
+      (element): element is ChalkAIFrameLikeElement =>
         isFrameLikeElement(element),
     );
 
@@ -11791,7 +11791,7 @@ class App extends React.Component<AppProps, AppState> {
         pointerDownState.resize.center.y,
       )
     ) {
-      const elementsToHighlight = new Set<ExcalidrawElement>();
+      const elementsToHighlight = new Set<ChalkAIElement>();
       selectedFrames.forEach((frame) => {
         getElementsInResizingFrame(
           this.scene.getNonDeletedElements(),
@@ -11992,7 +11992,7 @@ class App extends React.Component<AppProps, AppState> {
     x: number,
     y: number,
     appState: AppState,
-    container?: ExcalidrawTextContainer | null,
+    container?: ChalkAITextContainer | null,
   ) {
     if (container) {
       let elementCenterX = container.x + container.width / 2;
@@ -12134,7 +12134,7 @@ declare global {
   interface Window {
     h: {
       scene: Scene;
-      elements: readonly ExcalidrawElement[];
+      elements: readonly ChalkAIElement[];
       state: AppState;
       setState: React.Component<any, AppState>["setState"];
       watchState: (prev: any, next: any) => void | undefined;
@@ -12155,7 +12155,7 @@ export const createTestHook = () => {
         get() {
           return this.app?.scene.getElementsIncludingDeleted();
         },
-        set(elements: ExcalidrawElement[]) {
+        set(elements: ChalkAIElement[]) {
           return this.app?.scene.replaceAllElements(
             syncInvalidIndices(elements),
           );

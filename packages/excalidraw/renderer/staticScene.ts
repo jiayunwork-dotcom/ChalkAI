@@ -24,8 +24,8 @@ import { getElementAbsoluteCoords } from "@excalidraw/element";
 
 import type {
   ElementsMap,
-  ExcalidrawFrameLikeElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIFrameLikeElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import {
@@ -44,12 +44,12 @@ import type { StaticCanvasAppState, Zoom } from "../types";
 
 const GridLineColor = {
   [THEME.LIGHT]: {
-    bold: "#dddddd",
-    regular: "#e5e5e5",
+    bold: "#ccc",
+    regular: "#eee",
   },
   [THEME.DARK]: {
-    bold: applyDarkModeFilter("#dddddd"),
-    regular: applyDarkModeFilter("#e5e5e5"),
+    bold: "#333",
+    regular: "#111",
   },
 } as const;
 
@@ -97,10 +97,15 @@ const strokeGrid = (
     const lineDash = [lineWidth * 3, spaceWidth + (lineWidth + spaceWidth)];
 
     context.beginPath();
-    context.setLineDash(isBold ? [] : lineDash);
-    context.strokeStyle = isBold
-      ? GridLineColor[theme].bold
-      : GridLineColor[theme].regular;
+    context.setLineDash([]);
+    // schoolish vertical lines (mostly invisible except the red margin)
+    const isMargin = Math.round(x - scrollX) === gridSize * 2;
+    context.strokeStyle = isMargin
+      ? "rgba(255, 0, 0, 0.5)"
+      : theme === THEME.LIGHT
+        ? "#f0f0f0"
+        : "#111";
+    context.lineWidth = isMargin ? 2 / zoom.value : lineWidth;
     context.moveTo(x, offsetY - gridSize);
     context.lineTo(x, Math.ceil(offsetY + height + gridSize * 2));
     context.stroke();
@@ -118,10 +123,13 @@ const strokeGrid = (
     const lineDash = [lineWidth * 3, spaceWidth + (lineWidth + spaceWidth)];
 
     context.beginPath();
-    context.setLineDash(isBold ? [] : lineDash);
+    context.setLineDash([]);
+    // schoolish notebook blue horizontal lines
     context.strokeStyle = isBold
       ? GridLineColor[theme].bold
-      : GridLineColor[theme].regular;
+      : theme === THEME.LIGHT
+        ? "#d0e0ff" // subtle blue
+        : "#222";
     context.moveTo(offsetX - gridSize, y);
     context.lineTo(Math.ceil(offsetX + width + gridSize * 2), y);
     context.stroke();
@@ -130,7 +138,7 @@ const strokeGrid = (
 };
 
 export const frameClip = (
-  frame: ExcalidrawFrameLikeElement,
+  frame: ChalkAIFrameLikeElement,
   context: CanvasRenderingContext2D,
   renderConfig: StaticCanvasRenderConfig,
   appState: StaticCanvasAppState,
@@ -166,7 +174,7 @@ const linkIconCanvasCache: {
 };
 
 const renderLinkIcon = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   context: CanvasRenderingContext2D,
   appState: StaticCanvasAppState,
   elementsMap: ElementsMap,
@@ -404,7 +412,7 @@ const _renderStaticScene = ({
             (isExporting ||
               (isEmbeddableElement(element) &&
                 renderConfig.embedsValidationStatus.get(element.id) !==
-                  true)) &&
+                true)) &&
             element.width &&
             element.height
           ) {

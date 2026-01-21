@@ -67,10 +67,10 @@ import type { LocalPoint, Radians } from "@excalidraw/math";
 import type {
   Arrowhead,
   ElementsMap,
-  ExcalidrawBindableElement,
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
+  ChalkAIBindableElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
+  ChalkAITextElement,
   FontFamilyValues,
   TextAlign,
   VerticalAlign,
@@ -161,9 +161,9 @@ const getStylesPanelInfo = (app: AppClassProperties) => {
 };
 
 export const changeProperty = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
-  callback: (element: ExcalidrawElement) => ExcalidrawElement,
+  callback: (element: ChalkAIElement) => ChalkAIElement,
   includeBoundText = false,
 ) => {
   const selectedElementIds = arrayToMap(
@@ -184,10 +184,10 @@ export const changeProperty = (
 };
 
 export const getFormValue = function <T extends Primitive>(
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   app: AppClassProperties,
-  getAttribute: (element: ExcalidrawElement) => T,
-  isRelevantElement: true | ((element: ExcalidrawElement) => boolean),
+  getAttribute: (element: ChalkAIElement) => T,
+  isRelevantElement: true | ((element: ChalkAIElement) => boolean),
   defaultValue: T | ((isSomeElementSelected: boolean) => T),
 ): T {
   const editingTextElement = app.state.editingTextElement;
@@ -224,8 +224,8 @@ export const getFormValue = function <T extends Primitive>(
 };
 
 const offsetElementAfterFontResize = (
-  prevElement: ExcalidrawTextElement,
-  nextElement: ExcalidrawTextElement,
+  prevElement: ChalkAITextElement,
+  nextElement: ChalkAITextElement,
   scene: Scene,
 ) => {
   if (isBoundToContainer(nextElement) || !nextElement.autoResize) {
@@ -238,18 +238,18 @@ const offsetElementAfterFontResize = (
         : prevElement.x +
           (prevElement.width - nextElement.width) /
             (prevElement.textAlign === "center" ? 2 : 1),
-    // centering vertically is non-standard, but for Excalidraw I think
+    // centering vertically is non-standard, but for ChalkAI I think
     // it makes sense
     y: prevElement.y + (prevElement.height - nextElement.height) / 2,
   });
 };
 
 const changeFontSize = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
   app: AppClassProperties,
-  getNewFontSize: (element: ExcalidrawTextElement) => number,
-  fallbackValue?: ExcalidrawTextElement["fontSize"],
+  getNewFontSize: (element: ChalkAITextElement) => number,
+  fallbackValue?: ChalkAITextElement["fontSize"],
 ) => {
   const newFontSizes = new Set<number>();
 
@@ -261,7 +261,7 @@ const changeFontSize = (
         const newFontSize = getNewFontSize(oldElement);
         newFontSizes.add(newFontSize);
 
-        let newElement: ExcalidrawTextElement = newElementWith(oldElement, {
+        let newElement: ChalkAITextElement = newElementWith(oldElement, {
           fontSize: newFontSize,
         });
         redrawTextBoundingBox(
@@ -458,7 +458,7 @@ export const actionChangeBackgroundColor = register<
   },
 });
 
-export const actionChangeFillStyle = register<ExcalidrawElement["fillStyle"]>({
+export const actionChangeFillStyle = register<ChalkAIElement["fillStyle"]>({
   name: "changeFillStyle",
   label: "labels.fill",
   trackEvent: false,
@@ -541,7 +541,7 @@ export const actionChangeFillStyle = register<ExcalidrawElement["fillStyle"]>({
 });
 
 export const actionChangeStrokeWidth = register<
-  ExcalidrawElement["strokeWidth"]
+  ChalkAIElement["strokeWidth"]
 >({
   name: "changeStrokeWidth",
   label: "labels.strokeWidth",
@@ -598,7 +598,7 @@ export const actionChangeStrokeWidth = register<
   ),
 });
 
-export const actionChangeSloppiness = register<ExcalidrawElement["roughness"]>({
+export const actionChangeSloppiness = register<ChalkAIElement["roughness"]>({
   name: "changeSloppiness",
   label: "labels.sloppiness",
   trackEvent: false,
@@ -653,7 +653,7 @@ export const actionChangeSloppiness = register<ExcalidrawElement["roughness"]>({
 });
 
 export const actionChangeStrokeStyle = register<
-  ExcalidrawElement["strokeStyle"]
+  ChalkAIElement["strokeStyle"]
 >({
   name: "changeStrokeStyle",
   label: "labels.strokeStyle",
@@ -707,7 +707,7 @@ export const actionChangeStrokeStyle = register<
   ),
 });
 
-export const actionChangeOpacity = register<ExcalidrawElement["opacity"]>({
+export const actionChangeOpacity = register<ChalkAIElement["opacity"]>({
   name: "changeOpacity",
   label: "labels.opacity",
   trackEvent: false,
@@ -731,7 +731,7 @@ export const actionChangeOpacity = register<ExcalidrawElement["opacity"]>({
   ),
 });
 
-export const actionChangeFontSize = register<ExcalidrawTextElement["fontSize"]>(
+export const actionChangeFontSize = register<ChalkAITextElement["fontSize"]>(
   {
     name: "changeFontSize",
     label: "labels.fontSize",
@@ -955,7 +955,7 @@ export const actionChangeFontFamily = register<{
           i < selectedTextElements.length &&
           textLengthAccumulator < 5000
         ) {
-          const textElement = selectedTextElements[i] as ExcalidrawTextElement;
+          const textElement = selectedTextElements[i] as ChalkAITextElement;
           textLengthAccumulator += textElement?.originalText.length || 0;
           i++;
         }
@@ -976,8 +976,8 @@ export const actionChangeFontFamily = register<{
 
     if (nextFontFamily && !skipOnHoverRender) {
       const elementContainerMapping = new Map<
-        ExcalidrawTextElement,
-        ExcalidrawElement | null
+        ChalkAITextElement,
+        ChalkAIElement | null
       >();
       let uniqueChars = new Set<string>();
       let skipFontFaceCheck = false;
@@ -1008,7 +1008,7 @@ export const actionChangeFontFamily = register<{
               (oldElement.fontFamily !== nextFontFamily ||
                 currentItemFontFamily) // force update on selection
             ) {
-              const newElement: ExcalidrawTextElement = newElementWith(
+              const newElement: ChalkAITextElement = newElementWith(
                 oldElement,
                 {
                   fontFamily: nextFontFamily,
@@ -1069,7 +1069,7 @@ export const actionChangeFontFamily = register<{
             if (latestElement) {
               // trigger async redraw
               redrawTextBoundingBox(
-                latestElement as ExcalidrawTextElement,
+                latestElement as ChalkAITextElement,
                 latestContainer,
                 app.scene,
               );
@@ -1094,7 +1094,7 @@ export const actionChangeFontFamily = register<{
 
     const selectedFontFamily = useMemo(() => {
       const getFontFamily = (
-        elementsArray: readonly ExcalidrawElement[],
+        elementsArray: readonly ChalkAIElement[],
         elementsMap: ElementsMap,
       ) =>
         getFormValue(
@@ -1279,7 +1279,7 @@ export const actionChangeTextAlign = register<TextAlign>({
         appState,
         (oldElement) => {
           if (isTextElement(oldElement)) {
-            const newElement: ExcalidrawTextElement = newElementWith(
+            const newElement: ChalkAITextElement = newElementWith(
               oldElement,
               { textAlign: value },
             );
@@ -1380,7 +1380,7 @@ export const actionChangeVerticalAlign = register<VerticalAlign>({
         appState,
         (oldElement) => {
           if (isTextElement(oldElement)) {
-            const newElement: ExcalidrawTextElement = newElementWith(
+            const newElement: ChalkAITextElement = newElementWith(
               oldElement,
               { verticalAlign: value },
             );
@@ -1642,12 +1642,12 @@ export const actionChangeArrowhead = register<{
           const { position, type } = value;
 
           if (position === "start") {
-            const element: ExcalidrawLinearElement = newElementWith(el, {
+            const element: ChalkAILinearElement = newElementWith(el, {
               startArrowhead: type,
             });
             return element;
           } else if (position === "end") {
-            const element: ExcalidrawLinearElement = newElementWith(el, {
+            const element: ChalkAILinearElement = newElementWith(el, {
               endArrowhead: type,
             });
             return element;
@@ -1811,12 +1811,12 @@ export const actionChangeArrowType = register<keyof typeof ARROW_TYPE>({
           newElement.startBinding &&
           (elementsMap.get(
             newElement.startBinding.elementId,
-          ) as ExcalidrawBindableElement);
+          ) as ChalkAIBindableElement);
         const endElement =
           newElement.endBinding &&
           (elementsMap.get(
             newElement.endBinding.elementId,
-          ) as ExcalidrawBindableElement);
+          ) as ChalkAIBindableElement);
 
         const startBinding =
           startElement && newElement.startBinding
@@ -1864,7 +1864,7 @@ export const actionChangeArrowType = register<keyof typeof ARROW_TYPE>({
         if (newElement.startBinding) {
           const startElement = elementsMap.get(
             newElement.startBinding.elementId,
-          ) as ExcalidrawBindableElement;
+          ) as ChalkAIBindableElement;
           if (startElement) {
             bindBindingElement(
               newElement,
@@ -1878,7 +1878,7 @@ export const actionChangeArrowType = register<keyof typeof ARROW_TYPE>({
         if (newElement.endBinding) {
           const endElement = elementsMap.get(
             newElement.endBinding.elementId,
-          ) as ExcalidrawBindableElement;
+          ) as ChalkAIBindableElement;
           if (endElement) {
             bindBindingElement(
               newElement,
@@ -1906,7 +1906,7 @@ export const actionChangeArrowType = register<keyof typeof ARROW_TYPE>({
       const selected = newElements.find((el) => el.id === selectedId);
       if (selected) {
         newState.selectedLinearElement = new LinearElementEditor(
-          selected as ExcalidrawLinearElement,
+          selected as ChalkAILinearElement,
           arrayToMap(elements),
         );
       }

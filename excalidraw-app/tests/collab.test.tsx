@@ -12,7 +12,7 @@ import { StoreIncrement } from "@excalidraw/element";
 
 import type { DurableIncrement, EphemeralIncrement } from "@excalidraw/element";
 
-import ExcalidrawApp from "../App";
+import ChalkAIApp from "../App";
 
 const { h } = window;
 
@@ -73,7 +73,7 @@ describe("collaboration", () => {
     const durableIncrements: DurableIncrement[] = [];
     const ephemeralIncrements: EphemeralIncrement[] = [];
 
-    await render(<ExcalidrawApp />);
+    await render(<ChalkAIApp />);
 
     h.store.onStoreIncrementEmitter.on((increment) => {
       if (StoreIncrement.isDurable(increment)) {
@@ -143,7 +143,7 @@ describe("collaboration", () => {
   });
 
   it("should allow to undo / redo even on force-deleted elements", async () => {
-    await render(<ExcalidrawApp />);
+    await render(<ChalkAIApp />);
     const rect1Props = {
       type: "rectangle",
       id: "A",

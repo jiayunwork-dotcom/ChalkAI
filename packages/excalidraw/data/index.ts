@@ -15,9 +15,9 @@ import { isFrameLikeElement } from "@excalidraw/element";
 import { getElementsOverlappingFrame } from "@excalidraw/element";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawFrameLikeElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIElement,
+  ChalkAIFrameLikeElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import {
@@ -41,12 +41,12 @@ import type { AppState, BinaryFiles } from "../types";
 export { loadFromBlob } from "./blob";
 export { loadFromJSON, saveAsJSON } from "./json";
 
-export type ExportedElements = readonly NonDeletedExcalidrawElement[] & {
+export type ExportedElements = readonly NonDeletedChalkAIElement[] & {
   _brand: "exportedElements";
 };
 
 export const prepareElementsForExport = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   { selectedElementIds }: Pick<AppState, "selectedElementIds">,
   exportSelectionOnly: boolean,
 ) => {
@@ -56,7 +56,7 @@ export const prepareElementsForExport = (
     exportSelectionOnly &&
     isSomeElementSelected(elements, { selectedElementIds });
 
-  let exportingFrame: ExcalidrawFrameLikeElement | null = null;
+  let exportingFrame: ChalkAIFrameLikeElement | null = null;
   let exportedElements = isExportingSelection
     ? getSelectedElements(
         elements,
@@ -111,7 +111,7 @@ export const exportCanvas = async (
     /** filename, if applicable */
     name?: string;
     fileHandle?: FileSystemHandle | null;
-    exportingFrame: ExcalidrawFrameLikeElement | null;
+    exportingFrame: ChalkAIFrameLikeElement | null;
   },
 ) => {
   if (elements.length === 0) {

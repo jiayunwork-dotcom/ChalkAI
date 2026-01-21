@@ -34,8 +34,8 @@ import { t } from "../../i18n";
 import {
   useApp,
   useAppProps,
-  useExcalidrawActionManager,
-  useExcalidrawSetAppState,
+  useChalkAIActionManager,
+  useChalkAISetAppState,
 } from "../App";
 import { Dialog } from "../Dialog";
 import { InlineIcon } from "../InlineIcon";
@@ -153,7 +153,7 @@ type CommandPaletteProps = {
 export const CommandPalette = Object.assign(
   (props: CommandPaletteProps) => {
     const uiAppState = useUIAppState();
-    const setAppState = useExcalidrawSetAppState();
+    const setAppState = useChalkAISetAppState();
 
     useEffect(() => {
       const commandPaletteShortcut = (event: KeyboardEvent) => {
@@ -201,9 +201,9 @@ function CommandPaletteInner({
 }: CommandPaletteProps) {
   const app = useApp();
   const uiAppState = useUIAppState();
-  const setAppState = useExcalidrawSetAppState();
+  const setAppState = useChalkAISetAppState();
   const appProps = useAppProps();
-  const actionManager = useExcalidrawActionManager();
+  const actionManager = useChalkAIActionManager();
 
   const [lastUsed, setLastUsed] = useAtom(lastUsedPaletteItem);
   const [allCommands, setAllCommands] = useState<
@@ -581,7 +581,7 @@ function CommandPaletteInner({
           },
         },
         {
-          label: `${t("toolBar.mermaidToExcalidraw")}...`,
+          label: `${t("toolBar.mermaidToChalkAI")}...`,
           category: DEFAULT_CATEGORIES.tools,
           icon: mermaidLogoIcon,
           viewMode: false,

@@ -58,17 +58,17 @@ import type { LocalPoint, Radians } from "@excalidraw/math";
 import type {
   ElementsMap,
   ElementsMapOrArray,
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawTextElement,
+  ChalkAIArrowElement,
+  ChalkAIBindableElement,
+  ChalkAIElbowArrowElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
+  ChalkAISelectionElement,
+  ChalkAITextElement,
   FixedPointBinding,
   FontFamilyValues,
   NonDeletedSceneElementsMap,
-  OrderedExcalidrawElement,
+  OrderedChalkAIElement,
   StrokeRoundness,
 } from "@excalidraw/element/types";
 
@@ -90,7 +90,7 @@ type RestoredAppState = Omit<
   "offsetTop" | "offsetLeft" | "width" | "height"
 >;
 
-export const AllowedExcalidrawActiveTools: Record<
+export const AllowedChalkAIActiveTools: Record<
   AppState["activeTool"]["type"],
   boolean
 > = {
@@ -114,7 +114,7 @@ export const AllowedExcalidrawActiveTools: Record<
 };
 
 export type RestoredDataState = {
-  elements: OrderedExcalidrawElement[];
+  elements: OrderedChalkAIElement[];
   appState: RestoredAppState;
   files: BinaryFiles;
 };
@@ -128,7 +128,7 @@ const getFontFamilyByName = (fontFamilyName: string): FontFamilyValues => {
   return DEFAULT_FONT_FAMILY;
 };
 
-const repairBinding = <T extends ExcalidrawArrowElement>(
+const repairBinding = <T extends ChalkAIArrowElement>(
   element: T,
   binding: FixedPointBinding | null,
   targetElementsMap: Readonly<ElementsMap>,
@@ -147,8 +147,8 @@ const repairBinding = <T extends ExcalidrawArrowElement>(
 
     if (isElbowArrow(element)) {
       const fixedPointBinding:
-        | ExcalidrawElbowArrowElement["startBinding"]
-        | ExcalidrawElbowArrowElement["endBinding"] = {
+        | ChalkAIElbowArrowElement["startBinding"]
+        | ChalkAIElbowArrowElement["endBinding"] = {
         ...binding,
         fixedPoint: normalizeFixedPoint(binding.fixedPoint ?? [0, 0]),
         mode: binding.mode || "orbit",
@@ -181,13 +181,13 @@ const repairBinding = <T extends ExcalidrawArrowElement>(
     // ---------------------------------------------------------------------------
 
     const targetBoundElement =
-      (targetElementsMap.get(binding.elementId) as ExcalidrawBindableElement) ||
+      (targetElementsMap.get(binding.elementId) as ChalkAIBindableElement) ||
       undefined;
     const boundElement =
       targetBoundElement ||
       (existingElementsMap?.get(
         binding.elementId,
-      ) as ExcalidrawBindableElement) ||
+      ) as ChalkAIBindableElement) ||
       undefined;
     const elementsMap = targetBoundElement
       ? targetElementsMap
@@ -237,14 +237,14 @@ const repairBinding = <T extends ExcalidrawArrowElement>(
 };
 
 const restoreElementWithProperties = <
-  T extends Required<Omit<ExcalidrawElement, "customData">> & {
-    customData?: ExcalidrawElement["customData"];
+  T extends Required<Omit<ChalkAIElement, "customData">> & {
+    customData?: ChalkAIElement["customData"];
     /** @deprecated */
-    boundElementIds?: readonly ExcalidrawElement["id"][];
+    boundElementIds?: readonly ChalkAIElement["id"][];
     /** @deprecated */
     strokeSharpness?: StrokeRoundness;
   },
-  K extends Pick<T, keyof Omit<Required<T>, keyof ExcalidrawElement>>,
+  K extends Pick<T, keyof Omit<Required<T>, keyof ChalkAIElement>>,
 >(
   element: T,
   extra: Pick<
@@ -253,9 +253,9 @@ const restoreElementWithProperties = <
     // @ts-ignore TS complains here but type checks the call sites fine.
     keyof K
   > &
-    Partial<Pick<ExcalidrawElement, "type" | "x" | "y" | "customData">>,
+    Partial<Pick<ChalkAIElement, "type" | "x" | "y" | "customData">>,
 ): T => {
-  const base: Pick<T, keyof ExcalidrawElement> = {
+  const base: Pick<T, keyof ChalkAIElement> = {
     type: extra.type || element.type,
     // all elements must have version > 0 so getSceneVersion() will pick up
     // newly added elements
@@ -324,7 +324,7 @@ const restoreElementWithProperties = <
 
 export const restoreElement = (
   /** element to be restored */
-  element: Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
+  element: Exclude<ChalkAIElement, ChalkAISelectionElement>,
   /** all elements to be restored */
   targetElementsMap: Readonly<ElementsMap>,
   /** used for additional context */
@@ -447,14 +447,14 @@ export const restoreElement = (
       const base = {
         type: element.type,
         startBinding: repairBinding(
-          element as ExcalidrawArrowElement,
+          element as ChalkAIArrowElement,
           element.startBinding,
           targetElementsMap,
           existingElementsMap,
           "start",
         ),
         endBinding: repairBinding(
-          element as ExcalidrawArrowElement,
+          element as ChalkAIArrowElement,
           element.endBinding,
           targetElementsMap,
           existingElementsMap,
@@ -465,13 +465,13 @@ export const restoreElement = (
         points,
         x,
         y,
-        elbowed: (element as ExcalidrawArrowElement).elbowed,
+        elbowed: (element as ChalkAIArrowElement).elbowed,
         ...getSizeFromPoints(points),
       };
 
       // TODO: Separate arrow from linear element
       const restoredElement = isElbowArrow(element)
-        ? restoreElementWithProperties(element as ExcalidrawElbowArrowElement, {
+        ? restoreElementWithProperties(element as ChalkAIElbowArrowElement, {
             ...base,
             elbowed: true,
             fixedSegments:
@@ -481,7 +481,7 @@ export const restoreElement = (
             startIsSpecial: element.startIsSpecial,
             endIsSpecial: element.endIsSpecial,
           })
-        : restoreElementWithProperties(element as ExcalidrawArrowElement, base);
+        : restoreElementWithProperties(element as ChalkAIArrowElement, base);
 
       return {
         ...restoredElement,
@@ -519,18 +519,18 @@ export const restoreElement = (
  * NOTE mutates elements.
  */
 const repairContainerElement = (
-  container: Mutable<ExcalidrawElement>,
-  elementsMap: Map<string, Mutable<ExcalidrawElement>>,
+  container: Mutable<ChalkAIElement>,
+  elementsMap: Map<string, Mutable<ChalkAIElement>>,
 ) => {
   if (container.boundElements) {
     // copy because we're not cloning on restore, and we don't want to mutate upstream
     const boundElements = container.boundElements.slice();
 
     // dedupe bindings & fix boundElement.containerId if not set already
-    const boundIds = new Set<ExcalidrawElement["id"]>();
+    const boundIds = new Set<ChalkAIElement["id"]>();
     container.boundElements = boundElements.reduce(
       (
-        acc: Mutable<NonNullable<ExcalidrawElement["boundElements"]>>,
+        acc: Mutable<NonNullable<ChalkAIElement["boundElements"]>>,
         binding,
       ) => {
         const boundElement = elementsMap.get(binding.id);
@@ -567,8 +567,8 @@ const repairContainerElement = (
  * NOTE mutates elements.
  */
 const repairBoundElement = (
-  boundElement: Mutable<ExcalidrawTextElement>,
-  elementsMap: Map<string, Mutable<ExcalidrawElement>>,
+  boundElement: Mutable<ChalkAITextElement>,
+  elementsMap: Map<string, Mutable<ChalkAIElement>>,
 ) => {
   const container = boundElement.containerId
     ? elementsMap.get(boundElement.containerId)
@@ -606,8 +606,8 @@ const repairBoundElement = (
  * NOTE mutates elements.
  */
 const repairFrameMembership = (
-  element: Mutable<ExcalidrawElement>,
-  elementsMap: Map<string, Mutable<ExcalidrawElement>>,
+  element: Mutable<ChalkAIElement>,
+  elementsMap: Map<string, Mutable<ChalkAIElement>>,
 ) => {
   if (element.frameId) {
     const containingFrame = elementsMap.get(element.frameId);
@@ -618,7 +618,7 @@ const repairFrameMembership = (
   }
 };
 
-export const restoreElements = <T extends ExcalidrawElement>(
+export const restoreElements = <T extends ChalkAIElement>(
   targetElements: readonly T[] | undefined | null,
   /** used for additional context (e.g. repairing arrow bindings) */
   existingElements: Readonly<ElementsMapOrArray> | null | undefined,
@@ -629,7 +629,7 @@ export const restoreElements = <T extends ExcalidrawElement>(
         deleteInvisibleElements?: boolean;
       }
     | undefined,
-): CombineBrandsIfNeeded<T, OrderedExcalidrawElement> => {
+): CombineBrandsIfNeeded<T, OrderedChalkAIElement> => {
   // used to detect duplicate top-level element ids
   const existingIds = new Set<string>();
   const targetElementsMap = arrayToMap(targetElements || []);
@@ -643,7 +643,7 @@ export const restoreElements = <T extends ExcalidrawElement>(
       if (element.type === "selection") {
         return elements;
       }
-      let migratedElement: ExcalidrawElement | null;
+      let migratedElement: ChalkAIElement | null;
       try {
         migratedElement = restoreElement(
           element,
@@ -680,13 +680,13 @@ export const restoreElements = <T extends ExcalidrawElement>(
       }
 
       return elements;
-    }, [] as ExcalidrawElement[]),
+    }, [] as ChalkAIElement[]),
   );
 
   if (!opts?.repairBindings) {
     return restoredElements as CombineBrandsIfNeeded<
       T,
-      OrderedExcalidrawElement
+      OrderedChalkAIElement
     >;
   }
 
@@ -720,14 +720,14 @@ export const restoreElements = <T extends ExcalidrawElement>(
         (!restoredElementsMap.has(element.startBinding.elementId) ||
           !isArrowElement(element))
       ) {
-        (element as Mutable<ExcalidrawLinearElement>).startBinding = null;
+        (element as Mutable<ChalkAILinearElement>).startBinding = null;
       }
       if (
         element.endBinding &&
         (!restoredElementsMap.has(element.endBinding.elementId) ||
           !isArrowElement(element))
       ) {
-        (element as Mutable<ExcalidrawLinearElement>).endBinding = null;
+        (element as Mutable<ChalkAILinearElement>).endBinding = null;
       }
     }
   }
@@ -797,7 +797,7 @@ export const restoreElements = <T extends ExcalidrawElement>(
     }
 
     return element;
-  }) as CombineBrandsIfNeeded<T, OrderedExcalidrawElement>;
+  }) as CombineBrandsIfNeeded<T, OrderedChalkAIElement>;
 };
 
 /**
@@ -810,7 +810,7 @@ export const restoreElements = <T extends ExcalidrawElement>(
  * it does not apply universally (e.g. we don't want to do this for collab
  * updates).
  */
-export const bumpElementVersions = <T extends ExcalidrawElement>(
+export const bumpElementVersions = <T extends ChalkAIElement>(
   targetElements: readonly T[],
   localElements: Readonly<ElementsMapOrArray> | null | undefined,
 ) => {
@@ -917,7 +917,7 @@ export const restoreAppState = (
       ...updateActiveTool(
         defaultAppState,
         nextAppState.activeTool.type &&
-          AllowedExcalidrawActiveTools[nextAppState.activeTool.type]
+          AllowedChalkAIActiveTools[nextAppState.activeTool.type]
           ? nextAppState.activeTool
           : { type: "selection" },
       ),

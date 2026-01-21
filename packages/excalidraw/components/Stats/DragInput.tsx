@@ -7,11 +7,11 @@ import { deepCopyElement } from "@excalidraw/element";
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
 
-import { useApp, useExcalidrawSetAppState } from "../App";
+import { useApp, useChalkAISetAppState } from "../App";
 import { InlineIcon } from "../InlineIcon";
 
 import { SMALLEST_DELTA } from "./utils";
@@ -23,7 +23,7 @@ import type { AppState } from "../../types";
 
 export type DragInputCallbackType<
   P extends StatsInputProperty,
-  E = ExcalidrawElement,
+  E = ChalkAIElement,
 > = (props: {
   accumulatedChange: number;
   instantChange: number;
@@ -37,19 +37,19 @@ export type DragInputCallbackType<
   originalAppState: AppState;
   setInputValue: (value: number) => void;
   app: ReturnType<typeof useApp>;
-  setAppState: ReturnType<typeof useExcalidrawSetAppState>;
+  setAppState: ReturnType<typeof useChalkAISetAppState>;
 }) => void;
 
-export type DragFinishedCallbackType<E = ExcalidrawElement> = (props: {
+export type DragFinishedCallbackType<E = ChalkAIElement> = (props: {
   app: ReturnType<typeof useApp>;
-  setAppState: ReturnType<typeof useExcalidrawSetAppState>;
+  setAppState: ReturnType<typeof useChalkAISetAppState>;
   originalElements: readonly E[] | null;
   originalAppState: AppState;
 }) => void;
 
 interface StatsDragInputProps<
   T extends StatsInputProperty,
-  E = ExcalidrawElement,
+  E = ChalkAIElement,
 > {
   label: string | React.ReactNode;
   icon?: React.ReactNode;
@@ -68,7 +68,7 @@ interface StatsDragInputProps<
 
 const StatsDragInput = <
   T extends StatsInputProperty,
-  E extends ExcalidrawElement = ExcalidrawElement,
+  E extends ChalkAIElement = ChalkAIElement,
 >({
   label,
   icon,
@@ -84,7 +84,7 @@ const StatsDragInput = <
   dragFinishedCallback,
 }: StatsDragInputProps<T, E>) => {
   const app = useApp();
-  const setAppState = useExcalidrawSetAppState();
+  const setAppState = useChalkAISetAppState();
   const inputRef = useRef<HTMLInputElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
 

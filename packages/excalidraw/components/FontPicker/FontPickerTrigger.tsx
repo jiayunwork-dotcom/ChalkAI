@@ -8,7 +8,7 @@ import { t } from "../../i18n";
 import { ButtonIcon } from "../ButtonIcon";
 import { TextIcon } from "../icons";
 
-import { useExcalidrawSetAppState } from "../App";
+import { useChalkAISetAppState } from "../App";
 
 interface FontPickerTriggerProps {
   selectedFontFamily: FontFamilyValues | null;
@@ -21,7 +21,7 @@ export const FontPickerTrigger = ({
   isOpened = false,
   compactMode = false,
 }: FontPickerTriggerProps) => {
-  const setAppState = useExcalidrawSetAppState();
+  const setAppState = useChalkAISetAppState();
 
   const compactStyle = compactMode
     ? {

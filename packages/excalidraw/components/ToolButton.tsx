@@ -10,7 +10,7 @@ import { AbortError } from "../errors";
 import "./ToolIcon.scss";
 
 import Spinner from "./Spinner";
-import { useExcalidrawContainer } from "./App";
+import { useChalkAIContainer } from "./App";
 
 import type { CSSProperties } from "react";
 
@@ -70,7 +70,7 @@ export const ToolButton = React.forwardRef(
     }: ToolButtonProps,
     ref,
   ) => {
-    const { id: excalId } = useExcalidrawContainer();
+    const { id: excalId } = useChalkAIContainer();
     const innerRef = React.useRef(null);
     React.useImperativeHandle(ref, () => innerRef.current);
     const sizeCn = `ToolIcon_size_${size}`;

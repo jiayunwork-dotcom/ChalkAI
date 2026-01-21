@@ -23,7 +23,7 @@ import {
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { t } from "../i18n";
 import { getSelectedElements, isSomeElementSelected } from "../scene";
@@ -37,7 +37,7 @@ import { register } from "./register";
 import type { AppClassProperties, AppState } from "../types";
 
 const deleteSelectedElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
   app: AppClassProperties,
 ) => {
@@ -48,11 +48,11 @@ const deleteSelectedElements = (
     ).map((el) => el.id),
   );
 
-  const selectedElementIds: Record<ExcalidrawElement["id"], true> = {};
+  const selectedElementIds: Record<ChalkAIElement["id"], true> = {};
 
   const elementsMap = app.scene.getNonDeletedElementsMap();
 
-  const processedElements = new Set<ExcalidrawElement["id"]>();
+  const processedElements = new Set<ChalkAIElement["id"]>();
 
   for (const frameId of framesToBeDeleted) {
     const frameChildren = getFrameChildren(elements, frameId);
@@ -188,7 +188,7 @@ const deleteSelectedElements = (
 
 const handleGroupEditingState = (
   appState: AppState,
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
 ): AppState => {
   if (appState.editingGroupId) {
     const siblingElements = getElementsInGroup(

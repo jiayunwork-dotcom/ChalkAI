@@ -21,11 +21,11 @@ import type { ValueOf } from "@excalidraw/common/utility-types";
 
 import type { IMAGE_MIME_TYPES, STRING_MIME_TYPES } from "@excalidraw/common";
 import type {
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
-import { ExcalidrawError } from "./errors";
+import { ChalkAIError } from "./errors";
 import {
   createFile,
   getFileHandle,
@@ -43,7 +43,7 @@ import type { BinaryFiles } from "./types";
 
 type ElementsClipboard = {
   type: typeof EXPORT_DATA_TYPES.excalidrawClipboard;
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   files: BinaryFiles | undefined;
 };
 
@@ -51,7 +51,7 @@ export type PastedMixedContent = { type: "text" | "imageUrl"; value: string }[];
 
 export interface ClipboardData {
   spreadsheet?: Spreadsheet;
-  elements?: readonly ExcalidrawElement[];
+  elements?: readonly ChalkAIElement[];
   files?: BinaryFiles;
   text?: string;
   mixedContent?: PastedMixedContent;
@@ -79,7 +79,7 @@ export const probablySupportsClipboardBlob =
 
 const clipboardContainsElements = (
   contents: any,
-): contents is { elements: ExcalidrawElement[]; files?: BinaryFiles } => {
+): contents is { elements: ChalkAIElement[]; files?: BinaryFiles } => {
   if (
     [
       EXPORT_DATA_TYPES.excalidraw,
@@ -150,7 +150,7 @@ export const serializeAsClipboardJSON = ({
   elements,
   files,
 }: {
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   files: BinaryFiles | null;
 }) => {
   const elementsMap = arrayToMap(elements);
@@ -199,7 +199,7 @@ export const serializeAsClipboardJSON = ({
 };
 
 export const copyToClipboard = async (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   files: BinaryFiles | null,
   /** supply if available to make the operation more certain to succeed */
   clipboardEvent?: ClipboardEvent | null,
@@ -316,11 +316,11 @@ export const readSystemClipboard = async () => {
           const file = createFile(imageBlob, type, undefined);
           types[type] = file;
         } else {
-          throw new ExcalidrawError(`Unsupported clipboard type: ${type}`);
+          throw new ChalkAIError(`Unsupported clipboard type: ${type}`);
         }
       } catch (error: any) {
         console.warn(
-          error instanceof ExcalidrawError
+          error instanceof ChalkAIError
             ? error.message
             : `Cannot retrieve ${type} from clipboardItem: ${error.message}`,
         );

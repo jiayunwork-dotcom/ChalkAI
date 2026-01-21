@@ -11,7 +11,7 @@ import { ToolButton } from "./ToolButton";
 
 import "./ToolPopover.scss";
 
-import { useExcalidrawContainer } from "./App";
+import { useChalkAIContainer } from "./App";
 
 import type { AppClassProperties } from "../types";
 
@@ -52,7 +52,7 @@ export const ToolPopover = ({
   const currentType = activeTool.type;
   const isActive = displayedOption.type === currentType;
   const SIDE_OFFSET = 32 / 2 + 10;
-  const { container } = useExcalidrawContainer();
+  const { container } = useChalkAIContainer();
 
   // if currentType is not in options, close popup
   if (!options.some((o) => o.type === currentType) && isPopupOpen) {

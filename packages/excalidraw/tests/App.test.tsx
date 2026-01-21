@@ -3,7 +3,7 @@ import { vi } from "vitest";
 
 import { reseed } from "@excalidraw/common";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import * as StaticScene from "../renderer/staticScene";
 import { render, queryByTestId, unmountComponent } from "../tests/test-utils";
 
@@ -35,7 +35,7 @@ describe("Test <App/>", () => {
       };
     };
 
-    await render(<Excalidraw />);
+    await render(<ChalkAI />);
     expect(
       queryByTestId(
         document.querySelector(".excalidraw-modal-container")!,

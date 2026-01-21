@@ -17,9 +17,9 @@ import type { UserIdleState } from "@excalidraw/common";
 import type { ImportedDataState } from "@excalidraw/excalidraw/data/types";
 import type { SceneBounds } from "@excalidraw/element";
 import type {
-  ExcalidrawElement,
+  ChalkAIElement,
   FileId,
-  OrderedExcalidrawElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 import type {
   AppState,
@@ -40,12 +40,12 @@ import { saveFilesToFirebase } from "./firebase";
 
 import type { WS_SUBTYPES } from "../app_constants";
 
-export type SyncableExcalidrawElement = OrderedExcalidrawElement &
-  MakeBrand<"SyncableExcalidrawElement">;
+export type SyncableChalkAIElement = OrderedChalkAIElement &
+  MakeBrand<"SyncableChalkAIElement">;
 
 export const isSyncableElement = (
-  element: OrderedExcalidrawElement,
-): element is SyncableExcalidrawElement => {
+  element: OrderedChalkAIElement,
+): element is SyncableChalkAIElement => {
   if (element.isDeleted) {
     if (element.updated > Date.now() - DELETED_ELEMENT_TIMEOUT) {
       return true;
@@ -56,11 +56,11 @@ export const isSyncableElement = (
 };
 
 export const getSyncableElements = (
-  elements: readonly OrderedExcalidrawElement[],
+  elements: readonly OrderedChalkAIElement[],
 ) =>
   elements.filter((element) =>
     isSyncableElement(element),
-  ) as SyncableExcalidrawElement[];
+  ) as SyncableChalkAIElement[];
 
 const BACKEND_V2_GET = import.meta.env.VITE_APP_BACKEND_V2_GET_URL;
 const BACKEND_V2_POST = import.meta.env.VITE_APP_BACKEND_V2_POST_URL;
@@ -83,13 +83,13 @@ export type SocketUpdateDataSource = {
   SCENE_INIT: {
     type: WS_SUBTYPES.INIT;
     payload: {
-      elements: readonly OrderedExcalidrawElement[];
+      elements: readonly OrderedChalkAIElement[];
     };
   };
   SCENE_UPDATE: {
     type: WS_SUBTYPES.UPDATE;
     payload: {
-      elements: readonly OrderedExcalidrawElement[];
+      elements: readonly OrderedChalkAIElement[];
     };
   };
   MOUSE_LOCATION: {
@@ -246,7 +246,7 @@ type ExportToBackendResult =
   | { url: string; errorMessage: null };
 
 export const exportToBackend = async (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: Partial<AppState>,
   files: BinaryFiles,
 ): Promise<ExportToBackendResult> => {

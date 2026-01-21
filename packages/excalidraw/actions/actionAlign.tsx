@@ -12,7 +12,7 @@ import { CaptureUpdateAction } from "@excalidraw/element";
 
 import { getSelectedElementsByGroup } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Alignment } from "@excalidraw/element";
 
@@ -53,7 +53,7 @@ export const alignActionsPredicate = (
 };
 
 const alignSelectedElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: Readonly<AppState>,
   app: AppClassProperties,
   alignment: Alignment,

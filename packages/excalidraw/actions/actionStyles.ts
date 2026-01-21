@@ -15,7 +15,7 @@ import {
   getDefaultRoundnessTypeForElement,
   isFrameLikeElement,
   isArrowElement,
-  isExcalidrawElement,
+  isChalkAIElement,
   isTextElement,
 } from "@excalidraw/element";
 
@@ -26,7 +26,7 @@ import {
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawTextElement } from "@excalidraw/element/types";
+import type { ChalkAITextElement } from "@excalidraw/element/types";
 
 import { paintIcon } from "../components/icons";
 
@@ -78,7 +78,7 @@ export const actionPasteStyles = register({
     const elementsCopied = JSON.parse(copiedStyles);
     const pastedElement = elementsCopied[0];
     const boundTextElement = elementsCopied[1];
-    if (!isExcalidrawElement(pastedElement)) {
+    if (!isChalkAIElement(pastedElement)) {
       return { elements, captureUpdate: CaptureUpdateAction.EVENTUALLY };
     }
 
@@ -116,19 +116,19 @@ export const actionPasteStyles = register({
 
           if (isTextElement(newElement)) {
             const fontSize =
-              (elementStylesToCopyFrom as ExcalidrawTextElement).fontSize ||
+              (elementStylesToCopyFrom as ChalkAITextElement).fontSize ||
               DEFAULT_FONT_SIZE;
             const fontFamily =
-              (elementStylesToCopyFrom as ExcalidrawTextElement).fontFamily ||
+              (elementStylesToCopyFrom as ChalkAITextElement).fontFamily ||
               DEFAULT_FONT_FAMILY;
             newElement = newElementWith(newElement, {
               fontSize,
               fontFamily,
               textAlign:
-                (elementStylesToCopyFrom as ExcalidrawTextElement).textAlign ||
+                (elementStylesToCopyFrom as ChalkAITextElement).textAlign ||
                 DEFAULT_TEXT_ALIGN,
               lineHeight:
-                (elementStylesToCopyFrom as ExcalidrawTextElement).lineHeight ||
+                (elementStylesToCopyFrom as ChalkAITextElement).lineHeight ||
                 getLineHeight(fontFamily),
             });
             let container = null;

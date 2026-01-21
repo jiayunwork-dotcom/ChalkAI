@@ -68,8 +68,10 @@
 
     // for modals, reset blurry bg
     background: var(--island-bg-color);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
 
-    border: 1px solid var(--dialog-border-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: var(--modal-shadow);
     border-radius: 0.75rem;
     box-sizing: border-box;
@@ -83,6 +85,7 @@
     from {
       opacity: 0;
     }
+
     to {
       opacity: 1;
     }
@@ -93,6 +96,7 @@
       opacity: 0;
       transform: scale(0.9);
     }
+
     to {
       opacity: 1;
       transform: scale(1);

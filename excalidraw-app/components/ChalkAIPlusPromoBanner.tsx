@@ -1,4 +1,4 @@
-export const ExcalidrawPlusPromoBanner = ({
+export const ChalkAIPlusPromoBanner = ({
   isSignedIn,
 }: {
   isSignedIn: boolean;
@@ -16,7 +16,7 @@ export const ExcalidrawPlusPromoBanner = ({
       rel="noopener"
       className="plus-banner"
     >
-      Excalidraw+
+      ChalkAI+
     </a>
   );
 };

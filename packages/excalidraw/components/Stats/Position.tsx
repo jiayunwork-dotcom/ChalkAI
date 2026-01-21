@@ -6,7 +6,7 @@ import {
 } from "@excalidraw/element";
 import { isImageElement } from "@excalidraw/element";
 
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
 
@@ -18,7 +18,7 @@ import type { AppState } from "../../types";
 
 interface PositionProps {
   property: "x" | "y";
-  element: ExcalidrawElement;
+  element: ChalkAIElement;
   elementsMap: ElementsMap;
   scene: Scene;
   appState: AppState;

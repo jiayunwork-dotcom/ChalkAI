@@ -12,7 +12,7 @@ import { CaptureUpdateAction } from "@excalidraw/element";
 
 import { getSelectedElementsByGroup } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Distribution } from "@excalidraw/element";
 
@@ -46,7 +46,7 @@ const enableActionGroup = (appState: AppState, app: AppClassProperties) => {
 };
 
 const distributeSelectedElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: Readonly<AppState>,
   app: AppClassProperties,
   distribution: Distribution,

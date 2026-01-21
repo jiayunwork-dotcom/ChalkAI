@@ -2,7 +2,7 @@ import clsx from "clsx";
 
 import LibraryMenuBrowseButton from "./LibraryMenuBrowseButton";
 
-import type { ExcalidrawProps, UIAppState } from "../types";
+import type { ChalkAIProps, UIAppState } from "../types";
 
 export const LibraryMenuControlButtons = ({
   libraryReturnUrl,
@@ -12,7 +12,7 @@ export const LibraryMenuControlButtons = ({
   children,
   className,
 }: {
-  libraryReturnUrl: ExcalidrawProps["libraryReturnUrl"];
+  libraryReturnUrl: ChalkAIProps["libraryReturnUrl"];
   theme: UIAppState["theme"];
   id: string;
   style: React.CSSProperties;

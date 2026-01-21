@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useDeferredValue } from "react";
 
 import { EDITOR_LS_KEYS, debounce, isDevEnv } from "@excalidraw/common";
 
-import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
+import type { NonDeletedChalkAIElement } from "@excalidraw/element/types";
 
 import { useApp } from "../App";
 import { ArrowRightIcon } from "../icons";
@@ -24,21 +24,21 @@ import {
   resetPreview,
 } from "./common";
 
-import "./MermaidToExcalidraw.scss";
+import "./MermaidToChalkAI.scss";
 
 import type { BinaryFiles } from "../../types";
-import type { MermaidToExcalidrawLibProps } from "./types";
+import type { MermaidToChalkAILibProps } from "./types";
 
 const MERMAID_EXAMPLE =
   "flowchart TD\n A[Christmas] -->|Get money| B(Go shopping)\n B --> C{Let me think}\n C -->|One| D[Laptop]\n C -->|Two| E[iPhone]\n C -->|Three| F[Car]";
 
 const debouncedSaveMermaidDefinition = debounce(saveMermaidDataToStorage, 300);
 
-const MermaidToExcalidraw = ({
-  mermaidToExcalidrawLib,
+const MermaidToChalkAI = ({
+  mermaidToChalkAILib,
   isActive,
 }: {
-  mermaidToExcalidrawLib: MermaidToExcalidrawLibProps;
+  mermaidToChalkAILib: MermaidToChalkAILibProps;
   isActive?: boolean;
 }) => {
   const [text, setText] = useState(
@@ -51,7 +51,7 @@ const MermaidToExcalidraw = ({
 
   const canvasRef = useRef<HTMLDivElement>(null);
   const data = useRef<{
-    elements: readonly NonDeletedExcalidrawElement[];
+    elements: readonly NonDeletedChalkAIElement[];
     files: BinaryFiles | null;
   }>({ elements: [], files: null });
 
@@ -68,7 +68,7 @@ const MermaidToExcalidraw = ({
         const result = await convertMermaidToExcalidraw({
           canvasRef,
           data,
-          mermaidToExcalidrawLib,
+          mermaidToChalkAILib,
           setError,
           mermaidDefinition: deferredText,
           theme,
@@ -89,7 +89,7 @@ const MermaidToExcalidraw = ({
       doRender();
       debouncedSaveMermaidDefinition(deferredText);
     }
-  }, [deferredText, mermaidToExcalidrawLib, isActive, theme]);
+  }, [deferredText, mermaidToChalkAILib, isActive, theme]);
 
   useEffect(
     () => () => {
@@ -151,7 +151,7 @@ const MermaidToExcalidraw = ({
         >
           <TTDDialogOutput
             canvasRef={canvasRef}
-            loaded={mermaidToExcalidrawLib.loaded}
+            loaded={mermaidToChalkAILib.loaded}
             error={error}
           />
         </TTDDialogPanel>
@@ -159,4 +159,4 @@ const MermaidToExcalidraw = ({
     </>
   );
 };
-export default MermaidToExcalidraw;
+export default MermaidToChalkAI;

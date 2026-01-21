@@ -11,9 +11,9 @@ import {
 
 import { setDateTimeForTests } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import * as StaticScene from "../renderer/staticScene";
 
 import { API } from "./helpers/api";
@@ -65,7 +65,7 @@ beforeEach(async () => {
   finger1.reset();
   finger2.reset();
 
-  await render(<Excalidraw handleKeyboardGlobally={true} />);
+  await render(<ChalkAI handleKeyboardGlobally={true} />);
   API.setAppState({ height: 768, width: MQ_MIN_WIDTH_DESKTOP });
 });
 
@@ -148,7 +148,7 @@ describe("regression tests", () => {
     [`5${KEYS.A}`, "arrow", true],
     [`6${KEYS.L}`, "line", true],
     [`7${KEYS.P}`, "freedraw", false],
-  ] as [string, ExcalidrawElement["type"], boolean][]) {
+  ] as [string, ChalkAIElement["type"], boolean][]) {
     for (const key of keys) {
       it(`key ${key} selects ${shape} tool`, () => {
         Keyboard.keyPress(key);

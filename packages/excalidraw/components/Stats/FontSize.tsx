@@ -5,8 +5,8 @@ import {
 import { hasBoundTextElement, isTextElement } from "@excalidraw/element";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawTextElement,
+  ChalkAIElement,
+  ChalkAITextElement,
 } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
@@ -20,7 +20,7 @@ import type { DragInputCallbackType } from "./DragInput";
 import type { AppState } from "../../types";
 
 interface FontSizeProps {
-  element: ExcalidrawElement;
+  element: ChalkAIElement;
   scene: Scene;
   appState: AppState;
   property: "fontSize";
@@ -31,7 +31,7 @@ const STEP_SIZE = 4;
 
 const handleFontSizeChange: DragInputCallbackType<
   FontSizeProps["property"],
-  ExcalidrawTextElement
+  ChalkAITextElement
 > = ({
   accumulatedChange,
   originalElements,

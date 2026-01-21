@@ -3,7 +3,7 @@ import React from "react";
 import { CODES } from "@excalidraw/common";
 
 import { copiedStyles } from "../actions/actionStyles";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import { API } from "../tests/helpers/api";
 import { Keyboard, Pointer, UI } from "../tests/helpers/ui";
 import {
@@ -20,7 +20,7 @@ const mouse = new Pointer("mouse");
 
 describe("actionStyles", () => {
   beforeEach(async () => {
-    await render(<Excalidraw handleKeyboardGlobally={true} />);
+    await render(<ChalkAI handleKeyboardGlobally={true} />);
   });
 
   afterEach(async () => {

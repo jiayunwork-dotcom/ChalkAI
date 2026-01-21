@@ -28,8 +28,8 @@ import type { Bounds } from "@excalidraw/common";
 import type { MaybeTransformHandleType } from "@excalidraw/element";
 import type {
   ElementsMap,
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import type {
@@ -166,7 +166,7 @@ export const isSnappingEnabled = ({
 }: {
   app: AppClassProperties;
   event: KeyboardModifiersObject;
-  selectedElements: NonDeletedExcalidrawElement[];
+  selectedElements: NonDeletedChalkAIElement[];
 }) => {
   if (event) {
     // Allow snapping for lasso tool when dragging selected elements
@@ -196,7 +196,7 @@ export const areRoughlyEqual = (a: number, b: number, precision = 0.01) => {
 };
 
 export const getElementsCorners = (
-  elements: ExcalidrawElement[],
+  elements: ChalkAIElement[],
   elementsMap: ElementsMap,
   {
     omitCenter,
@@ -313,8 +313,8 @@ export const getElementsCorners = (
 };
 
 const getReferenceElements = (
-  elements: readonly NonDeletedExcalidrawElement[],
-  selectedElements: NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
+  selectedElements: NonDeletedChalkAIElement[],
   appState: AppState,
   elementsMap: ElementsMap,
 ) =>
@@ -326,12 +326,12 @@ const getReferenceElements = (
   );
 
 export const getVisibleGaps = (
-  elements: readonly NonDeletedExcalidrawElement[],
-  selectedElements: ExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
+  selectedElements: ChalkAIElement[],
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
-  const referenceElements: ExcalidrawElement[] = getReferenceElements(
+  const referenceElements: ChalkAIElement[] = getReferenceElements(
     elements,
     selectedElements,
     appState,
@@ -444,7 +444,7 @@ export const getVisibleGaps = (
 };
 
 const getGapSnaps = (
-  selectedElements: ExcalidrawElement[],
+  selectedElements: ChalkAIElement[],
   dragOffset: Vector2D,
   app: AppClassProperties,
   event: KeyboardModifiersObject,
@@ -614,8 +614,8 @@ const getGapSnaps = (
 };
 
 export const getReferenceSnapPoints = (
-  elements: readonly NonDeletedExcalidrawElement[],
-  selectedElements: ExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
+  selectedElements: ChalkAIElement[],
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
@@ -634,7 +634,7 @@ export const getReferenceSnapPoints = (
 };
 
 const getPointSnaps = (
-  selectedElements: ExcalidrawElement[],
+  selectedElements: ChalkAIElement[],
   selectionSnapPoints: GlobalPoint[],
   app: AppClassProperties,
   event: KeyboardModifiersObject,
@@ -690,7 +690,7 @@ const getPointSnaps = (
 };
 
 export const snapDraggedElements = (
-  elements: ExcalidrawElement[],
+  elements: ChalkAIElement[],
   dragOffset: Vector2D,
   app: AppClassProperties,
   event: KeyboardModifiersObject,
@@ -913,7 +913,7 @@ const dedupeGapSnapLines = (gapSnapLines: GapSnapLine[]) => {
 };
 
 const createGapSnapLines = (
-  selectedElements: ExcalidrawElement[],
+  selectedElements: ChalkAIElement[],
   dragOffset: Vector2D,
   gapSnaps: GapSnap[],
 ): GapSnapLine[] => {
@@ -1107,9 +1107,9 @@ const createGapSnapLines = (
 
 export const snapResizingElements = (
   // use the latest elements to create snap lines
-  selectedElements: ExcalidrawElement[],
+  selectedElements: ChalkAIElement[],
   // while using the original elements to appy dragOffset to calculate snaps
-  selectedOriginalElements: ExcalidrawElement[],
+  selectedOriginalElements: ChalkAIElement[],
   app: AppClassProperties,
   event: KeyboardModifiersObject,
   dragOffset: Vector2D,
@@ -1244,7 +1244,7 @@ export const snapResizingElements = (
 };
 
 export const snapNewElement = (
-  newElement: ExcalidrawElement,
+  newElement: ChalkAIElement,
   app: AppClassProperties,
   event: KeyboardModifiersObject,
   origin: Vector2D,
@@ -1316,7 +1316,7 @@ export const snapNewElement = (
 };
 
 export const getSnapLinesAtPointer = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   app: AppClassProperties,
   pointer: Vector2D,
   event: KeyboardModifiersObject,

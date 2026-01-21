@@ -15,7 +15,7 @@ import {
   isPathALoop,
 } from "@excalidraw/element";
 
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 import type { Curve } from "@excalidraw/math";
 import type { LineSegment } from "@excalidraw/utils";
 
@@ -43,7 +43,7 @@ export type DebugPolygon = {
 };
 
 export const debugDrawHitVolume = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
   options?: {
     rays?: number;

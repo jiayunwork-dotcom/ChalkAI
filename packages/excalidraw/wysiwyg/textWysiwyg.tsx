@@ -40,10 +40,10 @@ import {
 } from "@excalidraw/element";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElementWithContainer,
-  ExcalidrawTextElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
+  ChalkAITextElementWithContainer,
+  ChalkAITextElement,
 } from "@excalidraw/element/types";
 
 import { actionSaveToActiveFile } from "../actions";
@@ -96,7 +96,7 @@ export const textWysiwyg = ({
   app,
   autoSelect = true,
 }: {
-  id: ExcalidrawElement["id"];
+  id: ChalkAIElement["id"];
   /**
    * textWysiwyg only deals with `originalText`
    *
@@ -106,14 +106,14 @@ export const textWysiwyg = ({
   onChange?: (nextOriginalText: string) => void;
   onSubmit: (data: { viaKeyboard: boolean; nextOriginalText: string }) => void;
   getViewportCoords: (x: number, y: number) => [number, number];
-  element: ExcalidrawTextElement;
+  element: ChalkAITextElement;
   canvas: HTMLCanvasElement;
   excalidrawContainer: HTMLDivElement | null;
   app: App;
   autoSelect?: boolean;
 }): SubmitHandler => {
   const textPropertiesUpdated = (
-    updatedTextElement: ExcalidrawTextElement,
+    updatedTextElement: ChalkAITextElement,
     editable: HTMLTextAreaElement,
   ) => {
     if (!editable.style.fontFamily || !editable.style.fontSize) {
@@ -138,7 +138,7 @@ export const textWysiwyg = ({
     LAST_THEME = app.state.theme;
 
     const appState = app.state;
-    const updatedTextElement = app.scene.getElement<ExcalidrawTextElement>(id);
+    const updatedTextElement = app.scene.getElement<ChalkAITextElement>(id);
 
     if (!updatedTextElement) {
       return;
@@ -167,7 +167,7 @@ export const textWysiwyg = ({
           const boundTextCoords =
             LinearElementEditor.getBoundTextElementPosition(
               container,
-              updatedTextElement as ExcalidrawTextElementWithContainer,
+              updatedTextElement as ChalkAITextElementWithContainer,
               elementsMap,
             );
           coordX = boundTextCoords.x;
@@ -197,7 +197,7 @@ export const textWysiwyg = ({
         maxWidth = getBoundTextMaxWidth(container, updatedTextElement);
         maxHeight = getBoundTextMaxHeight(
           container,
-          updatedTextElement as ExcalidrawTextElementWithContainer,
+          updatedTextElement as ChalkAITextElementWithContainer,
         );
 
         // autogrow container height if text exceeds
@@ -224,7 +224,7 @@ export const textWysiwyg = ({
         } else {
           const { x, y } = computeBoundTextPosition(
             container,
-            updatedTextElement as ExcalidrawTextElementWithContainer,
+            updatedTextElement as ChalkAITextElementWithContainer,
             elementsMap,
           );
           coordX = x;
@@ -542,7 +542,7 @@ export const textWysiwyg = ({
     cleanup();
     const updateElement = app.scene.getElement(
       element.id,
-    ) as ExcalidrawTextElement;
+    ) as ChalkAITextElement;
     if (!updateElement) {
       return;
     }
@@ -570,7 +570,7 @@ export const textWysiwyg = ({
           boundElements: container.boundElements?.filter(
             (ele) =>
               !isTextElement(
-                ele as ExcalidrawTextElement | ExcalidrawLinearElement,
+                ele as ChalkAITextElement | ChalkAILinearElement,
               ),
           ),
         });

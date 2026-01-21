@@ -21,7 +21,7 @@ import { hashElementsVersion, hashString } from "@excalidraw/element";
 
 import { getCommonBoundingBox } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { MaybePromise } from "@excalidraw/common/utility-types";
 
@@ -39,7 +39,7 @@ import type App from "../components/App";
 import type {
   LibraryItems,
   LibraryItem,
-  ExcalidrawImperativeAPI,
+  ChalkAIImperativeAPI,
   LibraryItemsSource,
   LibraryItems_anyVersion,
 } from "../types";
@@ -130,10 +130,10 @@ const isUniqueItem = (
 
     // detect z-index difference by checking the excalidraw elements
     // are in order
-    return libraryItem.elements.every((libItemExcalidrawItem, idx) => {
+    return libraryItem.elements.every((libItemChalkAIItem, idx) => {
       return (
-        libItemExcalidrawItem.id === targetLibraryItem.elements[idx].id &&
-        libItemExcalidrawItem.versionNonce ===
+        libItemChalkAIItem.id === targetLibraryItem.elements[idx].id &&
+        libItemChalkAIItem.versionNonce ===
           targetLibraryItem.elements[idx].versionNonce
       );
     });
@@ -281,7 +281,7 @@ class Library {
     });
   };
 
-  // NOTE this is a high-level public API (exposed on ExcalidrawAPI) with
+  // NOTE this is a high-level public API (exposed on ChalkAIAPI) with
   // a slight overhead (always restoring library items). For internal use
   // where merging isn't needed, use `library.setLibrary()` directly.
   updateLibrary = async ({
@@ -408,7 +408,7 @@ export const distributeLibraryItemsOnSquareGrid = (
   const PADDING = 50;
   const ITEMS_PER_ROW = Math.ceil(Math.sqrt(libraryItems.length));
 
-  const resElements: ExcalidrawElement[] = [];
+  const resElements: ChalkAIElement[] = [];
 
   const getMaxHeightPerRow = (row: number) => {
     const maxHeight = libraryItems
@@ -676,7 +676,7 @@ const persistLibraryUpdate = async (
 
 export const useHandleLibrary = (
   opts: {
-    excalidrawAPI: ExcalidrawImperativeAPI | null;
+    excalidrawAPI: ChalkAIImperativeAPI | null;
     /**
      * Return `true` if the library install url should be allowed.
      * If not supplied, only the excalidraw.com base domain is allowed.

@@ -1,6 +1,6 @@
 import type {
-  ExcalidrawElement,
-  OrderedExcalidrawElement,
+  ChalkAIElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import type { CaptureUpdateActionType } from "@excalidraw/element";
@@ -8,7 +8,7 @@ import type { CaptureUpdateActionType } from "@excalidraw/element";
 import type {
   AppClassProperties,
   AppState,
-  ExcalidrawProps,
+  ChalkAIProps,
   BinaryFiles,
   UIAppState,
 } from "../types";
@@ -24,7 +24,7 @@ export type ActionSource =
 /** if false, the action should be prevented */
 export type ActionResult =
   | {
-      elements?: readonly ExcalidrawElement[] | null;
+      elements?: readonly ChalkAIElement[] | null;
       appState?: Partial<AppState> | null;
       files?: BinaryFiles | null;
       captureUpdate: CaptureUpdateActionType;
@@ -33,7 +33,7 @@ export type ActionResult =
   | false;
 
 type ActionFn<TData = any> = (
-  elements: readonly OrderedExcalidrawElement[],
+  elements: readonly OrderedChalkAIElement[],
   appState: Readonly<AppState>,
   formData: TData | undefined,
   app: AppClassProperties,
@@ -145,10 +145,10 @@ export type ActionName =
   | "togglePolygon";
 
 export type PanelComponentProps = {
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   appState: AppState;
   updateData: <T = any>(formData?: T) => void;
-  appProps: ExcalidrawProps;
+  appProps: ChalkAIProps;
   data?: Record<string, any>;
   app: AppClassProperties;
   renderAction: (
@@ -162,7 +162,7 @@ export interface Action<TData = any> {
   label:
     | string
     | ((
-        elements: readonly ExcalidrawElement[],
+        elements: readonly ChalkAIElement[],
         appState: Readonly<AppState>,
         app: AppClassProperties,
       ) => string);
@@ -171,7 +171,7 @@ export interface Action<TData = any> {
     | React.ReactNode
     | ((
         appState: UIAppState,
-        elements: readonly ExcalidrawElement[],
+        elements: readonly ChalkAIElement[],
       ) => React.ReactNode);
   PanelComponent?: React.FC<PanelComponentProps>;
   perform: ActionFn<TData>;
@@ -179,13 +179,13 @@ export interface Action<TData = any> {
   keyTest?: (
     event: React.KeyboardEvent | KeyboardEvent,
     appState: AppState,
-    elements: readonly ExcalidrawElement[],
+    elements: readonly ChalkAIElement[],
     app: AppClassProperties,
   ) => boolean;
   predicate?: (
-    elements: readonly ExcalidrawElement[],
+    elements: readonly ChalkAIElement[],
     appState: AppState,
-    appProps: ExcalidrawProps,
+    appProps: ChalkAIProps,
     app: AppClassProperties,
   ) => boolean;
   checked?: (appState: Readonly<AppState>) => boolean;
@@ -206,7 +206,7 @@ export interface Action<TData = any> {
         action?: string;
         predicate?: (
           appState: Readonly<AppState>,
-          elements: readonly ExcalidrawElement[],
+          elements: readonly ChalkAIElement[],
           value: any,
         ) => boolean;
       };

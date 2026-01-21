@@ -4,11 +4,11 @@ import { mutateElement } from "@excalidraw/element";
 
 import { normalizeElementOrder } from "../src/sortElements";
 
-import type { ExcalidrawElement } from "../src/types";
+import type { ChalkAIElement } from "../src/types";
 
 const { h } = window;
 const assertOrder = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   expectedOrder: string[],
 ) => {
   const actualOrder = elements.map((element) => element.id);
@@ -372,7 +372,7 @@ describe("normalizeElementsOrder", () => {
   // should take around <100ms for 10K iterations (@dwelle's PC 22-05-25)
   it.skip("normalizeElementsOrder() perf", () => {
     const makeElements = (iterations: number) => {
-      const elements: ExcalidrawElement[] = [];
+      const elements: ChalkAIElement[] = [];
       while (iterations--) {
         const container = API.createElement({
           type: "rectangle",

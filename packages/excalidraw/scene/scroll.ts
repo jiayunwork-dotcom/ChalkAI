@@ -8,7 +8,7 @@ import { getClosestElementBounds } from "@excalidraw/element";
 
 import { getCommonBounds } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { AppState, Offsets, PointerCoords, Zoom } from "../types";
 
@@ -58,7 +58,7 @@ export const centerScrollOn = ({
 };
 
 export const calculateScrollCenter = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
 ): { scrollX: number; scrollY: number } => {
   elements = getVisibleElements(elements);

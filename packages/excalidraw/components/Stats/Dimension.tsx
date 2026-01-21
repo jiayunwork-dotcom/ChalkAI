@@ -11,7 +11,7 @@ import { isFrameLikeElement } from "@excalidraw/element";
 import { getElementsInResizingFrame } from "@excalidraw/element";
 import { replaceAllElementsInFrame } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
 
@@ -26,13 +26,13 @@ import type { AppState } from "../../types";
 
 interface DimensionDragInputProps {
   property: "width" | "height";
-  element: ExcalidrawElement;
+  element: ChalkAIElement;
   scene: Scene;
   appState: AppState;
 }
 
 const STEP_SIZE = 10;
-const _shouldKeepAspectRatio = (element: ExcalidrawElement) => {
+const _shouldKeepAspectRatio = (element: ChalkAIElement) => {
   return element.type === "image";
 };
 

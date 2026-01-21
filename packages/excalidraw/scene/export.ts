@@ -42,10 +42,10 @@ import { newTextElement } from "@excalidraw/element";
 import type { Bounds } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawTextElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIElement,
+  ChalkAIFrameLikeElement,
+  ChalkAITextElement,
+  NonDeletedChalkAIElement,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
@@ -62,7 +62,7 @@ import type { RenderableElementsMap } from "./types";
 
 import type { AppState, BinaryFiles } from "../types";
 
-const truncateText = (element: ExcalidrawTextElement, maxWidth: number) => {
+const truncateText = (element: ChalkAITextElement, maxWidth: number) => {
   if (element.width <= maxWidth) {
     return element;
   }
@@ -100,19 +100,19 @@ const truncateText = (element: ExcalidrawTextElement, maxWidth: number) => {
  * proper canvas rendering, even within editor (instead of DOM).
  */
 const addFrameLabelsAsTextElements = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   opts: Pick<AppState, "exportWithDarkMode">,
 ) => {
-  const nextElements: NonDeletedExcalidrawElement[] = [];
+  const nextElements: NonDeletedChalkAIElement[] = [];
   for (const element of elements) {
     if (isFrameLikeElement(element)) {
-      let textElement: Mutable<ExcalidrawTextElement> = newTextElement({
+      let textElement: Mutable<ChalkAITextElement> = newTextElement({
         x: element.x,
         y: element.y - FRAME_STYLE.nameOffsetY,
         fontFamily: FONT_FAMILY.Helvetica,
         fontSize: FRAME_STYLE.nameFontSize,
         lineHeight:
-          FRAME_STYLE.nameLineHeight as ExcalidrawTextElement["lineHeight"],
+          FRAME_STYLE.nameLineHeight as ChalkAITextElement["lineHeight"],
         strokeColor: opts.exportWithDarkMode
           ? FRAME_STYLE.nameColorDarkTheme
           : FRAME_STYLE.nameColorLightTheme,
@@ -131,7 +131,7 @@ const addFrameLabelsAsTextElements = (
 };
 
 const getFrameRenderingConfig = (
-  exportingFrame: ExcalidrawFrameLikeElement | null,
+  exportingFrame: ChalkAIFrameLikeElement | null,
   frameRendering: AppState["frameRendering"] | null,
 ): AppState["frameRendering"] => {
   frameRendering = frameRendering || getDefaultAppState().frameRendering;
@@ -149,12 +149,12 @@ const prepareElementsForRender = ({
   frameRendering,
   exportWithDarkMode,
 }: {
-  elements: readonly ExcalidrawElement[];
-  exportingFrame: ExcalidrawFrameLikeElement | null | undefined;
+  elements: readonly ChalkAIElement[];
+  exportingFrame: ChalkAIFrameLikeElement | null | undefined;
   frameRendering: AppState["frameRendering"];
   exportWithDarkMode: AppState["exportWithDarkMode"];
 }) => {
-  let nextElements: readonly ExcalidrawElement[];
+  let nextElements: readonly ChalkAIElement[];
 
   if (exportingFrame) {
     nextElements = getElementsOverlappingFrame(elements, exportingFrame);
@@ -170,7 +170,7 @@ const prepareElementsForRender = ({
 };
 
 export const exportToCanvas = async (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   appState: AppState,
   files: BinaryFiles,
   {
@@ -182,7 +182,7 @@ export const exportToCanvas = async (
     exportBackground: boolean;
     exportPadding?: number;
     viewBackgroundColor: string;
-    exportingFrame?: ExcalidrawFrameLikeElement | null;
+    exportingFrame?: ChalkAIFrameLikeElement | null;
   },
   createCanvas: (
     width: number,
@@ -283,7 +283,7 @@ const createHTMLComment = (text: string) => {
 };
 
 export const exportToSvg = async (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   appState: {
     exportBackground: boolean;
     exportPadding?: number;
@@ -299,7 +299,7 @@ export const exportToSvg = async (
      * if true, all embeddables passed in will be rendered when possible.
      */
     renderEmbeddables?: boolean;
-    exportingFrame?: ExcalidrawFrameLikeElement | null;
+    exportingFrame?: ChalkAIFrameLikeElement | null;
     skipInliningFonts?: true;
     reuseImages?: boolean;
   },
@@ -558,7 +558,7 @@ export const decodeSvgBase64Payload = ({ svg }: { svg: string }) => {
 
 // calculate smallest area to fit the contents in
 const getCanvasSize = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   exportPadding: number,
 ): Bounds => {
   const [minX, minY, maxX, maxY] = getCommonBounds(elements);
@@ -569,7 +569,7 @@ const getCanvasSize = (
 };
 
 export const getExportSize = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   exportPadding: number,
   scale: number,
 ): [number, number] => {

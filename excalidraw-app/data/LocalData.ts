@@ -31,7 +31,7 @@ import { getNonDeletedElements } from "@excalidraw/element";
 
 import type { LibraryPersistedData } from "@excalidraw/excalidraw/data/library";
 import type { ImportedDataState } from "@excalidraw/excalidraw/data/types";
-import type { ExcalidrawElement, FileId } from "@excalidraw/element/types";
+import type { ChalkAIElement, FileId } from "@excalidraw/element/types";
 import type {
   AppState,
   BinaryFileData,
@@ -70,7 +70,7 @@ class LocalFileManager extends FileManager {
 }
 
 const saveDataStateToLocalStorage = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
 ) => {
   const localStorageQuotaExceeded = appJotaiStore.get(
@@ -116,7 +116,7 @@ type SavingLockTypes = "collaboration";
 export class LocalData {
   private static _save = debounce(
     async (
-      elements: readonly ExcalidrawElement[],
+      elements: readonly ChalkAIElement[],
       appState: AppState,
       files: BinaryFiles,
       onFilesSaved: () => void,
@@ -134,7 +134,7 @@ export class LocalData {
 
   /** Saves DataState, including files. Bails if saving is paused */
   static save = (
-    elements: readonly ExcalidrawElement[],
+    elements: readonly ChalkAIElement[],
     appState: AppState,
     files: BinaryFiles,
     onFilesSaved: () => void,

@@ -17,11 +17,11 @@ import {
 } from "firebase/firestore";
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 
-import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
+import type { RemoteChalkAIElement } from "@excalidraw/excalidraw/data/reconcile";
 import type {
-  ExcalidrawElement,
+  ChalkAIElement,
   FileId,
-  OrderedExcalidrawElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 import type {
   AppState,
@@ -34,7 +34,7 @@ import { FILE_CACHE_MAX_AGE_SEC } from "../app_constants";
 
 import { getSyncableElements } from ".";
 
-import type { SyncableExcalidrawElement } from ".";
+import type { SyncableChalkAIElement } from ".";
 import type Portal from "../collab/Portal";
 import type { Socket } from "socket.io-client";
 
@@ -92,7 +92,7 @@ type FirebaseStoredScene = {
 
 const encryptElements = async (
   key: string,
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
 ): Promise<{ ciphertext: ArrayBuffer; iv: Uint8Array }> => {
   const json = JSON.stringify(elements);
   const encoded = new TextEncoder().encode(json);
@@ -104,7 +104,7 @@ const encryptElements = async (
 const decryptElements = async (
   data: FirebaseStoredScene,
   roomKey: string,
-): Promise<readonly ExcalidrawElement[]> => {
+): Promise<readonly ChalkAIElement[]> => {
   const ciphertext = data.ciphertext.toUint8Array() as Uint8Array<ArrayBuffer>;
   const iv = data.iv.toUint8Array() as Uint8Array<ArrayBuffer>;
 
@@ -122,7 +122,7 @@ class FirebaseSceneVersionCache {
   };
   static set = (
     socket: Socket,
-    elements: readonly SyncableExcalidrawElement[],
+    elements: readonly SyncableChalkAIElement[],
   ) => {
     FirebaseSceneVersionCache.cache.set(socket, getSceneVersion(elements));
   };
@@ -130,7 +130,7 @@ class FirebaseSceneVersionCache {
 
 export const isSavedToFirebase = (
   portal: Portal,
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
 ): boolean => {
   if (portal.socket && portal.roomId && portal.roomKey) {
     const sceneVersion = getSceneVersion(elements);
@@ -172,7 +172,7 @@ export const saveFilesToFirebase = async ({
 };
 
 const createFirebaseSceneDocument = async (
-  elements: readonly SyncableExcalidrawElement[],
+  elements: readonly SyncableChalkAIElement[],
   roomKey: string,
 ) => {
   const sceneVersion = getSceneVersion(elements);
@@ -186,7 +186,7 @@ const createFirebaseSceneDocument = async (
 
 export const saveToFirebase = async (
   portal: Portal,
-  elements: readonly SyncableExcalidrawElement[],
+  elements: readonly SyncableChalkAIElement[],
   appState: AppState,
 ) => {
   const { roomId, roomKey, socket } = portal;
@@ -221,7 +221,7 @@ export const saveToFirebase = async (
     const reconciledElements = getSyncableElements(
       reconcileElements(
         elements,
-        prevStoredElements as OrderedExcalidrawElement[] as RemoteExcalidrawElement[],
+        prevStoredElements as OrderedChalkAIElement[] as RemoteChalkAIElement[],
         appState,
       ),
     );
@@ -243,14 +243,14 @@ export const saveToFirebase = async (
 
   FirebaseSceneVersionCache.set(socket, storedElements);
 
-  return toBrandedType<RemoteExcalidrawElement[]>(storedElements);
+  return toBrandedType<RemoteChalkAIElement[]>(storedElements);
 };
 
 export const loadFromFirebase = async (
   roomId: string,
   roomKey: string,
   socket: Socket | null,
-): Promise<readonly SyncableExcalidrawElement[] | null> => {
+): Promise<readonly SyncableChalkAIElement[] | null> => {
   const firestore = _getFirestore();
   const docRef = doc(firestore, "scenes", roomId);
   const docSnap = await getDoc(docRef);

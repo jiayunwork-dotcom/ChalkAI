@@ -6,12 +6,12 @@ import { MIME_TYPES, ORIG_ID } from "@excalidraw/common";
 
 import { getCommonBoundingBox } from "@excalidraw/element";
 
-import type { ExcalidrawGenericElement } from "@excalidraw/element/types";
+import type { ChalkAIGenericElement } from "@excalidraw/element/types";
 
 import { parseLibraryJSON } from "../data/blob";
 import { serializeLibraryAsJSON } from "../data/json";
 import { distributeLibraryItemsOnSquareGrid } from "../data/library";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
 import { API } from "./helpers/api";
 import { UI } from "./helpers/ui";
@@ -82,7 +82,7 @@ describe("library items inserting", () => {
       },
     ];
 
-    await render(<Excalidraw initialData={{ libraryItems }} />);
+    await render(<ChalkAI initialData={{ libraryItems }} />);
   });
 
   afterEach(async () => {
@@ -140,7 +140,7 @@ describe("library items inserting", () => {
 
 describe("library", () => {
   beforeEach(async () => {
-    await render(<Excalidraw />);
+    await render(<ChalkAI />);
     await act(() => {
       return h.app.library.resetLibrary();
     });
@@ -241,7 +241,7 @@ describe("library", () => {
 
 describe("library menu", () => {
   it("should load library from file picker", async () => {
-    const { container } = await render(<Excalidraw />);
+    const { container } = await render(<ChalkAI />);
 
     const latestLibrary = await h.app.library.getLatestLibrary();
     expect(latestLibrary.length).toBe(0);
@@ -274,7 +274,7 @@ describe("library menu", () => {
 describe("distributeLibraryItemsOnSquareGrid()", () => {
   it("should distribute items on a grid", async () => {
     const createLibraryItem = (
-      elements: ExcalidrawGenericElement[],
+      elements: ChalkAIGenericElement[],
     ): LibraryItem => {
       return {
         id: `id-${Date.now()}`,

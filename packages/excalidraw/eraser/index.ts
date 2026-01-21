@@ -31,7 +31,7 @@ import { getBoundTextElementId } from "@excalidraw/element";
 import type { Bounds } from "@excalidraw/common";
 
 import type { GlobalPoint, LineSegment } from "@excalidraw/math/types";
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 
 import { AnimatedTrail } from "../animated-trail";
 
@@ -40,8 +40,8 @@ import type { AnimationFrameHandler } from "../animation-frame-handler";
 import type App from "../components/App";
 
 export class EraserTrail extends AnimatedTrail {
-  private elementsToErase: Set<ExcalidrawElement["id"]> = new Set();
-  private groupsToErase: Set<ExcalidrawElement["id"]> = new Set();
+  private elementsToErase: Set<ChalkAIElement["id"]> = new Set();
+  private groupsToErase: Set<ChalkAIElement["id"]> = new Set();
 
   constructor(animationFrameHandler: AnimationFrameHandler, app: App) {
     super(animationFrameHandler, app, {
@@ -197,7 +197,7 @@ export class EraserTrail extends AnimatedTrail {
 
 const eraserTest = (
   pathSegment: LineSegment<GlobalPoint>,
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
   zoom: number,
 ): boolean => {

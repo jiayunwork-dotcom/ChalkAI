@@ -58,14 +58,14 @@ import type {
   ConvertibleGenericTypes,
   ConvertibleLinearTypes,
   ConvertibleTypes,
-  ExcalidrawDiamondElement,
-  ExcalidrawElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectangleElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawTextContainer,
-  ExcalidrawTextElementWithContainer,
+  ChalkAIDiamondElement,
+  ChalkAIElement,
+  ChalkAIEllipseElement,
+  ChalkAILinearElement,
+  ChalkAIRectangleElement,
+  ChalkAISelectionElement,
+  ChalkAITextContainer,
+  ChalkAITextElementWithContainer,
   FixedSegment,
 } from "@excalidraw/element/types";
 
@@ -99,11 +99,11 @@ import type { AppClassProperties } from "../types";
 const GAP_HORIZONTAL = 8;
 const GAP_VERTICAL = 10;
 
-type ExcalidrawConvertibleElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement
-  | ExcalidrawLinearElement;
+type ChalkAIConvertibleElement =
+  | ChalkAIRectangleElement
+  | ChalkAIDiamondElement
+  | ChalkAIEllipseElement
+  | ChalkAILinearElement;
 
 // indicates order of switching
 const GENERIC_TYPES = ["rectangle", "diamond", "ellipse"] as const;
@@ -141,7 +141,7 @@ export const convertElementTypePopupAtom = atom<{
 type CacheKey = string & { _brand: "CacheKey" };
 
 const FONT_SIZE_CONVERSION_CACHE = new Map<
-  ExcalidrawElement["id"],
+  ChalkAIElement["id"],
   {
     fontSize: number;
   }
@@ -149,7 +149,7 @@ const FONT_SIZE_CONVERSION_CACHE = new Map<
 
 const LINEAR_ELEMENT_CONVERSION_CACHE = new Map<
   CacheKey,
-  ExcalidrawLinearElement
+  ChalkAILinearElement
 >();
 
 const ConvertElementTypePopup = ({ app }: { app: App }) => {
@@ -192,7 +192,7 @@ const Panel = ({
   elements,
 }: {
   app: App;
-  elements: ExcalidrawElement[];
+  elements: ChalkAIElement[];
 }) => {
   const conversionType = getConversionTypeFromElements(elements);
 
@@ -363,8 +363,8 @@ const Panel = ({
 };
 
 export const adjustBoundTextSize = (
-  container: ExcalidrawTextContainer,
-  boundText: ExcalidrawTextElementWithContainer,
+  container: ChalkAITextContainer,
+  boundText: ChalkAITextElementWithContainer,
   scene: Scene,
 ) => {
   const maxWidth = getBoundTextMaxWidth(container, boundText);
@@ -454,7 +454,7 @@ export const convertElementTypes = (
       ];
 
     if (nextType && isConvertibleGenericType(nextType)) {
-      const convertedElements: Record<string, ExcalidrawElement> = {};
+      const convertedElements: Record<string, ChalkAIElement> = {};
 
       for (const element of convertibleGenericElements) {
         const convertedElement = convertElementType(element, nextType, app);
@@ -488,7 +488,7 @@ export const convertElementTypes = (
           }
 
           adjustBoundTextSize(
-            element as ExcalidrawTextContainer,
+            element as ChalkAITextContainer,
             boundText,
             app.scene,
           );
@@ -509,7 +509,7 @@ export const convertElementTypes = (
   if (conversionType === "linear") {
     const convertibleLinearElements = filterLinearConvertibleElements(
       selectedElements,
-    ) as ExcalidrawLinearElement[];
+    ) as ChalkAILinearElement[];
 
     if (!nextType) {
       const commonSubType = reduceToCommonValue(
@@ -525,9 +525,9 @@ export const convertElementTypes = (
     }
 
     if (isConvertibleLinearType(nextType)) {
-      const convertedElements: ExcalidrawElement[] = [];
+      const convertedElements: ChalkAIElement[] = [];
 
-      const nextElementsMap: Map<ExcalidrawElement["id"], ExcalidrawElement> =
+      const nextElementsMap: Map<ChalkAIElement["id"], ChalkAIElement> =
         app.scene.getElementsMapIncludingDeleted();
 
       for (const element of convertibleLinearElements) {
@@ -630,7 +630,7 @@ export const convertElementTypes = (
 };
 
 export const getConversionTypeFromElements = (
-  elements: ExcalidrawElement[],
+  elements: ChalkAIElement[],
 ): ConversionType => {
   if (elements.length === 0) {
     return null;
@@ -654,7 +654,7 @@ export const getConversionTypeFromElements = (
   return null;
 };
 
-const isEligibleLinearElement = (element: ExcalidrawElement) => {
+const isEligibleLinearElement = (element: ChalkAIElement) => {
   return (
     isLinearElement(element) &&
     (!isArrowElement(element) ||
@@ -663,23 +663,23 @@ const isEligibleLinearElement = (element: ExcalidrawElement) => {
 };
 
 const toCacheKey = (
-  elementId: ExcalidrawElement["id"],
+  elementId: ChalkAIElement["id"],
   convertitleType: ConvertibleTypes,
 ) => {
   return `${elementId}:${convertitleType}` as CacheKey;
 };
 
-const filterGenericConvetibleElements = (elements: ExcalidrawElement[]) =>
+const filterGenericConvetibleElements = (elements: ChalkAIElement[]) =>
   elements.filter((element) => isConvertibleGenericType(element.type)) as Array<
-    | ExcalidrawRectangleElement
-    | ExcalidrawDiamondElement
-    | ExcalidrawEllipseElement
+    | ChalkAIRectangleElement
+    | ChalkAIDiamondElement
+    | ChalkAIEllipseElement
   >;
 
-const filterLinearConvertibleElements = (elements: ExcalidrawElement[]) =>
+const filterLinearConvertibleElements = (elements: ChalkAIElement[]) =>
   elements.filter((element) =>
     isEligibleLinearElement(element),
-  ) as ExcalidrawLinearElement[];
+  ) as ChalkAILinearElement[];
 
 const THRESHOLD = 20;
 const isVert = (a: LocalPoint, b: LocalPoint) => a[0] === b[0];
@@ -687,7 +687,7 @@ const isHorz = (a: LocalPoint, b: LocalPoint) => a[1] === b[1];
 const dist = (a: LocalPoint, b: LocalPoint) =>
   isVert(a, b) ? Math.abs(a[1] - b[1]) : Math.abs(a[0] - b[0]);
 
-const convertLineToElbow = (line: ExcalidrawLinearElement): LocalPoint[] => {
+const convertLineToElbow = (line: ChalkAILinearElement): LocalPoint[] => {
   // 1. build an *orthogonal* route, snapping offsets < SNAP
   const ortho: LocalPoint[] = [line.points[0]];
   const src = sanitizePoints(line.points);
@@ -809,12 +809,12 @@ const sanitizePoints = (points: readonly LocalPoint[]): LocalPoint[] => {
  *   e.g. elbow arrow -> line
  */
 const convertElementType = <
-  TElement extends Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
+  TElement extends Exclude<ChalkAIElement, ChalkAISelectionElement>,
 >(
   element: TElement,
   targetType: ConvertibleTypes,
   app: AppClassProperties,
-): ExcalidrawElement => {
+): ChalkAIElement => {
   if (!isValidConversion(element.type, targetType)) {
     if (!isProdEnv()) {
       throw Error(`Invalid conversion from ${element.type} to ${targetType}.`);
@@ -928,7 +928,7 @@ const isValidConversion = (
 };
 
 const getConvertibleType = (
-  element: ExcalidrawConvertibleElement,
+  element: ChalkAIConvertibleElement,
 ): ConvertibleTypes => {
   if (isLinearElement(element)) {
     return getLinearElementSubType(element);

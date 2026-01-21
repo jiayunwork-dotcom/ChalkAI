@@ -9,10 +9,10 @@ import { getElementBounds } from "@excalidraw/element";
 
 import { createPasteEvent, serializeAsClipboardJSON } from "../clipboard";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
 import { API } from "./helpers/api";
-import { mockMermaidToExcalidraw } from "./helpers/mocks";
+import { mockMermaidToChalkAI } from "./helpers/mocks";
 import { Pointer, Keyboard } from "./helpers/ui";
 import {
   render,
@@ -79,7 +79,7 @@ beforeEach(async () => {
   mouse.reset();
 
   await render(
-    <Excalidraw
+    <ChalkAI
       autoFocus={true}
       handleKeyboardGlobally={true}
       initialData={{ appState: { zoom: { value: 1 as NormalizedZoomValue } } }}
@@ -230,13 +230,13 @@ describe("Paste bound text container", () => {
     height: 175,
     fontSize: 20,
     fontFamily: 1,
-    text: "Excalidraw is a\nvirtual \nopensource \nwhiteboard for \nsketching \nhand-drawn like\ndiagrams",
+    text: "ChalkAI is a\nvirtual \nopensource \nwhiteboard for \nsketching \nhand-drawn like\ndiagrams",
     baseline: 168,
     textAlign: "center",
     verticalAlign: "middle",
     containerId: container.id,
     originalText:
-      "Excalidraw is a virtual opensource whiteboard for sketching hand-drawn like diagrams",
+      "ChalkAI is a virtual opensource whiteboard for sketching hand-drawn like diagrams",
   };
 
   it("should fix ellipse bounding box", async () => {
@@ -482,7 +482,7 @@ describe("pasting & frames", () => {
 
 describe("clipboard - pasting mermaid definition", () => {
   beforeAll(() => {
-    mockMermaidToExcalidraw({
+    mockMermaidToChalkAI({
       parseMermaidToExcalidraw: async (definition) => {
         const lines = definition.split("\n");
         return new Promise((resolve, reject) => {

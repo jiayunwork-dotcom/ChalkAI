@@ -9,11 +9,11 @@ import * as sizeHelpers from "@excalidraw/element";
 import type { LocalPoint } from "@excalidraw/math";
 
 import type {
-  ExcalidrawArrowElement,
-  ExcalidrawElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
+  ChalkAIArrowElement,
+  ChalkAIElement,
+  ChalkAIFreeDrawElement,
+  ChalkAILinearElement,
+  ChalkAITextElement,
 } from "@excalidraw/element/types";
 import type { NormalizedZoomValue } from "@excalidraw/excalidraw/types";
 
@@ -53,7 +53,7 @@ describe("restoreElements", () => {
   });
 
   it("should not call isInvisiblySmallElement when element is a selection element", () => {
-    const selectionEl = { type: "selection" } as ExcalidrawElement;
+    const selectionEl = { type: "selection" } as ChalkAIElement;
     const restoreElements = restore.restoreElements([selectionEl], null);
     expect(restoreElements.length).toBe(0);
     expect(sizeHelpers.isInvisiblySmallElement).toBeCalledTimes(0);
@@ -95,7 +95,7 @@ describe("restoreElements", () => {
     const restoredText = restore.restoreElements(
       [textElement],
       null,
-    )[0] as ExcalidrawTextElement;
+    )[0] as ChalkAITextElement;
 
     expect(restoredText).toMatchSnapshot({
       seed: expect.any(Number),
@@ -134,7 +134,7 @@ describe("restoreElements", () => {
     expect(textElement.isDeleted).toBe(false);
     const restoredText = restore.restoreElements([textElement], null, {
       deleteInvisibleElements: true,
-    })[0] as ExcalidrawTextElement;
+    })[0] as ChalkAITextElement;
     expect(restoredText.isDeleted).toBe(true);
     expect(restoredText).toMatchSnapshot({
       seed: expect.any(Number),
@@ -152,7 +152,7 @@ describe("restoreElements", () => {
     const restoredFreedraw = restore.restoreElements(
       [freedrawElement],
       null,
-    )[0] as ExcalidrawFreeDrawElement;
+    )[0] as ChalkAIFreeDrawElement;
 
     expect(restoredFreedraw).toMatchSnapshot({
       seed: expect.any(Number),
@@ -174,8 +174,8 @@ describe("restoreElements", () => {
       null,
     );
 
-    const restoredLine = restoredElements[0] as ExcalidrawLinearElement;
-    const restoredDraw = restoredElements[1] as ExcalidrawLinearElement;
+    const restoredLine = restoredElements[0] as ChalkAILinearElement;
+    const restoredDraw = restoredElements[1] as ChalkAILinearElement;
 
     expect(restoredLine).toMatchSnapshot({
       seed: expect.any(Number),
@@ -192,7 +192,7 @@ describe("restoreElements", () => {
 
     const restoredElements = restore.restoreElements([arrowElement], null);
 
-    const restoredArrow = restoredElements[0] as ExcalidrawLinearElement;
+    const restoredArrow = restoredElements[0] as ChalkAILinearElement;
 
     expect(restoredArrow).toMatchSnapshot({
       seed: expect.any(Number),
@@ -246,7 +246,7 @@ describe("restoreElements", () => {
     });
 
     const restoredArrow = restoredElements[0] as
-      | ExcalidrawArrowElement
+      | ChalkAIArrowElement
       | undefined;
 
     expect(restoredArrow).not.toBeUndefined();
@@ -314,10 +314,10 @@ describe("restoreElements", () => {
     );
 
     const restoredLinear = restoredElements[0] as
-      | ExcalidrawLinearElement
+      | ChalkAILinearElement
       | undefined;
     const restoredArrow = restoredElements[1] as
-      | ExcalidrawArrowElement
+      | ChalkAIArrowElement
       | undefined;
 
     expect(restoredLinear?.type).toBe("line");
@@ -340,7 +340,7 @@ describe("restoreElements", () => {
     const arrowElement = API.createElement({ type: "arrow" });
     const restoredElements = restore.restoreElements([arrowElement], null);
 
-    const restoredArrow = restoredElements[0] as ExcalidrawLinearElement;
+    const restoredArrow = restoredElements[0] as ChalkAILinearElement;
 
     expect(arrowElement.endArrowhead).toBe(restoredArrow.endArrowhead);
   });
@@ -353,7 +353,7 @@ describe("restoreElements", () => {
 
     const restoredElements = restore.restoreElements([arrowElement], null);
 
-    const restoredArrow = restoredElements[0] as ExcalidrawLinearElement;
+    const restoredArrow = restoredElements[0] as ChalkAILinearElement;
 
     expect(restoredArrow.endArrowhead).toBe("arrow");
   });
@@ -375,7 +375,7 @@ describe("restoreElements", () => {
     const restoredLine = restore.restoreElements(
       [lineElement],
       null,
-    )[0] as ExcalidrawLinearElement;
+    )[0] as ChalkAILinearElement;
 
     expect(restoredLine.points).toMatchObject(expectedLinePoints);
   });
@@ -417,8 +417,8 @@ describe("restoreElements", () => {
       null,
     );
 
-    const restoredLine_0 = restoredElements[0] as ExcalidrawLinearElement;
-    const restoredLine_1 = restoredElements[1] as ExcalidrawLinearElement;
+    const restoredLine_0 = restoredElements[0] as ChalkAILinearElement;
+    const restoredLine_1 = restoredElements[1] as ChalkAILinearElement;
 
     expect(restoredLine_0.points).toMatchObject(pointsEl_0);
 
@@ -436,7 +436,7 @@ describe("restoreElements", () => {
   it("should restore correctly with rectangle, ellipse and diamond elements", () => {
     const types = ["rectangle", "ellipse", "diamond"];
 
-    const elements: ExcalidrawElement[] = [];
+    const elements: ChalkAIElement[] = [];
     let idCount = 0;
     types.forEach((elType) => {
       idCount += 1;
@@ -658,10 +658,10 @@ describe("restoreAppState", () => {
     );
   });
 
-  it("when imported data state has a not allowed Excalidraw Element Types", () => {
+  it("when imported data state has a not allowed ChalkAI Element Types", () => {
     const stubImportedAppState: any = getDefaultAppState();
 
-    stubImportedAppState.activeTool = "not allowed Excalidraw Element Types";
+    stubImportedAppState.activeTool = "not allowed ChalkAI Element Types";
     const stubLocalAppState = getDefaultAppState();
 
     const restoredAppState = restore.restoreAppState(
@@ -790,7 +790,7 @@ describe("repairing bindings", () => {
       ]),
     );
 
-    const restoredArrow = restoredElements[0] as ExcalidrawLinearElement;
+    const restoredArrow = restoredElements[0] as ChalkAILinearElement;
 
     expect(restoredArrow).toMatchSnapshot({
       seed: expect.any(Number),

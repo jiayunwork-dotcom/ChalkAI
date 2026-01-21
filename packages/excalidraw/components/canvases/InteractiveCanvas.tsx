@@ -17,7 +17,7 @@ import type {
 } from "@excalidraw/excalidraw/scene/types";
 
 import type {
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
@@ -35,8 +35,8 @@ type InteractiveCanvasProps = {
   containerRef: React.RefObject<HTMLDivElement | null>;
   canvas: HTMLCanvasElement | null;
   elementsMap: RenderableElementsMap;
-  visibleElements: readonly NonDeletedExcalidrawElement[];
-  selectedElements: readonly NonDeletedExcalidrawElement[];
+  visibleElements: readonly NonDeletedChalkAIElement[];
+  selectedElements: readonly NonDeletedChalkAIElement[];
   allElementsMap: NonDeletedSceneElementsMap;
   sceneNonce: number | undefined;
   selectionNonce: number | undefined;

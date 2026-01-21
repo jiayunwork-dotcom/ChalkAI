@@ -16,7 +16,7 @@ import { getCommonBounds } from "@excalidraw/element";
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { setCursorForShape } from "../cursor";
 import { frameToolIcon } from "../components/icons";
@@ -58,7 +58,7 @@ export const actionSelectAllElementsInFrame = register({
           selectedElementIds: elementsInFrame.reduce((acc, element) => {
             acc[element.id] = true;
             return acc;
-          }, {} as Record<ExcalidrawElement["id"], true>),
+          }, {} as Record<ChalkAIElement["id"], true>),
         },
         captureUpdate: CaptureUpdateAction.IMMEDIATELY,
       };

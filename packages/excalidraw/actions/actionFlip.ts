@@ -11,9 +11,9 @@ import { CODES, KEYS, arrayToMap } from "@excalidraw/common";
 import { CaptureUpdateAction } from "@excalidraw/element";
 
 import type {
-  ExcalidrawArrowElement,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawElement,
+  ChalkAIArrowElement,
+  ChalkAIElbowArrowElement,
+  ChalkAIElement,
   NonDeleted,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
@@ -78,7 +78,7 @@ export const actionFlipVertical = register({
 });
 
 const flipSelectedElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   elementsMap: NonDeletedSceneElementsMap,
   appState: Readonly<AppState>,
   flipDirection: "horizontal" | "vertical",
@@ -108,11 +108,11 @@ const flipSelectedElements = (
 };
 
 const flipElements = (
-  selectedElements: NonDeleted<ExcalidrawElement>[],
+  selectedElements: NonDeleted<ChalkAIElement>[],
   elementsMap: NonDeletedSceneElementsMap,
   flipDirection: "horizontal" | "vertical",
   app: AppClassProperties,
-): ExcalidrawElement[] => {
+): ChalkAIElement[] => {
   if (
     selectedElements.every(
       (element) =>
@@ -120,7 +120,7 @@ const flipElements = (
     )
   ) {
     return selectedElements.map((element) => {
-      const _element = element as ExcalidrawArrowElement;
+      const _element = element as ChalkAIArrowElement;
       return newElementWith(_element, {
         startArrowhead: _element.endArrowhead,
         endArrowhead: _element.startArrowhead,
@@ -164,8 +164,8 @@ const flipElements = (
   const { elbowArrows, otherElements } = selectedElements.reduce(
     (
       acc: {
-        elbowArrows: ExcalidrawElbowArrowElement[];
-        otherElements: ExcalidrawElement[];
+        elbowArrows: ChalkAIElbowArrowElement[];
+        otherElements: ChalkAIElement[];
       },
       element,
     ) =>

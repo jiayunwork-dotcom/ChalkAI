@@ -4,7 +4,7 @@ import type { FileId } from "@excalidraw/element/types";
 
 import * as blobModule from "../data/blob";
 import * as filesystemModule from "../data/filesystem";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import { createPasteEvent } from "../clipboard";
 
 import { API } from "./helpers/api";
@@ -22,7 +22,7 @@ const { h } = window;
 export const setupImageTest = async (
   sizes: { width: number; height: number }[],
 ) => {
-  await render(<Excalidraw autoFocus={true} handleKeyboardGlobally={true} />);
+  await render(<ChalkAI autoFocus={true} handleKeyboardGlobally={true} />);
 
   h.state.height = 1000;
 

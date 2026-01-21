@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { isShallowEqual } from "@excalidraw/common";
 
 import type {
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
@@ -22,7 +22,7 @@ type StaticCanvasProps = {
   rc: RoughCanvas;
   elementsMap: RenderableElementsMap;
   allElementsMap: NonDeletedSceneElementsMap;
-  visibleElements: readonly NonDeletedExcalidrawElement[];
+  visibleElements: readonly NonDeletedChalkAIElement[];
   sceneNonce: number | undefined;
   selectionNonce: number | undefined;
   scale: number;

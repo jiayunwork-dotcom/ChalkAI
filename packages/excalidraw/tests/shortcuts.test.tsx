@@ -2,7 +2,7 @@ import React from "react";
 
 import { KEYS } from "@excalidraw/common";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
 import { API } from "./helpers/api";
 import { Keyboard } from "./helpers/ui";
@@ -11,7 +11,7 @@ import { fireEvent, render, waitFor } from "./test-utils";
 describe("shortcuts", () => {
   it("Clear canvas shortcut should display confirm dialog", async () => {
     await render(
-      <Excalidraw
+      <ChalkAI
         initialData={{ elements: [API.createElement({ type: "rectangle" })] }}
         handleKeyboardGlobally
       />,

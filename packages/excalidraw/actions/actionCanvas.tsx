@@ -18,7 +18,7 @@ import { getCommonBounds, type SceneBounds } from "@excalidraw/element";
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import {
   getDefaultAppState,
@@ -367,7 +367,7 @@ export const zoomToFit = ({
   maxZoom,
 }: {
   canvasOffsets?: Offsets;
-  targetElements: readonly ExcalidrawElement[];
+  targetElements: readonly ChalkAIElement[];
   appState: Readonly<AppState>;
   /** whether to fit content to viewport (beyond >100%) */
   fitToViewport: boolean;

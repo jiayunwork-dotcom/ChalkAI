@@ -20,7 +20,7 @@ import {
   isLinearElement,
 } from "./typeChecks";
 
-import type { ElementsMap, ExcalidrawElement } from "./types";
+import type { ElementsMap, ChalkAIElement } from "./types";
 
 export const INVISIBLY_SMALL_ELEMENT_SIZE = 0.1;
 
@@ -28,7 +28,7 @@ export const INVISIBLY_SMALL_ELEMENT_SIZE = 0.1;
 //        - perhaps could be as part of a standalone 'cleanup' action, in addition to 'finalize'
 //        - could also be part of `_clearElements`
 export const isInvisiblySmallElement = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
 ): boolean => {
   if (isLinearElement(element) || isFreeDrawElement(element)) {
     return (
@@ -47,7 +47,7 @@ export const isInvisiblySmallElement = (
 };
 
 export const isElementInViewport = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   width: number,
   height: number,
   viewTransformations: {
@@ -84,7 +84,7 @@ export const isElementInViewport = (
 };
 
 export const isElementCompletelyInViewport = (
-  elements: ExcalidrawElement[],
+  elements: ChalkAIElement[],
   width: number,
   height: number,
   viewTransformations: {
@@ -223,12 +223,12 @@ export const getLockedLinearCursorAlignSize = (
 };
 
 export const getNormalizedDimensions = (
-  element: Pick<ExcalidrawElement, "width" | "height" | "x" | "y">,
+  element: Pick<ChalkAIElement, "width" | "height" | "x" | "y">,
 ): {
-  width: ExcalidrawElement["width"];
-  height: ExcalidrawElement["height"];
-  x: ExcalidrawElement["x"];
-  y: ExcalidrawElement["y"];
+  width: ChalkAIElement["width"];
+  height: ChalkAIElement["height"];
+  x: ChalkAIElement["x"];
+  y: ChalkAIElement["y"];
 } => {
   const ret = {
     width: element.width,

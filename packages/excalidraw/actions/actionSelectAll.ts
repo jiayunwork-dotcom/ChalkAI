@@ -8,7 +8,7 @@ import { selectGroupsForSelectedElements } from "@excalidraw/element";
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { selectAllIcon } from "../components/icons";
 
@@ -32,7 +32,7 @@ export const actionSelectAll = register({
           !(isTextElement(element) && element.containerId) &&
           !element.locked,
       )
-      .reduce((map: Record<ExcalidrawElement["id"], true>, element) => {
+      .reduce((map: Record<ChalkAIElement["id"], true>, element) => {
         map[element.id] = true;
         return map;
       }, {});

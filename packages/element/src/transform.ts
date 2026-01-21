@@ -43,18 +43,18 @@ import { getCommonBounds } from "./bounds";
 import { Scene } from "./Scene";
 
 import type {
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
-  ExcalidrawElement,
-  ExcalidrawFrameElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawGenericElement,
-  ExcalidrawIframeLikeElement,
-  ExcalidrawImageElement,
-  ExcalidrawLinearElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawTextElement,
+  ChalkAIArrowElement,
+  ChalkAIBindableElement,
+  ChalkAIElement,
+  ChalkAIFrameElement,
+  ChalkAIFreeDrawElement,
+  ChalkAIGenericElement,
+  ChalkAIIframeLikeElement,
+  ChalkAIImageElement,
+  ChalkAILinearElement,
+  ChalkAIMagicFrameElement,
+  ChalkAISelectionElement,
+  ChalkAITextElement,
   FileId,
   FontFamilyValues,
   NonDeletedSceneElementsMap,
@@ -78,7 +78,7 @@ export type ValidLinearElement = {
         | (
             | {
                 type: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  ChalkAIBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -86,12 +86,12 @@ export type ValidLinearElement = {
                   | "embeddable"
                   | "iframe"
                 >;
-                id?: ExcalidrawGenericElement["id"];
+                id?: ChalkAIGenericElement["id"];
               }
             | {
-                id: ExcalidrawGenericElement["id"];
+                id: ChalkAIGenericElement["id"];
                 type?: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  ChalkAIBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -108,11 +108,11 @@ export type ValidLinearElement = {
               }
             | {
                 type?: "text";
-                id: ExcalidrawTextElement["id"];
+                id: ChalkAITextElement["id"];
                 text: string;
               }
           ) &
-            Partial<ExcalidrawTextElement>)
+            Partial<ChalkAITextElement>)
       ) &
         MarkOptional<ElementConstructorOpts, "x" | "y">;
   start?:
@@ -120,7 +120,7 @@ export type ValidLinearElement = {
         | (
             | {
                 type: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  ChalkAIBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -128,12 +128,12 @@ export type ValidLinearElement = {
                   | "embeddable"
                   | "iframe"
                 >;
-                id?: ExcalidrawGenericElement["id"];
+                id?: ChalkAIGenericElement["id"];
               }
             | {
-                id: ExcalidrawGenericElement["id"];
+                id: ChalkAIGenericElement["id"];
                 type?: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  ChalkAIBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -150,19 +150,19 @@ export type ValidLinearElement = {
               }
             | {
                 type?: "text";
-                id: ExcalidrawTextElement["id"];
+                id: ChalkAITextElement["id"];
                 text: string;
               }
           ) &
-            Partial<ExcalidrawTextElement>)
+            Partial<ChalkAITextElement>)
       ) &
         MarkOptional<ElementConstructorOpts, "x" | "y">;
-} & Partial<ExcalidrawLinearElement>;
+} & Partial<ChalkAILinearElement>;
 
 export type ValidContainer =
   | {
-      type: Exclude<ExcalidrawGenericElement["type"], "selection">;
-      id?: ExcalidrawGenericElement["id"];
+      type: Exclude<ChalkAIGenericElement["type"], "selection">;
+      id?: ChalkAIGenericElement["id"];
       label?: {
         text: string;
         fontSize?: number;
@@ -172,16 +172,16 @@ export type ValidContainer =
       } & MarkOptional<ElementConstructorOpts, "x" | "y">;
     } & ElementConstructorOpts;
 
-export type ExcalidrawElementSkeleton =
+export type ChalkAIElementSkeleton =
   | Extract<
-      Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
-      ExcalidrawIframeLikeElement | ExcalidrawFreeDrawElement
+      Exclude<ChalkAIElement, ChalkAISelectionElement>,
+      ChalkAIIframeLikeElement | ChalkAIFreeDrawElement
     >
   | ({
-      type: Extract<ExcalidrawLinearElement["type"], "line">;
+      type: Extract<ChalkAILinearElement["type"], "line">;
       x: number;
       y: number;
-    } & Partial<ExcalidrawLinearElement>)
+    } & Partial<ChalkAILinearElement>)
   | ValidContainer
   | ValidLinearElement
   | ({
@@ -189,24 +189,24 @@ export type ExcalidrawElementSkeleton =
       text: string;
       x: number;
       y: number;
-      id?: ExcalidrawTextElement["id"];
-    } & Partial<ExcalidrawTextElement>)
+      id?: ChalkAITextElement["id"];
+    } & Partial<ChalkAITextElement>)
   | ({
-      type: Extract<ExcalidrawImageElement["type"], "image">;
+      type: Extract<ChalkAIImageElement["type"], "image">;
       x: number;
       y: number;
       fileId: FileId;
-    } & Partial<ExcalidrawImageElement>)
+    } & Partial<ChalkAIImageElement>)
   | ({
       type: "frame";
-      children: readonly ExcalidrawElement["id"][];
+      children: readonly ChalkAIElement["id"][];
       name?: string;
-    } & Partial<ExcalidrawFrameElement>)
+    } & Partial<ChalkAIFrameElement>)
   | ({
       type: "magicframe";
-      children: readonly ExcalidrawElement["id"][];
+      children: readonly ChalkAIElement["id"][];
       name?: string;
-    } & Partial<ExcalidrawMagicFrameElement>);
+    } & Partial<ChalkAIMagicFrameElement>);
 
 const DEFAULT_LINEAR_ELEMENT_PROPS = {
   width: 100,
@@ -216,11 +216,11 @@ const DEFAULT_LINEAR_ELEMENT_PROPS = {
 const DEFAULT_DIMENSION = 100;
 
 const bindTextToContainer = (
-  container: ExcalidrawElement,
+  container: ChalkAIElement,
   textProps: { text: string } & MarkOptional<ElementConstructorOpts, "x" | "y">,
   scene: Scene,
 ) => {
-  const textElement: ExcalidrawTextElement = newTextElement({
+  const textElement: ChalkAITextElement = newTextElement({
     x: 0,
     y: 0,
     textAlign: TEXT_ALIGN.CENTER,
@@ -243,15 +243,15 @@ const bindTextToContainer = (
 };
 
 const bindLinearElementToElement = (
-  linearElement: ExcalidrawArrowElement,
+  linearElement: ChalkAIArrowElement,
   start: ValidLinearElement["start"],
   end: ValidLinearElement["end"],
   elementStore: ElementStore,
   scene: Scene,
 ): {
-  linearElement: ExcalidrawLinearElement;
-  startBoundElement?: ExcalidrawElement;
-  endBoundElement?: ExcalidrawElement;
+  linearElement: ChalkAILinearElement;
+  startBoundElement?: ChalkAIElement;
+  endBoundElement?: ChalkAIElement;
 } => {
   let startBoundElement;
   let endBoundElement;
@@ -331,7 +331,7 @@ const bindLinearElementToElement = (
 
       bindBindingElement(
         linearElement,
-        startBoundElement as ExcalidrawBindableElement,
+        startBoundElement as ChalkAIBindableElement,
         "orbit",
         "start",
         scene,
@@ -407,7 +407,7 @@ const bindLinearElementToElement = (
 
       bindBindingElement(
         linearElement,
-        endBoundElement as ExcalidrawBindableElement,
+        endBoundElement as ChalkAIBindableElement,
         "orbit",
         "end",
         scene,
@@ -481,9 +481,9 @@ const bindLinearElementToElement = (
 };
 
 class ElementStore {
-  excalidrawElements = new Map<string, ExcalidrawElement>();
+  excalidrawElements = new Map<string, ChalkAIElement>();
 
-  add = (ele?: ExcalidrawElement) => {
+  add = (ele?: ChalkAIElement) => {
     if (!ele) {
       return;
     }
@@ -506,8 +506,8 @@ class ElementStore {
   };
 }
 
-export const convertToExcalidrawElements = (
-  elementsSkeleton: ExcalidrawElementSkeleton[] | null,
+export const convertToChalkAIElements = (
+  elementsSkeleton: ChalkAIElementSkeleton[] | null,
   opts?: { regenerateIds: boolean },
 ) => {
   if (!elementsSkeleton) {
@@ -515,12 +515,12 @@ export const convertToExcalidrawElements = (
   }
   const elements = cloneJSON(elementsSkeleton);
   const elementStore = new ElementStore();
-  const elementsWithIds = new Map<string, ExcalidrawElementSkeleton>();
+  const elementsWithIds = new Map<string, ChalkAIElementSkeleton>();
   const oldToNewElementIdMap = new Map<string, string>();
 
   // Create individual elements
   for (const element of elements) {
-    let excalidrawElement: ExcalidrawElement;
+    let excalidrawElement: ChalkAIElement;
     const originalId = element.id;
     if (opts?.regenerateIds !== false) {
       Object.assign(element, { id: randomId() });
@@ -716,7 +716,7 @@ export const convertToExcalidrawElements = (
               }
               const { linearElement, startBoundElement, endBoundElement } =
                 bindLinearElementToElement(
-                  excalidrawElement as ExcalidrawArrowElement,
+                  excalidrawElement as ChalkAIArrowElement,
                   start,
                   end,
                   elementStore,
@@ -745,9 +745,9 @@ export const convertToExcalidrawElements = (
     const frame = elementStore.getElement(id);
 
     if (!frame) {
-      throw new Error(`Excalidraw element with id ${id} doesn't exist`);
+      throw new Error(`ChalkAI element with id ${id} doesn't exist`);
     }
-    const childrenElements: ExcalidrawElement[] = [];
+    const childrenElements: ChalkAIElement[] = [];
 
     element.children.forEach((id) => {
       const newElementId = oldToNewElementIdMap.get(id);

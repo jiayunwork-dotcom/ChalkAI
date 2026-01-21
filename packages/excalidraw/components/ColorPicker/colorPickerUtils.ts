@@ -1,6 +1,6 @@
 import { MAX_CUSTOM_COLORS_USED_IN_CANVAS } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { ColorPickerColor, ColorPaletteCustom } from "@excalidraw/common";
 
@@ -50,7 +50,7 @@ export const isCustomColor = ({
 };
 
 export const getMostUsedCustomColors = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   type: "elementBackground" | "elementStroke",
   palette: ColorPaletteCustom,
 ) => {

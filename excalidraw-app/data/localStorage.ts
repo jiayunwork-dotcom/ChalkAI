@@ -3,7 +3,7 @@ import {
   getDefaultAppState,
 } from "@excalidraw/excalidraw/appState";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 import type { AppState } from "@excalidraw/excalidraw/types";
 
 import { STORAGE_KEYS } from "../app_constants";
@@ -46,7 +46,7 @@ export const importFromLocalStorage = () => {
     console.error(error);
   }
 
-  let elements: ExcalidrawElement[] = [];
+  let elements: ChalkAIElement[] = [];
   if (savedElements) {
     try {
       elements = JSON.parse(savedElements);

@@ -3,13 +3,13 @@ import { syncInvalidIndices } from "@excalidraw/element";
 import { randomInteger, cloneJSON } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
-  OrderedExcalidrawElement,
+  ChalkAIElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { reconcileElements } from "../../data/reconcile";
 
-import type { RemoteExcalidrawElement } from "../../data/reconcile";
+import type { RemoteChalkAIElement } from "../../data/reconcile";
 
 import type { AppState } from "../../types";
 
@@ -21,7 +21,7 @@ type ElementLike = {
   index: string;
 };
 
-type Cache = Record<string, ExcalidrawElement | undefined>;
+type Cache = Record<string, ChalkAIElement | undefined>;
 
 const createElement = (opts: { uid: string } | ElementLike) => {
   let uid: string;
@@ -57,12 +57,12 @@ const idsToElements = (ids: (Id | ElementLike)[], cache: Cache = {}) => {
         version: version ?? 0,
         versionNonce,
         ...cached,
-      } as ExcalidrawElement;
+      } as ChalkAIElement;
       // @ts-ignore
       cache[uid] = elem;
       acc.push(elem);
       return acc;
-    }, [] as ExcalidrawElement[]),
+    }, [] as ChalkAIElement[]),
   );
 };
 
@@ -77,7 +77,7 @@ const test = <U extends `${string}:${"L" | "R"}`>(
 
   const reconciled = reconcileElements(
     cloneJSON(_local),
-    cloneJSON(_remote) as RemoteExcalidrawElement[],
+    cloneJSON(_remote) as RemoteChalkAIElement[],
     {} as AppState,
   );
 
@@ -106,7 +106,7 @@ const test = <U extends `${string}:${"L" | "R"}`>(
     assert.deepEqual(
       reconcileElements(
         cloneJSON(_remote),
-        cloneJSON(_local as RemoteExcalidrawElement[]),
+        cloneJSON(_local as RemoteChalkAIElement[]),
         {} as AppState,
       ).map((x) => x.id),
       reconciledIds,
@@ -123,7 +123,7 @@ const test = <U extends `${string}:${"L" | "R"}`>(
     assert.deepEqual(
       reconcileElements(
         cloneJSON(_remote),
-        cloneJSON(reconciled as unknown as RemoteExcalidrawElement[]),
+        cloneJSON(reconciled as unknown as RemoteChalkAIElement[]),
         {} as AppState,
       ).map((x) => x.id),
       reconciledIds,
@@ -311,8 +311,8 @@ describe("elements reconciliation", () => {
       expected: Id[],
     ) => {
       const ret = reconcileElements(
-        local as unknown as OrderedExcalidrawElement[],
-        remote as unknown as RemoteExcalidrawElement[],
+        local as unknown as OrderedChalkAIElement[],
+        remote as unknown as RemoteChalkAIElement[],
         {} as AppState,
       );
 

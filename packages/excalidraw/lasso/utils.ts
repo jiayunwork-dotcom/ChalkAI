@@ -17,15 +17,15 @@ import {
 } from "@excalidraw/element";
 
 import type { ElementsSegmentsMap, GlobalPoint } from "@excalidraw/math/types";
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 
 export const getLassoSelectedElementIds = (input: {
   lassoPath: GlobalPoint[];
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   elementsMap: ElementsMap;
   elementsSegments: ElementsSegmentsMap;
-  intersectedElements: Set<ExcalidrawElement["id"]>;
-  enclosedElements: Set<ExcalidrawElement["id"]>;
+  intersectedElements: Set<ChalkAIElement["id"]>;
+  enclosedElements: Set<ChalkAIElement["id"]>;
   simplifyDistance?: number;
 }): {
   selectedElementIds: string[];
@@ -91,7 +91,7 @@ export const getLassoSelectedElementIds = (input: {
 
 const enclosureTest = (
   lassoPath: GlobalPoint[],
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsSegments: ElementsSegmentsMap,
 ): boolean => {
   const lassoPolygon = polygonFromPoints(lassoPath);
@@ -109,7 +109,7 @@ const enclosureTest = (
 
 const intersectionTest = (
   lassoPath: GlobalPoint[],
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
 ): boolean => {
   const lassoSegments = lassoPath

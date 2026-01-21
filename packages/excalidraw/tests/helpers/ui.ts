@@ -26,16 +26,16 @@ import type { GlobalPoint, LocalPoint, Radians } from "@excalidraw/math";
 
 import type { TransformHandleType } from "@excalidraw/element";
 import type {
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
-  ExcalidrawArrowElement,
-  ExcalidrawRectangleElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawDiamondElement,
-  ExcalidrawTextContainer,
-  ExcalidrawTextElementWithContainer,
-  ExcalidrawImageElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
+  ChalkAITextElement,
+  ChalkAIArrowElement,
+  ChalkAIRectangleElement,
+  ChalkAIEllipseElement,
+  ChalkAIDiamondElement,
+  ChalkAITextContainer,
+  ChalkAITextElementWithContainer,
+  ChalkAIImageElement,
   ElementsMap,
 } from "@excalidraw/element/types";
 
@@ -150,7 +150,7 @@ export class Keyboard {
 }
 
 const getElementPointForSelection = (
-  element: ExcalidrawElement,
+  element: ChalkAIElement,
   elementsMap: ElementsMap,
 ): GlobalPoint => {
   const { x, y, width, angle } = element;
@@ -297,7 +297,7 @@ export class Pointer {
 
   select(
     /** if multiple elements supplied, they're shift-selected */
-    elements: ExcalidrawElement | ExcalidrawElement[],
+    elements: ChalkAIElement | ChalkAIElement[],
   ) {
     API.clearSelection();
 
@@ -317,7 +317,7 @@ export class Pointer {
     this.reset();
   }
 
-  clickOn(element: ExcalidrawElement) {
+  clickOn(element: ChalkAIElement) {
     this.reset();
     this.click(
       ...getElementPointForSelection(
@@ -328,7 +328,7 @@ export class Pointer {
     this.reset();
   }
 
-  doubleClickOn(element: ExcalidrawElement) {
+  doubleClickOn(element: ChalkAIElement) {
     this.reset();
     this.doubleClick(
       ...getElementPointForSelection(
@@ -343,7 +343,7 @@ export class Pointer {
 const mouse = new Pointer("mouse");
 
 const transform = (
-  element: ExcalidrawElement | ExcalidrawElement[],
+  element: ChalkAIElement | ChalkAIElement[],
   handle: TransformHandleType,
   mouseMove: [deltaX: number, deltaY: number],
   keyboardModifiers: KeyboardModifiers = {},
@@ -397,7 +397,7 @@ const transform = (
   });
 };
 
-const proxy = <T extends ExcalidrawElement>(
+const proxy = <T extends ChalkAIElement>(
   element: T,
 ): typeof element & {
   /** Returns the actual, current element from the elements array, instead of
@@ -414,7 +414,7 @@ const proxy = <T extends ExcalidrawElement>(
         if (prop === "get") {
           if (currentElement.hasOwnProperty("get")) {
             throw new Error(
-              "trying to get `get` test property, but ExcalidrawElement seems to define its own",
+              "trying to get `get` test property, but ChalkAIElement seems to define its own",
             );
           }
           return () => currentElement;
@@ -432,18 +432,18 @@ type DrawingToolName = Exclude<
 >;
 
 type Element<T extends DrawingToolName> = T extends "line" | "freedraw"
-  ? ExcalidrawLinearElement
+  ? ChalkAILinearElement
   : T extends "arrow"
-  ? ExcalidrawArrowElement
+  ? ChalkAIArrowElement
   : T extends "text"
-  ? ExcalidrawTextElement
+  ? ChalkAITextElement
   : T extends "rectangle"
-  ? ExcalidrawRectangleElement
+  ? ChalkAIRectangleElement
   : T extends "ellipse"
-  ? ExcalidrawEllipseElement
+  ? ChalkAIEllipseElement
   : T extends "diamond"
-  ? ExcalidrawDiamondElement
-  : ExcalidrawElement;
+  ? ChalkAIDiamondElement
+  : ChalkAIElement;
 
 export class UI {
   static clickTool = (toolName: ToolType | "lock") => {
@@ -472,7 +472,7 @@ export class UI {
   };
 
   /**
-   * Creates an Excalidraw element, and returns a proxy that wraps it so that
+   * Creates an ChalkAI element, and returns a proxy that wraps it so that
    * accessing props will return the latest ones from the object existing in
    * the app's elements array. This is because across the app lifecycle we tend
    * to recreate element objects and the returned reference will become stale.
@@ -551,7 +551,7 @@ export class UI {
   }
 
   static async editText<
-    T extends ExcalidrawTextElement | ExcalidrawTextContainer,
+    T extends ChalkAITextElement | ChalkAITextContainer,
   >(element: T, text: string) {
     const openedEditor =
       document.querySelector<HTMLTextAreaElement>(TEXT_EDITOR_SELECTOR);
@@ -576,7 +576,7 @@ export class UI {
       : proxy(
           h.elements[
             h.elements.length - 1
-          ] as ExcalidrawTextElementWithContainer,
+          ] as ChalkAITextElementWithContainer,
         );
   }
 
@@ -589,7 +589,7 @@ export class UI {
   };
 
   static resize(
-    element: ExcalidrawElement | ExcalidrawElement[],
+    element: ChalkAIElement | ChalkAIElement[],
     handle: TransformHandleDirection,
     mouseMove: [deltaX: number, deltaY: number],
     keyboardModifiers: KeyboardModifiers = {},
@@ -598,7 +598,7 @@ export class UI {
   }
 
   static crop(
-    element: ExcalidrawImageElement,
+    element: ChalkAIImageElement,
     handle: TransformHandleDirection,
     naturalWidth: number,
     naturalHeight: number,
@@ -631,21 +631,21 @@ export class UI {
   }
 
   static rotate(
-    element: ExcalidrawElement | ExcalidrawElement[],
+    element: ChalkAIElement | ChalkAIElement[],
     mouseMove: [deltaX: number, deltaY: number],
     keyboardModifiers: KeyboardModifiers = {},
   ) {
     return transform(element, "rotation", mouseMove, keyboardModifiers);
   }
 
-  static group(elements: ExcalidrawElement[]) {
+  static group(elements: ChalkAIElement[]) {
     mouse.select(elements);
     Keyboard.withModifierKeys({ ctrl: true }, () => {
       Keyboard.keyPress(KEYS.G);
     });
   }
 
-  static ungroup(elements: ExcalidrawElement[]) {
+  static ungroup(elements: ChalkAIElement[]) {
     mouse.select(elements);
     Keyboard.withModifierKeys({ ctrl: true, shift: true }, () => {
       Keyboard.keyPress(KEYS.G);

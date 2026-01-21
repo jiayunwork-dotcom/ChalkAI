@@ -8,7 +8,7 @@ import type { MarkRequired } from "@excalidraw/common/utility-types";
 
 import { t } from "../i18n";
 
-import { useExcalidrawActionManager } from "./App";
+import { useChalkAIActionManager } from "./App";
 import { Island } from "./Island";
 import { QuickSearch } from "./QuickSearch";
 import { ScrollableList } from "./ScrollableList";
@@ -111,7 +111,7 @@ const collaboratorComparatorKeys = [
 
 export const UserList = React.memo(
   ({ className, mobile, collaborators, userToFollow }: UserListProps) => {
-    const actionManager = useExcalidrawActionManager();
+    const actionManager = useChalkAIActionManager();
 
     const uniqueCollaboratorsMap = new Map<
       ClientId,

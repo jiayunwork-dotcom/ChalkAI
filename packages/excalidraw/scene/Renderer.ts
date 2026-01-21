@@ -3,9 +3,9 @@ import { isElementInViewport } from "@excalidraw/element";
 import { memoize, toBrandedType } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
+  ChalkAIElement,
   NonDeletedElementsMap,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
@@ -42,8 +42,8 @@ export class Renderer {
       scrollY: AppState["scrollY"];
       height: AppState["height"];
       width: AppState["width"];
-    }): readonly NonDeletedExcalidrawElement[] => {
-      const visibleElements: NonDeletedExcalidrawElement[] = [];
+    }): readonly NonDeletedChalkAIElement[] => {
+      const visibleElements: NonDeletedChalkAIElement[] = [];
       for (const element of elementsMap.values()) {
         if (
           isElementInViewport(
@@ -71,9 +71,9 @@ export class Renderer {
       editingTextElement,
       newElementId,
     }: {
-      elements: readonly NonDeletedExcalidrawElement[];
+      elements: readonly NonDeletedChalkAIElement[];
       editingTextElement: AppState["editingTextElement"];
-      newElementId: ExcalidrawElement["id"] | undefined;
+      newElementId: ChalkAIElement["id"] | undefined;
     }) => {
       const elementsMap = toBrandedType<RenderableElementsMap>(new Map());
 
@@ -119,7 +119,7 @@ export class Renderer {
         editingTextElement: AppState["editingTextElement"];
         /** note: first render of newElement will always bust the cache
          * (we'd have to prefilter elements outside of this function) */
-        newElementId: ExcalidrawElement["id"] | undefined;
+        newElementId: ChalkAIElement["id"] | undefined;
         sceneNonce: ReturnType<InstanceType<typeof Scene>["getSceneNonce"]>;
       }) => {
         const elements = this.scene.getNonDeletedElements();

@@ -20,9 +20,9 @@ import {
 
 import type { Radians } from "@excalidraw/math";
 
-import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
+import type { NonDeletedChalkAIElement } from "@excalidraw/element/types";
 
-export type ChartElements = readonly NonDeletedExcalidrawElement[];
+export type ChartElements = readonly NonDeletedChalkAIElement[];
 
 const BAR_WIDTH = 32;
 const BAR_GAP = 12;

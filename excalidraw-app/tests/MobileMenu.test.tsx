@@ -5,7 +5,7 @@ import {
   restoreOriginalGetBoundingClientRect,
 } from "@excalidraw/excalidraw/tests/test-utils";
 
-import ExcalidrawApp from "../App";
+import ChalkAIApp from "../App";
 
 describe("Test MobileMenu", () => {
   const { h } = window;
@@ -16,7 +16,7 @@ describe("Test MobileMenu", () => {
   });
 
   beforeEach(async () => {
-    await render(<ExcalidrawApp />);
+    await render(<ChalkAIApp />);
     h.app.refreshEditorInterface();
   });
 

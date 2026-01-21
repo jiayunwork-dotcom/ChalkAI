@@ -1,6 +1,6 @@
 import type { RequestError } from "@excalidraw/excalidraw/errors";
 
-import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
+import type { NonDeletedChalkAIElement } from "@excalidraw/element/types";
 
 import type { MermaidConfig } from "@excalidraw/mermaid-to-excalidraw";
 
@@ -14,7 +14,7 @@ export type LLMMessage = {
 };
 
 export type MermaidData = {
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   files: BinaryFiles | null;
 };
 
@@ -71,7 +71,7 @@ export interface TTDPersistenceAdapter {
   saveChats(chats: SavedChats): Promise<void>;
 }
 
-export interface MermaidToExcalidrawLibProps {
+export interface MermaidToChalkAILibProps {
   loaded: boolean;
   api: Promise<{
     parseMermaidToExcalidraw: (

@@ -6,7 +6,7 @@ import {
   VERSIONS,
 } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { cleanAppStateForExport, clearAppStateForDatabase } from "../appState";
 
@@ -25,7 +25,7 @@ import type {
  * Strips out files which are only referenced by deleted elements
  */
 const filterOutDeletedFiles = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   files: BinaryFiles,
 ) => {
   const nextFiles: BinaryFiles = {};
@@ -43,7 +43,7 @@ const filterOutDeletedFiles = (
 };
 
 export const serializeAsJSON = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: Partial<AppState>,
   files: BinaryFiles,
   type: "local" | "database",
@@ -68,7 +68,7 @@ export const serializeAsJSON = (
 };
 
 export const saveAsJSON = async (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
   files: BinaryFiles,
   /** filename */
@@ -82,7 +82,7 @@ export const saveAsJSON = async (
   const fileHandle = await fileSave(blob, {
     name,
     extension: "excalidraw",
-    description: "Excalidraw file",
+    description: "ChalkAI file",
     fileHandle: isImageFileHandle(appState.fileHandle)
       ? null
       : appState.fileHandle,
@@ -92,10 +92,10 @@ export const saveAsJSON = async (
 
 export const loadFromJSON = async (
   localAppState: AppState,
-  localElements: readonly ExcalidrawElement[] | null,
+  localElements: readonly ChalkAIElement[] | null,
 ) => {
   const file = await fileOpen({
-    description: "Excalidraw files",
+    description: "ChalkAI files",
     // ToDo: Be over-permissive until https://bugs.webkit.org/show_bug.cgi?id=34442
     // gets resolved. Else, iOS users cannot open `.excalidraw` files.
     // extensions: ["json", "excalidraw", "png", "svg"],
@@ -103,7 +103,7 @@ export const loadFromJSON = async (
   return loadFromBlob(file, localAppState, localElements, file.handle);
 };
 
-export const isValidExcalidrawData = (data?: {
+export const isValidChalkAIData = (data?: {
   type?: any;
   elements?: any;
   appState?: any;
@@ -144,7 +144,7 @@ export const saveLibraryAsJSON = async (libraryItems: LibraryItems) => {
     {
       name: "library",
       extension: "excalidrawlib",
-      description: "Excalidraw library file",
+      description: "ChalkAI library file",
     },
   );
 };

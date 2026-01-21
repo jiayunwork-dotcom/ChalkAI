@@ -52,12 +52,12 @@ import type {
 
 import type {
   ElementsMap,
-  ExcalidrawBindableElement,
-  ExcalidrawElement,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawImageElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
+  ChalkAIBindableElement,
+  ChalkAIElement,
+  ChalkAIFrameLikeElement,
+  ChalkAIImageElement,
+  ChalkAILinearElement,
+  ChalkAITextElement,
   GroupId,
   NonDeleted,
   NonDeletedSceneElementsMap,
@@ -188,7 +188,7 @@ const renderSingleLinearPoint = <Point extends GlobalPoint | LocalPoint>(
 
 const renderBindingHighlightForBindableElement_simple = (
   context: CanvasRenderingContext2D,
-  element: ExcalidrawBindableElement,
+  element: ChalkAIBindableElement,
   elementsMap: ElementsMap,
   appState: InteractiveCanvasAppState,
 ) => {
@@ -362,7 +362,7 @@ const renderBindingHighlightForBindableElement_simple = (
 const renderBindingHighlightForBindableElement_complex = (
   app: AppClassProperties,
   context: CanvasRenderingContext2D,
-  element: ExcalidrawBindableElement,
+  element: ChalkAIBindableElement,
   allElementsMap: NonDeletedSceneElementsMap,
   appState: InteractiveCanvasAppState,
   deltaTime: number,
@@ -620,7 +620,7 @@ const renderBindingHighlightForBindableElement_complex = (
 const renderBindingHighlightForBindableElement = (
   app: AppClassProperties,
   context: CanvasRenderingContext2D,
-  element: ExcalidrawBindableElement,
+  element: ChalkAIBindableElement,
   allElementsMap: NonDeletedSceneElementsMap,
   appState: InteractiveCanvasAppState,
   deltaTime: number,
@@ -721,7 +721,7 @@ const renderSelectionBorder = (
 const renderFrameHighlight = (
   context: CanvasRenderingContext2D,
   appState: InteractiveCanvasAppState,
-  frame: NonDeleted<ExcalidrawFrameLikeElement>,
+  frame: NonDeleted<ChalkAIFrameLikeElement>,
   elementsMap: ElementsMap,
 ) => {
   const [x1, y1, x2, y2] = getElementAbsoluteCoords(frame, elementsMap);
@@ -751,7 +751,7 @@ const renderFrameHighlight = (
 const renderElementsBoxHighlight = (
   context: CanvasRenderingContext2D,
   appState: InteractiveCanvasAppState,
-  elements: NonDeleted<ExcalidrawElement>[],
+  elements: NonDeleted<ChalkAIElement>[],
   config?: { colors?: string[]; dashed?: boolean },
 ) => {
   const { colors = ["rgb(0,118,255)"], dashed = false } = config || {};
@@ -763,7 +763,7 @@ const renderElementsBoxHighlight = (
     (element) => element.groupIds.length > 0,
   );
 
-  const getSelectionFromElements = (elements: ExcalidrawElement[]) => {
+  const getSelectionFromElements = (elements: ChalkAIElement[]) => {
     const [x1, y1, x2, y2] = getCommonBounds(elements);
     return {
       angle: 0,
@@ -799,7 +799,7 @@ const renderElementsBoxHighlight = (
 const renderLinearPointHandles = (
   context: CanvasRenderingContext2D,
   appState: InteractiveCanvasAppState,
-  element: NonDeleted<ExcalidrawLinearElement>,
+  element: NonDeleted<ChalkAILinearElement>,
   elementsMap: RenderableElementsMap,
 ) => {
   if (!appState.selectedLinearElement) {
@@ -967,7 +967,7 @@ const renderCropHandles = (
   context: CanvasRenderingContext2D,
   renderConfig: InteractiveCanvasRenderConfig,
   appState: InteractiveCanvasAppState,
-  croppingElement: ExcalidrawImageElement,
+  croppingElement: ChalkAIImageElement,
   elementsMap: ElementsMap,
 ): void => {
   const [x1, y1, , , cx, cy] = getElementAbsoluteCoords(
@@ -1069,7 +1069,7 @@ const renderCropHandles = (
 };
 
 const renderTextBox = (
-  text: NonDeleted<ExcalidrawTextElement>,
+  text: NonDeleted<ChalkAITextElement>,
   context: CanvasRenderingContext2D,
   appState: InteractiveCanvasAppState,
   selectionColor: InteractiveCanvasRenderConfig["selectionColor"],
@@ -1130,7 +1130,7 @@ const _renderInteractiveScene = ({
   context.save();
   context.scale(appState.zoom.value, appState.zoom.value);
 
-  let editingLinearElement: NonDeleted<ExcalidrawLinearElement> | undefined =
+  let editingLinearElement: NonDeleted<ChalkAILinearElement> | undefined =
     undefined;
 
   visibleElements.forEach((element) => {
@@ -1142,7 +1142,7 @@ const _renderInteractiveScene = ({
       appState.selectedLinearElement.elementId === element.id
     ) {
       if (element) {
-        editingLinearElement = element as NonDeleted<ExcalidrawLinearElement>;
+        editingLinearElement = element as NonDeleted<ChalkAILinearElement>;
       }
     }
   });
@@ -1175,7 +1175,7 @@ const _renderInteractiveScene = ({
     isTextElement(appState.editingTextElement)
   ) {
     const textElement = allElementsMap.get(appState.editingTextElement.id) as
-      | ExcalidrawTextElement
+      | ChalkAITextElement
       | undefined;
     if (textElement && !textElement.autoResize) {
       renderTextBox(
@@ -1246,7 +1246,7 @@ const _renderInteractiveScene = ({
     renderLinearPointHandles(
       context,
       appState,
-      selectedElements[0] as NonDeleted<ExcalidrawLinearElement>,
+      selectedElements[0] as NonDeleted<ChalkAILinearElement>,
       elementsMap,
     );
   }
@@ -1296,7 +1296,7 @@ const _renderInteractiveScene = ({
       renderLinearPointHandles(
         context,
         appState,
-        selectedElements[0] as ExcalidrawLinearElement,
+        selectedElements[0] as ChalkAILinearElement,
         elementsMap,
       );
     }

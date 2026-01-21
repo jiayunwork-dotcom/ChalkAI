@@ -5,7 +5,7 @@ import { isTextElement } from "@excalidraw/element";
 
 import { getCommonBounds } from "@excalidraw/element";
 
-import type { ElementsMap, ExcalidrawElement } from "@excalidraw/element/types";
+import type { ElementsMap, ChalkAIElement } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
 
@@ -24,7 +24,7 @@ import type { AppState } from "../../types";
 
 interface MultiPositionProps {
   property: "x" | "y";
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   elementsMap: ElementsMap;
   atomicUnits: AtomicUnit[];
   scene: Scene;
@@ -35,7 +35,7 @@ const moveElements = (
   property: MultiPositionProps["property"],
   changeInTopX: number,
   changeInTopY: number,
-  originalElements: readonly ExcalidrawElement[],
+  originalElements: readonly ChalkAIElement[],
   originalElementsMap: ElementsMap,
   scene: Scene,
   appState: AppState,
@@ -74,7 +74,7 @@ const moveElements = (
 const moveGroupTo = (
   nextX: number,
   nextY: number,
-  originalElements: ExcalidrawElement[],
+  originalElements: ChalkAIElement[],
   originalElementsMap: ElementsMap,
   scene: Scene,
   appState: AppState,
@@ -229,7 +229,7 @@ const MultiPosition = ({
       atomicUnits.map((atomicUnit) => {
         const elementsInUnit = Object.keys(atomicUnit)
           .map((id) => elementsMap.get(id))
-          .filter((el) => el !== undefined) as ExcalidrawElement[];
+          .filter((el) => el !== undefined) as ChalkAIElement[];
 
         // we're dealing with a group
         if (elementsInUnit.length > 1) {

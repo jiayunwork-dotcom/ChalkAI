@@ -3,24 +3,24 @@ import { vi } from "vitest";
 
 import { resolvablePromise } from "@excalidraw/common";
 
-import { Excalidraw, CaptureUpdateAction } from "../../index";
+import { ChalkAI, CaptureUpdateAction } from "../../index";
 import { API } from "../helpers/api";
 import { Pointer } from "../helpers/ui";
 import { render } from "../test-utils";
 
-import type { ExcalidrawImperativeAPI } from "../../types";
+import type { ChalkAIImperativeAPI } from "../../types";
 
 describe("event callbacks", () => {
   const h = window.h;
 
-  let excalidrawAPI: ExcalidrawImperativeAPI;
+  let excalidrawAPI: ChalkAIImperativeAPI;
 
   const mouse = new Pointer("mouse");
 
   beforeEach(async () => {
-    const excalidrawAPIPromise = resolvablePromise<ExcalidrawImperativeAPI>();
+    const excalidrawAPIPromise = resolvablePromise<ChalkAIImperativeAPI>();
     await render(
-      <Excalidraw
+      <ChalkAI
         excalidrawAPI={(api) => excalidrawAPIPromise.resolve(api as any)}
       />,
     );

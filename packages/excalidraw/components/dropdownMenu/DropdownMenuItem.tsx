@@ -4,7 +4,7 @@ import { THEME } from "@excalidraw/common";
 
 import type { ValueOf } from "@excalidraw/common/utility-types";
 
-import { useExcalidrawAppState } from "../App";
+import { useChalkAIAppState } from "../App";
 
 import MenuItemContent from "./DropdownMenuItemContent";
 import {
@@ -83,7 +83,7 @@ export const DropDownMenuItemBadge = ({
   type?: ValueOf<typeof DropDownMenuItemBadgeType>;
   children: React.ReactNode;
 }) => {
-  const { theme } = useExcalidrawAppState();
+  const { theme } = useChalkAIAppState();
   const style = {
     display: "inline-flex",
     marginLeft: "auto",

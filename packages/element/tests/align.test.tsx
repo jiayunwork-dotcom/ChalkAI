@@ -10,7 +10,7 @@ import {
   actionAlignRight,
 } from "@excalidraw/excalidraw/actions";
 import { defaultLang, setLanguage } from "@excalidraw/excalidraw/i18n";
-import { Excalidraw } from "@excalidraw/excalidraw";
+import { ChalkAI } from "@excalidraw/excalidraw";
 
 import { API } from "@excalidraw/excalidraw/tests/helpers/api";
 import { UI, Pointer, Keyboard } from "@excalidraw/excalidraw/tests/helpers/ui";
@@ -66,7 +66,7 @@ describe("aligning", () => {
     await act(() => {
       return setLanguage(defaultLang);
     });
-    await render(<Excalidraw handleKeyboardGlobally={true} />);
+    await render(<ChalkAI handleKeyboardGlobally={true} />);
   });
 
   it("aligns two objects correctly to the top", () => {

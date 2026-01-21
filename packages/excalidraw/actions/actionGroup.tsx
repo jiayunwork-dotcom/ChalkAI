@@ -31,9 +31,9 @@ import { syncMovedIndices } from "@excalidraw/element";
 import { CaptureUpdateAction } from "@excalidraw/element";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawTextElement,
-  OrderedExcalidrawElement,
+  ChalkAIElement,
+  ChalkAITextElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { ToolButton } from "../components/ToolButton";
@@ -49,7 +49,7 @@ import { register } from "./register";
 
 import type { AppClassProperties, AppState } from "../types";
 
-const allElementsInSameGroup = (elements: readonly ExcalidrawElement[]) => {
+const allElementsInSameGroup = (elements: readonly ChalkAIElement[]) => {
   if (elements.length >= 2) {
     const groupIds = elements[0].groupIds;
     for (const groupId of groupIds) {
@@ -67,7 +67,7 @@ const allElementsInSameGroup = (elements: readonly ExcalidrawElement[]) => {
 };
 
 const enableActionGroup = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   appState: AppState,
   app: AppClassProperties,
 ) => {
@@ -168,7 +168,7 @@ export const actionGroup = register({
     const elementsInGroup = getElementsInGroup(nextElements, newGroupId);
     const lastElementInGroup = elementsInGroup[elementsInGroup.length - 1];
     const lastGroupElementIndex = nextElements.lastIndexOf(
-      lastElementInGroup as OrderedExcalidrawElement,
+      lastElementInGroup as OrderedChalkAIElement,
     );
     const elementsAfterGroup = nextElements.slice(lastGroupElementIndex + 1);
     const elementsBeforeGroup = nextElements
@@ -230,7 +230,7 @@ export const actionUngroup = register({
 
     let nextElements = [...elements];
 
-    const boundTextElementIds: ExcalidrawTextElement["id"][] = [];
+    const boundTextElementIds: ChalkAITextElement["id"][] = [];
     nextElements = nextElements.map((element) => {
       if (isBoundToContainer(element)) {
         boundTextElementIds.push(element.id);
@@ -286,7 +286,7 @@ export const actionUngroup = register({
     updateAppState.selectedElementIds = Object.entries(
       updateAppState.selectedElementIds,
     ).reduce(
-      (acc: { [key: ExcalidrawElement["id"]]: true }, [id, selected]) => {
+      (acc: { [key: ChalkAIElement["id"]]: true }, [id, selected]) => {
         if (selected && !boundTextElementIds.includes(id)) {
           acc[id] = true;
         }

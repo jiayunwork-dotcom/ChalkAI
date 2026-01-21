@@ -1,16 +1,16 @@
 import React from "react";
 
-import { Excalidraw, MainMenu } from "../../index";
+import { ChalkAI, MainMenu } from "../../index";
 import { render, queryAllByTestId } from "../../tests/test-utils";
 
 describe("Test internal component fallback rendering", () => {
   it("should render only one menu per excalidraw instance (custom menu first scenario)", async () => {
     const { container } = await render(
       <div>
-        <Excalidraw>
+        <ChalkAI>
           <MainMenu>test</MainMenu>
-        </Excalidraw>
-        <Excalidraw />
+        </ChalkAI>
+        <ChalkAI />
       </div>,
     );
 
@@ -31,10 +31,10 @@ describe("Test internal component fallback rendering", () => {
   it("should render only one menu per excalidraw instance (default menu first scenario)", async () => {
     const { container } = await render(
       <div>
-        <Excalidraw />
-        <Excalidraw>
+        <ChalkAI />
+        <ChalkAI>
           <MainMenu>test</MainMenu>
-        </Excalidraw>
+        </ChalkAI>
       </div>,
     );
 
@@ -55,12 +55,12 @@ describe("Test internal component fallback rendering", () => {
   it("should render only one menu per excalidraw instance (two custom menus scenario)", async () => {
     const { container } = await render(
       <div>
-        <Excalidraw>
+        <ChalkAI>
           <MainMenu>test</MainMenu>
-        </Excalidraw>
-        <Excalidraw>
+        </ChalkAI>
+        <ChalkAI>
           <MainMenu>test</MainMenu>
-        </Excalidraw>
+        </ChalkAI>
       </div>,
     );
 
@@ -81,8 +81,8 @@ describe("Test internal component fallback rendering", () => {
   it("should render only one menu per excalidraw instance (two default menus scenario)", async () => {
     const { container } = await render(
       <div>
-        <Excalidraw />
-        <Excalidraw />
+        <ChalkAI />
+        <ChalkAI />
       </div>,
     );
 

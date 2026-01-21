@@ -12,26 +12,26 @@ import type { MaybeTransformHandleType } from "@excalidraw/element";
 
 import type {
   PointerType,
-  ExcalidrawLinearElement,
-  NonDeletedExcalidrawElement,
+  ChalkAILinearElement,
+  NonDeletedChalkAIElement,
   NonDeleted,
   TextAlign,
-  ExcalidrawElement,
+  ChalkAIElement,
   GroupId,
-  ExcalidrawBindableElement,
+  ChalkAIBindableElement,
   Arrowhead,
   ChartType,
   FontFamilyValues,
   FileId,
   Theme,
   StrokeRoundness,
-  ExcalidrawEmbeddableElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawElementType,
-  ExcalidrawIframeLikeElement,
-  OrderedExcalidrawElement,
-  ExcalidrawNonSelectionElement,
+  ChalkAIEmbeddableElement,
+  ChalkAIMagicFrameElement,
+  ChalkAIFrameLikeElement,
+  ChalkAIElementType,
+  ChalkAIIframeLikeElement,
+  OrderedChalkAIElement,
+  ChalkAINonSelectionElement,
   BindMode,
 } from "@excalidraw/element/types";
 
@@ -136,7 +136,7 @@ export type BinaryFileData = {
 
 export type BinaryFileMetadata = Omit<BinaryFileData, "dataURL">;
 
-export type BinaryFiles = Record<ExcalidrawElement["id"], BinaryFileData>;
+export type BinaryFiles = Record<ChalkAIElement["id"], BinaryFileData>;
 
 export type ToolType =
   | "selection"
@@ -156,7 +156,7 @@ export type ToolType =
   | "embeddable"
   | "laser";
 
-export type ElementOrToolType = ExcalidrawElementType | ToolType | "custom";
+export type ElementOrToolType = ChalkAIElementType | ToolType | "custom";
 
 export type ActiveTool =
   | {
@@ -274,33 +274,33 @@ export interface AppState {
   isLoading: boolean;
   errorMessage: React.ReactNode;
   activeEmbeddable: {
-    element: NonDeletedExcalidrawElement;
+    element: NonDeletedChalkAIElement;
     state: "hover" | "active";
   } | null;
   /**
    * for a newly created element
    * - set on pointer down, updated during pointer move, used on pointer up
    */
-  newElement: NonDeleted<ExcalidrawNonSelectionElement> | null;
+  newElement: NonDeleted<ChalkAINonSelectionElement> | null;
   /**
    * for a single element that's being resized
    * - set on pointer down when it's selected and the active tool is selection
    */
-  resizingElement: NonDeletedExcalidrawElement | null;
+  resizingElement: NonDeletedChalkAIElement | null;
   /**
    * multiElement is for multi-point linear element that's created by clicking as opposed to dragging
    * - when set and present, the editor will handle linear element creation logic accordingly
    */
-  multiElement: NonDeleted<ExcalidrawLinearElement> | null;
+  multiElement: NonDeleted<ChalkAILinearElement> | null;
   /**
    * decoupled from newElement, dragging selection only creates selectionElement
    * - set on pointer down, updated during pointer move
    */
-  selectionElement: NonDeletedExcalidrawElement | null;
+  selectionElement: NonDeletedChalkAIElement | null;
   isBindingEnabled: boolean;
-  startBoundElement: NonDeleted<ExcalidrawBindableElement> | null;
-  suggestedBinding: NonDeleted<ExcalidrawBindableElement> | null;
-  frameToHighlight: NonDeleted<ExcalidrawFrameLikeElement> | null;
+  startBoundElement: NonDeleted<ChalkAIBindableElement> | null;
+  suggestedBinding: NonDeleted<ChalkAIBindableElement> | null;
+  frameToHighlight: NonDeleted<ChalkAIFrameLikeElement> | null;
   frameRendering: {
     enabled: boolean;
     name: boolean;
@@ -308,11 +308,11 @@ export interface AppState {
     clip: boolean;
   };
   editingFrame: string | null;
-  elementsToHighlight: NonDeleted<ExcalidrawElement>[] | null;
+  elementsToHighlight: NonDeleted<ChalkAIElement>[] | null;
   /**
    * set when a new text is created or when an existing text is being edited
    */
-  editingTextElement: NonDeletedExcalidrawElement | null;
+  editingTextElement: NonDeletedChalkAIElement | null;
   activeTool: {
     /**
      * indicates a previous tool we should revert back to if we deselect the
@@ -335,9 +335,9 @@ export interface AppState {
   exportScale: number;
   currentItemStrokeColor: string;
   currentItemBackgroundColor: string;
-  currentItemFillStyle: ExcalidrawElement["fillStyle"];
+  currentItemFillStyle: ChalkAIElement["fillStyle"];
   currentItemStrokeWidth: number;
-  currentItemStrokeStyle: ExcalidrawElement["strokeStyle"];
+  currentItemStrokeStyle: ChalkAIElement["strokeStyle"];
   currentItemRoughness: number;
   currentItemOpacity: number;
   currentItemFontFamily: FontFamilyValues;
@@ -375,7 +375,7 @@ export interface AppState {
     | { name: "ttd"; tab: "text-to-diagram" | "mermaid" }
     | { name: "commandPalette" }
     | { name: "settings" }
-    | { name: "elementLinkSelector"; sourceElementId: ExcalidrawElement["id"] };
+    | { name: "elementLinkSelector"; sourceElementId: ChalkAIElement["id"] };
   /**
    * Reflects user preference for whether the default sidebar should be docked.
    *
@@ -442,11 +442,11 @@ export interface AppState {
 
   /** image cropping */
   isCropping: boolean;
-  croppingElementId: ExcalidrawElement["id"] | null;
+  croppingElementId: ChalkAIElement["id"] | null;
 
   /** null if no search matches found / search closed */
   searchMatches: Readonly<{
-    focusedId: ExcalidrawElement["id"] | null;
+    focusedId: ChalkAIElement["id"] | null;
     matches: readonly SearchMatch[];
   }> | null;
 
@@ -503,7 +503,7 @@ export declare class GestureEvent extends UIEvent {
 // libraries
 // -----------------------------------------------------------------------------
 /** @deprecated legacy: do not use outside of migration paths */
-export type LibraryItem_v1 = readonly NonDeleted<ExcalidrawElement>[];
+export type LibraryItem_v1 = readonly NonDeleted<ChalkAIElement>[];
 /** @deprecated legacy: do not use outside of migration paths */
 type LibraryItems_v1 = readonly LibraryItem_v1[];
 
@@ -511,7 +511,7 @@ type LibraryItems_v1 = readonly LibraryItem_v1[];
 export type LibraryItem = {
   id: string;
   status: "published" | "unpublished";
-  elements: readonly NonDeleted<ExcalidrawElement>[];
+  elements: readonly NonDeleted<ChalkAIElement>[];
   /** timestamp in epoch (ms) */
   created: number;
   name?: string;
@@ -527,7 +527,7 @@ export type LibraryItemsSource =
   | MaybePromise<LibraryItems_anyVersion | Blob>;
 // -----------------------------------------------------------------------------
 
-export type ExcalidrawInitialDataState = Merge<
+export type ChalkAIInitialDataState = Merge<
   ImportedDataState,
   {
     libraryItems?: MaybePromise<Required<ImportedDataState>["libraryItems"]>;
@@ -539,17 +539,17 @@ export type OnUserFollowedPayload = {
   action: "FOLLOW" | "UNFOLLOW";
 };
 
-export interface ExcalidrawProps {
+export interface ChalkAIProps {
   onChange?: (
-    elements: readonly OrderedExcalidrawElement[],
+    elements: readonly OrderedChalkAIElement[],
     appState: AppState,
     files: BinaryFiles,
   ) => void;
   onIncrement?: (event: DurableIncrement | EphemeralIncrement) => void;
   initialData?:
-    | (() => MaybePromise<ExcalidrawInitialDataState | null>)
-    | MaybePromise<ExcalidrawInitialDataState | null>;
-  excalidrawAPI?: (api: ExcalidrawImperativeAPI) => void;
+    | (() => MaybePromise<ChalkAIInitialDataState | null>)
+    | MaybePromise<ChalkAIInitialDataState | null>;
+  excalidrawAPI?: (api: ChalkAIImperativeAPI) => void;
   isCollaborating?: boolean;
   onPointerUpdate?: (payload: {
     pointer: { x: number; y: number; tool: "pointer" | "laser" };
@@ -572,10 +572,10 @@ export interface ExcalidrawProps {
    * the element if changes are made)
    */
   onDuplicate?: (
-    nextElements: readonly ExcalidrawElement[],
+    nextElements: readonly ChalkAIElement[],
     /** excludes the duplicated elements */
-    prevElements: readonly ExcalidrawElement[],
-  ) => ExcalidrawElement[] | void;
+    prevElements: readonly ChalkAIElement[],
+  ) => ChalkAIElement[] | void;
   renderTopLeftUI?: (
     isMobile: boolean,
     appState: UIAppState,
@@ -594,7 +594,7 @@ export interface ExcalidrawProps {
   // @TODO come with better API before v0.18.0
   name?: string;
   renderCustomStats?: (
-    elements: readonly NonDeletedExcalidrawElement[],
+    elements: readonly NonDeletedChalkAIElement[],
     appState: UIAppState,
   ) => JSX.Element;
   UIOptions?: Partial<UIOptions>;
@@ -605,7 +605,7 @@ export interface ExcalidrawProps {
   generateIdForFile?: (file: File) => string | Promise<string>;
   generateLinkForSelection?: (id: string, type: "element" | "group") => string;
   onLinkOpen?: (
-    element: NonDeletedExcalidrawElement,
+    element: NonDeletedChalkAIElement,
     event: CustomEvent<{
       nativeEvent: MouseEvent | React.PointerEvent<HTMLCanvasElement>;
     }>,
@@ -628,7 +628,7 @@ export interface ExcalidrawProps {
     | RegExp[]
     | ((link: string) => boolean | undefined);
   renderEmbeddable?: (
-    element: NonDeleted<ExcalidrawEmbeddableElement>,
+    element: NonDeleted<ChalkAIEmbeddableElement>,
     appState: AppState,
   ) => JSX.Element | null;
   aiEnabled?: boolean;
@@ -646,12 +646,12 @@ export type SceneData = {
 export type ExportOpts = {
   saveFileToDisk?: boolean;
   onExportToBackend?: (
-    exportedElements: readonly NonDeletedExcalidrawElement[],
+    exportedElements: readonly NonDeletedChalkAIElement[],
     appState: UIAppState,
     files: BinaryFiles,
   ) => void;
   renderCustomUI?: (
-    exportedElements: readonly NonDeletedExcalidrawElement[],
+    exportedElements: readonly NonDeletedChalkAIElement[],
     appState: UIAppState,
     files: BinaryFiles,
     canvas: HTMLCanvasElement,
@@ -661,7 +661,7 @@ export type ExportOpts = {
 // NOTE at the moment, if action name corresponds to canvasAction prop, its
 // truthiness value will determine whether the action is rendered or not
 // (see manager renderAction). We also override canvasAction values in
-// Excalidraw package index.tsx.
+// ChalkAI package index.tsx.
 export type CanvasActions = Partial<{
   changeViewBackgroundColor: boolean;
   clearCanvas: boolean;
@@ -691,7 +691,7 @@ export type UIOptions = Partial<{
 }>;
 
 export type AppProps = Merge<
-  ExcalidrawProps,
+  ChalkAIProps,
   {
     UIOptions: Merge<
       UIOptions,
@@ -771,7 +771,7 @@ export type PointerDownState = Readonly<{
   lastCoords: { x: number; y: number };
   // original element frozen snapshots so we can access the original
   // element attribute values at time of pointerdown
-  originalElements: Map<string, NonDeleted<ExcalidrawElement>>;
+  originalElements: Map<string, NonDeleted<ChalkAIElement>>;
   resize: {
     // Handle when resizing, might change during the pointer interaction
     handleType: MaybeTransformHandleType;
@@ -787,10 +787,10 @@ export type PointerDownState = Readonly<{
   hit: {
     // The element the pointer is "hitting", is determined on the initial
     // pointer down event
-    element: NonDeleted<ExcalidrawElement> | null;
+    element: NonDeleted<ChalkAIElement> | null;
     // The elements the pointer is "hitting", is determined on the initial
     // pointer down event
-    allHitElements: NonDeleted<ExcalidrawElement>[];
+    allHitElements: NonDeleted<ChalkAIElement>[];
     // This is determined on the initial pointer down event
     wasAddedToSelection: boolean;
     // Whether selected element(s) were duplicated, might change during the
@@ -830,7 +830,7 @@ export type PointerDownState = Readonly<{
 
 export type UnsubscribeCallback = () => void;
 
-export interface ExcalidrawImperativeAPI {
+export interface ChalkAIImperativeAPI {
   updateScene: InstanceType<typeof App>["updateScene"];
   applyDeltas: InstanceType<typeof App>["applyDeltas"];
   mutateElement: InstanceType<typeof App>["mutateElement"];
@@ -868,7 +868,7 @@ export interface ExcalidrawImperativeAPI {
   updateFrameRendering: InstanceType<typeof App>["updateFrameRendering"];
   onChange: (
     callback: (
-      elements: readonly ExcalidrawElement[],
+      elements: readonly ChalkAIElement[],
       appState: AppState,
       files: BinaryFiles,
     ) => void,
@@ -908,13 +908,13 @@ export type FrameNameBounds = {
 
 export type FrameNameBoundsCache = {
   get: (
-    frameElement: ExcalidrawFrameLikeElement | ExcalidrawMagicFrameElement,
+    frameElement: ChalkAIFrameLikeElement | ChalkAIMagicFrameElement,
   ) => FrameNameBounds | null;
   _cache: Map<
     string,
     FrameNameBounds & {
       zoom: AppState["zoom"]["value"];
-      versionNonce: ExcalidrawFrameLikeElement["versionNonce"];
+      versionNonce: ChalkAIFrameLikeElement["versionNonce"];
     }
   >;
 };
@@ -938,13 +938,13 @@ export type Primitive =
 export type JSONValue = string | number | boolean | null | object;
 
 export type EmbedsValidationStatus = Map<
-  ExcalidrawIframeLikeElement["id"],
+  ChalkAIIframeLikeElement["id"],
   boolean
 >;
 
-export type ElementsPendingErasure = Set<ExcalidrawElement["id"]>;
+export type ElementsPendingErasure = Set<ChalkAIElement["id"]>;
 
-export type PendingExcalidrawElements = ExcalidrawElement[];
+export type PendingChalkAIElements = ChalkAIElement[];
 
 /** Runtime gridSize value. Null indicates disabled grid. */
 export type NullableGridSize =
@@ -952,8 +952,8 @@ export type NullableGridSize =
   | null;
 
 export type GenerateDiagramToCode = (props: {
-  frame: ExcalidrawMagicFrameElement;
-  children: readonly ExcalidrawElement[];
+  frame: ChalkAIMagicFrameElement;
+  children: readonly ChalkAIElement[];
 }) => MaybePromise<{ html: string }>;
 
 export type Offsets = Partial<{

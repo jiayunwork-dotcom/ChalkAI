@@ -8,7 +8,7 @@ import {
 
 import { CaptureUpdateAction } from "@excalidraw/element";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { LockedIcon, UnlockedIcon } from "../components/icons";
 
@@ -18,7 +18,7 @@ import { register } from "./register";
 
 import type { AppState } from "../types";
 
-const shouldLock = (elements: readonly ExcalidrawElement[]) =>
+const shouldLock = (elements: readonly ChalkAIElement[]) =>
   elements.every((el) => !el.locked);
 
 export const actionToggleElementLock = register({

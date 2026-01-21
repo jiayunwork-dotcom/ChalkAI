@@ -91,7 +91,7 @@
     "untitled": "अशीर्षित",
     "name": "नाम",
     "yourName": "आपका नाम",
-    "madeWithExcalidraw": "एक्स काली ड्रॉ द्वारा बनाया हुवा",
+    "madeWithChalkAI": "एक्स काली ड्रॉ द्वारा बनाया हुवा",
     "group": "समूह चयन",
     "ungroup": "समूह चयन असमूहीकृत करें",
     "collaborators": "सहयोगी",
@@ -312,7 +312,7 @@
     "laser": "लेसर टॉर्च",
     "hand": "हाथ ( खिसका के देखने का औज़ार)",
     "extraTools": "अधिक उपकरण",
-    "mermaidToExcalidraw": "मर्मेड से एक्सकाली में",
+    "mermaidToChalkAI": "मर्मेड से एक्सकाली में",
     "convertElementType": ""
   },
   "element": {

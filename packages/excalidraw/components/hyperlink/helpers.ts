@@ -9,7 +9,7 @@ import type { GlobalPoint, Radians } from "@excalidraw/math";
 import type { Bounds } from "@excalidraw/common";
 import type {
   ElementsMap,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import type { AppState, UIAppState } from "../../types";
@@ -59,7 +59,7 @@ export const getLinkHandleFromCoords = (
 };
 
 export const isPointHittingLinkIcon = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   elementsMap: ElementsMap,
   appState: AppState,
   [x, y]: GlobalPoint,
@@ -80,7 +80,7 @@ export const isPointHittingLinkIcon = (
 };
 
 export const isPointHittingLink = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   elementsMap: ElementsMap,
   appState: AppState,
   [x, y]: GlobalPoint,

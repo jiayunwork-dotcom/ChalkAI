@@ -28,8 +28,8 @@ import { isTextElement, isFrameLikeElement } from "@excalidraw/element";
 import { getDefaultFrameName } from "@excalidraw/element/frame";
 
 import type {
-  ExcalidrawFrameLikeElement,
-  ExcalidrawTextElement,
+  ChalkAIFrameLikeElement,
+  ChalkAITextElement,
 } from "@excalidraw/element/types";
 
 import { atom, useAtom } from "../editor-jotai";
@@ -37,7 +37,7 @@ import { atom, useAtom } from "../editor-jotai";
 import { useStable } from "../hooks/useStable";
 import { t } from "../i18n";
 
-import { useApp, useExcalidrawSetAppState } from "./App";
+import { useApp, useChalkAISetAppState } from "./App";
 import { Button } from "./Button";
 import { TextField } from "./TextField";
 import {
@@ -58,7 +58,7 @@ export const searchItemInFocusAtom = atom<number | null>(null);
 const SEARCH_DEBOUNCE = 350;
 
 type SearchMatchItem = {
-  element: ExcalidrawTextElement | ExcalidrawFrameLikeElement;
+  element: ChalkAITextElement | ChalkAIFrameLikeElement;
   searchQuery: SearchQuery;
   index: number;
   preview: {
@@ -79,7 +79,7 @@ type SearchQuery = string & { _brand: "SearchQuery" };
 
 export const SearchMenu = () => {
   const app = useApp();
-  const setAppState = useExcalidrawSetAppState();
+  const setAppState = useChalkAISetAppState();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -633,7 +633,7 @@ const normalizeWrappedText = (
 };
 
 const getMatchedLines = (
-  textElement: ExcalidrawTextElement,
+  textElement: ChalkAITextElement,
   searchQuery: SearchQuery,
   index: number,
 ) => {
@@ -740,7 +740,7 @@ const getMatchedLines = (
 };
 
 const getMatchInFrame = (
-  frame: ExcalidrawFrameLikeElement,
+  frame: ChalkAIFrameLikeElement,
   searchQuery: SearchQuery,
   index: number,
   zoomValue: number,
@@ -798,11 +798,11 @@ const handleSearch = debounce(
     const elements = app.scene.getNonDeletedElements();
     const texts = elements.filter((el) =>
       isTextElement(el),
-    ) as ExcalidrawTextElement[];
+    ) as ChalkAITextElement[];
 
     const frames = elements.filter((el) =>
       isFrameLikeElement(el),
-    ) as ExcalidrawFrameLikeElement[];
+    ) as ChalkAIFrameLikeElement[];
 
     texts.sort((a, b) => a.y - b.y);
     frames.sort((a, b) => a.y - b.y);

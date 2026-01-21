@@ -11,7 +11,7 @@ The change should be grouped under one of the below section and must contain PR 
 Please add the latest change on the top under the correct section.
 -->
 
-## Excalidraw Library
+## ChalkAI Library
 
 ## 0.18.0 (2025-03-11)
 
@@ -88,11 +88,11 @@ Depending on the environment, this is how imports should look like with the `ESM
 // excalidraw library with public API
 import * as excalidrawLib from "@excalidraw/excalidraw";
 // excalidraw react component
-import { Excalidraw } from "@excalidraw/excalidraw";
+import { ChalkAI } from "@excalidraw/excalidraw";
 // excalidraw styles, usually auto-processed by the build tool (i.e. vite, next, etc.)
 import "@excalidraw/excalidraw/index.css";
 // excalidraw types (optional)
-import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type { ChalkAIImperativeAPI } from "@excalidraw/excalidraw/types";
 ```
 
 **Without bundler (Browser)**
@@ -118,7 +118,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 <script type="module">
   import React from "https://esm.sh/react@19.0.0";
   import ReactDOM from "https://esm.sh/react-dom@19.0.0";
-  import * as ExcalidrawLib from "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.js?external=react,react-dom";
+  import * as ChalkAILib from "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.js?external=react,react-dom";
 </script>
 ```
 
@@ -201,9 +201,9 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 #### Other
 
-- `ExcalidrawTextElement.baseline` was removed and replaced with a vertical offset computation based on font metrics, performed on each text element re-render. In case of custom font usage, extend the `FONT_METRICS` object with the related properties. [#7693](https://github.com/excalidraw/excalidraw/pull/7693)
+- `ChalkAITextElement.baseline` was removed and replaced with a vertical offset computation based on font metrics, performed on each text element re-render. In case of custom font usage, extend the `FONT_METRICS` object with the related properties. [#7693](https://github.com/excalidraw/excalidraw/pull/7693)
 
-- `ExcalidrawEmbeddableElement.validated` was removed and moved to the private editor state. This should largely not affect your apps unless you were reading from this attribute. We keep validating embeddable urls internally, and the public [`props.validateEmbeddable`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props#validateembeddable) still applies. [#7539](https://github.com/excalidraw/excalidraw/pull/7539)
+- `ChalkAIEmbeddableElement.validated` was removed and moved to the private editor state. This should largely not affect your apps unless you were reading from this attribute. We keep validating embeddable urls internally, and the public [`props.validateEmbeddable`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props#validateembeddable) still applies. [#7539](https://github.com/excalidraw/excalidraw/pull/7539)
 
 - Stats container CSS has changed, so if you're using `renderCustomStats`, you may need to adjust your styles to retain the same layout. [#8361](https://github.com/excalidraw/excalidraw/pull/8361)
 
@@ -211,9 +211,9 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 ### Features
 
-- Prefer user defined coordinates and dimensions when creating a frame using [`convertToExcalidrawElements`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/excalidraw-element-skeleton#converttoexcalidrawelements) [#8517](https://github.com/excalidraw/excalidraw/pull/8517)
+- Prefer user defined coordinates and dimensions when creating a frame using [`convertToChalkAIElements`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/excalidraw-element-skeleton#converttoexcalidrawelements) [#8517](https://github.com/excalidraw/excalidraw/pull/8517)
 
-- `props.initialData` can now be a function that returns `ExcalidrawInitialDataState` or `Promise<ExcalidrawInitialDataState>` [#8107](https://github.com/excalidraw/excalidraw/pull/8135)
+- `props.initialData` can now be a function that returns `ChalkAIInitialDataState` or `Promise<ChalkAIInitialDataState>` [#8107](https://github.com/excalidraw/excalidraw/pull/8135)
 
 - `MainMenu.DefaultItems.ToggleTheme` now supports `onSelect(theme: string)` callback, and optionally `allowSystemTheme: boolean` alongside `theme: string` to indicate you want to allow users to set to system theme (you need to handle this yourself) [#7853](https://github.com/excalidraw/excalidraw/pull/7853)
 
@@ -395,7 +395,7 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 - Remove flushSync to fix flickering [#9057](https://github.com/excalidraw/excalidraw/pull/9057)
 
-- Excalidraw issue #9045 flowcharts: align attributes of new node [#9047](https://github.com/excalidraw/excalidraw/pull/9047)
+- ChalkAI issue #9045 flowcharts: align attributes of new node [#9047](https://github.com/excalidraw/excalidraw/pull/9047)
 
 - Align arrows bound to elements excalidraw#8833 [#8998](https://github.com/excalidraw/excalidraw/pull/8998)
 
@@ -605,7 +605,7 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 - Remove unused param from drawImagePlaceholder [#7991](https://github.com/excalidraw/excalidraw/pull/7991)
 
-- Docker build of Excalidraw app [#7430](https://github.com/excalidraw/excalidraw/pull/7430)
+- Docker build of ChalkAI app [#7430](https://github.com/excalidraw/excalidraw/pull/7430)
 
 - Typo in doc api [#7466](https://github.com/excalidraw/excalidraw/pull/7466)
 
@@ -637,7 +637,7 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 - External link not opening [#7859](https://github.com/excalidraw/excalidraw/pull/7859)
 
-- Add safe check for arrow points length in tranformToExcalidrawElements [#7863](https://github.com/excalidraw/excalidraw/pull/7863)
+- Add safe check for arrow points length in tranformToChalkAIElements [#7863](https://github.com/excalidraw/excalidraw/pull/7863)
 
 - Import [#7869](https://github.com/excalidraw/excalidraw/pull/7869)
 
@@ -751,7 +751,7 @@ The `updateScene` API has changed due to the added `Store` component, as part of
 
 ### Fixes
 
-- Keep customData when converting to ExcalidrawElement. [#7656](https://github.com/excalidraw/excalidraw/pull/7656)
+- Keep customData when converting to ChalkAIElement. [#7656](https://github.com/excalidraw/excalidraw/pull/7656)
 
 - Umd build for browser since it was breaking in v0.17.0 [#7349](https://github.com/excalidraw/excalidraw/pull/7349). Also make sure that when using `Vite`, the `process.env.IS_PREACT` is set as `"true"` (string) and not a boolean.
 
@@ -765,7 +765,7 @@ define: {
 
 - Bounds cached prematurely resulting in incorrectly rendered labels [#7339](https://github.com/excalidraw/excalidraw/pull/7339)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Fixes
 
@@ -785,7 +785,7 @@ define: {
   }
   ```
 
-- Support `excalidrawAPI` prop for accessing the Excalidraw API [#7251](https://github.com/excalidraw/excalidraw/pull/7251).
+- Support `excalidrawAPI` prop for accessing the ChalkAI API [#7251](https://github.com/excalidraw/excalidraw/pull/7251).
 
 - Export [`getCommonBounds`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils#getcommonbounds) helper from the package [#7247](https://github.com/excalidraw/excalidraw/pull/7247).
 
@@ -827,7 +827,7 @@ define: {
   },
   ```
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -949,7 +949,7 @@ define: {
 
 ## 0.16.1 (2023-09-21)
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -968,7 +968,7 @@ define: {
 - Support creating containers, linear elements, text containers, labelled arrows and arrow bindings programatically [#6546](https://github.com/excalidraw/excalidraw/pull/6546)
 - Introducing Web-Embeds (alias iframe element)[#6691](https://github.com/excalidraw/excalidraw/pull/6691)
 - Added [`props.validateEmbeddable`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props#validateembeddable) to customize embeddable src url validation. [#6691](https://github.com/excalidraw/excalidraw/pull/6691)
-- Add support for `opts.fitToViewport` and `opts.viewportZoomFactor` in the [`ExcalidrawAPI.scrollToContent`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props/excalidraw-api#scrolltocontent) API. [#6581](https://github.com/excalidraw/excalidraw/pull/6581).
+- Add support for `opts.fitToViewport` and `opts.viewportZoomFactor` in the [`ChalkAIAPI.scrollToContent`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props/excalidraw-api#scrolltocontent) API. [#6581](https://github.com/excalidraw/excalidraw/pull/6581).
 - Properly sanitize element `link` urls. [#6728](https://github.com/excalidraw/excalidraw/pull/6728).
 - Sidebar component now supports tabs — for more detailed description of new behavior and breaking changes, see the linked PR. [#6213](https://github.com/excalidraw/excalidraw/pull/6213)
 - Exposed `DefaultSidebar` component to allow modifying the default sidebar, such as adding custom tabs to it. [#6213](https://github.com/excalidraw/excalidraw/pull/6213)
@@ -982,7 +982,7 @@ define: {
   - `props.onClose` replaced with `props.onStateChange`.
   - `restore()`/`restoreAppState()` now retains `appState.openSidebar` regardless of docked state.
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1217,7 +1217,7 @@ define: {
 
 - Fix docs link in readme [#6486](https://github.com/excalidraw/excalidraw/pull/6486)
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1237,7 +1237,7 @@ define: {
 
 - Add the readme back to the package which was mistakenly removed [#6484](https://github.com/excalidraw/excalidraw/pull/6484)
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1247,9 +1247,9 @@ define: {
 
 ### Features
 
-- [`ExcalidrawAPI.scrollToContent`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props/excalidraw-api#scrolltocontent) has new opts object allowing you to fit viewport to content, and animate the scrolling. [#6319](https://github.com/excalidraw/excalidraw/pull/6319)
+- [`ChalkAIAPI.scrollToContent`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/props/excalidraw-api#scrolltocontent) has new opts object allowing you to fit viewport to content, and animate the scrolling. [#6319](https://github.com/excalidraw/excalidraw/pull/6319)
 
-- Expose `useI18n()` hook return an object containing `t()` i18n helper and current `langCode`. You can use this in components you render as `<Excalidraw>` children to render any of our i18n locale strings. [#6224](https://github.com/excalidraw/excalidraw/pull/6224)
+- Expose `useI18n()` hook return an object containing `t()` i18n helper and current `langCode`. You can use this in components you render as `<ChalkAI>` children to render any of our i18n locale strings. [#6224](https://github.com/excalidraw/excalidraw/pull/6224)
 
 - [`restoreElements`](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils/restore#restoreelements) API now takes an optional parameter `opts` which currently supports the below attributes
 
@@ -1269,7 +1269,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Exporting labelled arrows via export utils [#6443](https://github.com/excalidraw/excalidraw/pull/6443)
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1349,7 +1349,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Chrome crashing when embedding scene on chrome arm [#6383](https://github.com/excalidraw/excalidraw/pull/6383)
 
-- Division by zero in findFocusPointForEllipse leads to infinite loop in wrapText freezing Excalidraw [#6377](https://github.com/excalidraw/excalidraw/pull/6377)
+- Division by zero in findFocusPointForEllipse leads to infinite loop in wrapText freezing ChalkAI [#6377](https://github.com/excalidraw/excalidraw/pull/6377)
 
 - Containerizing text incorrectly updates arrow bindings [#6369](https://github.com/excalidraw/excalidraw/pull/6369)
 
@@ -1428,7 +1428,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - declare css variable for font in excalidraw so its available in host [#6160](https://github.com/excalidraw/excalidraw/pull/6160)
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1476,13 +1476,13 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Support customization for the editor [welcome screen](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#WelcomeScreen) [#6048](https://github.com/excalidraw/excalidraw/pull/6048).
 
-- Expose component API for the Excalidraw main menu [#6034](https://github.com/excalidraw/excalidraw/pull/6034), You can read more about its usage [here](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#MainMenu)
+- Expose component API for the ChalkAI main menu [#6034](https://github.com/excalidraw/excalidraw/pull/6034), You can read more about its usage [here](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#MainMenu)
 
-- Support customization for the Excalidraw [main menu](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#MainMenu) [#6034](https://github.com/excalidraw/excalidraw/pull/6034).
+- Support customization for the ChalkAI [main menu](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#MainMenu) [#6034](https://github.com/excalidraw/excalidraw/pull/6034).
 
 - [Footer](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#Footer) is now rendered as child component instead of passed as a render prop [#5970](https://github.com/excalidraw/excalidraw/pull/5970).
 
-- Any top-level children passed to the `<Excalidraw/>` component that do not belong to one of the officially supported Excalidraw children components are now rendered directly inside the Excalidraw container (previously, they weren't rendered at all) [#6096](https://github.com/excalidraw/excalidraw/pull/6096).
+- Any top-level children passed to the `<ChalkAI/>` component that do not belong to one of the officially supported ChalkAI children components are now rendered directly inside the ChalkAI container (previously, they weren't rendered at all) [#6096](https://github.com/excalidraw/excalidraw/pull/6096).
 
 - Expose [LiveCollaborationTrigger](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#LiveCollaborationTrigger) component. Replaces `props.onCollabButtonClick` [#6104](https://github.com/excalidraw/excalidraw/pull/6104).
 
@@ -1491,11 +1491,11 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 - `props.onCollabButtonClick` is now removed. You need to render the main menu item yourself, and optionally also render the `<LiveCollaborationTrigger>` component using [renderTopRightUI](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderTopRightUI) prop if you want to retain the canvas button at top-right.
 - The prop `renderFooter` is now removed in favor of rendering as a child component.
 
-### Excalidraw schema
+### ChalkAI schema
 
-- Merged `appState.currentItemStrokeSharpness` and `appState.currentItemLinearStrokeSharpness` into `appState.currentItemRoundness`. Renamed `changeSharpness` action to `changeRoundness`. Excalidraw element's `strokeSharpness` was changed to `roundness`. Check the PR for types and more details [#5553](https://github.com/excalidraw/excalidraw/pull/5553).
+- Merged `appState.currentItemStrokeSharpness` and `appState.currentItemLinearStrokeSharpness` into `appState.currentItemRoundness`. Renamed `changeSharpness` action to `changeRoundness`. ChalkAI element's `strokeSharpness` was changed to `roundness`. Check the PR for types and more details [#5553](https://github.com/excalidraw/excalidraw/pull/5553).
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1583,7 +1583,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Galego and Kurdî missing in languages plus two locale typos [#5954](https://github.com/excalidraw/excalidraw/pull/5954)
 
-- `ExcalidrawArrowElement` rather than `ExcalidrawArrowEleement` [#5955](https://github.com/excalidraw/excalidraw/pull/5955)
+- `ChalkAIArrowElement` rather than `ChalkAIArrowEleement` [#5955](https://github.com/excalidraw/excalidraw/pull/5955)
 
 - RenderFooter styling [#5962](https://github.com/excalidraw/excalidraw/pull/5962)
 
@@ -1655,7 +1655,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 ## 0.13.0 (2022-10-27)
 
-### Excalidraw API
+### ChalkAI API
 
 #### Features
 
@@ -1663,7 +1663,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 - Support rendering custom sidebar using [`renderSidebar`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderSidebar) prop ([#5663](https://github.com/excalidraw/excalidraw/pull/5663)).
 - Add [`toggleMenu`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#toggleMenu) prop to toggle specific menu open/close state ([#5663](https://github.com/excalidraw/excalidraw/pull/5663)).
 - Support [theme](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#theme) to be semi-controlled [#5660](https://github.com/excalidraw/excalidraw/pull/5660).
-- Added support for storing [`customData`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#storing-custom-data-on-excalidraw-elements) on Excalidraw elements [#5592].
+- Added support for storing [`customData`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#storing-custom-data-on-excalidraw-elements) on ChalkAI elements [#5592].
 - Added `exportPadding?: number;` to [exportToCanvas](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#exporttocanvas) and [exportToBlob](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#exporttoblob). The default value of the padding is `10`.
 
 #### Breaking Changes
@@ -1671,7 +1671,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 - `props.UIOptions.canvasActions.theme` is now renamed to `props.UIOptions.canvasActions.toggleTheme` [#5660](https://github.com/excalidraw/excalidraw/pull/5660).
 - `setToastMessage` API is now renamed to `setToast` API and the function signature is also updated [#5427](https://github.com/excalidraw/excalidraw/pull/5427). You can also pass `duration` and `closable` attributes along with `message`.
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_This section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1689,7 +1689,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Added exportPadding to PNG (blob) export in @excalidraw/utils [#5626](https://github.com/excalidraw/excalidraw/pull/5626)
 
-- Introduce ExcalidrawElements and ExcalidrawAppState provider [#5463](https://github.com/excalidraw/excalidraw/pull/5463)
+- Introduce ChalkAIElements and ChalkAIAppState provider [#5463](https://github.com/excalidraw/excalidraw/pull/5463)
 
 - Enable midpoint inside linear element editor [#5564](https://github.com/excalidraw/excalidraw/pull/5564)
 
@@ -1807,7 +1807,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Missing translation for "Scale" to Export Dialog [#5456](https://github.com/excalidraw/excalidraw/pull/5456)
 
-- Add display name for Excalidraw component so it doesn't show as anonymous [#5464](https://github.com/excalidraw/excalidraw/pull/5464)
+- Add display name for ChalkAI component so it doesn't show as anonymous [#5464](https://github.com/excalidraw/excalidraw/pull/5464)
 
 - Account for safe area for floating buttons on mobile [#5420](https://github.com/excalidraw/excalidraw/pull/5420)
 
@@ -1821,7 +1821,7 @@ For more details refer to the [docs](https://docs.excalidraw.com)
 
 - Show toast when browser zoom is not 100% [#5304](https://github.com/excalidraw/excalidraw/pull/5304)
 
-- Prevent browser zoom inside Excalidraw [#5426](https://github.com/excalidraw/excalidraw/pull/5426)
+- Prevent browser zoom inside ChalkAI [#5426](https://github.com/excalidraw/excalidraw/pull/5426)
 
 - Typo in changelog [#5425](https://github.com/excalidraw/excalidraw/pull/5425)
 
@@ -1875,14 +1875,14 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.8.0 (2021-05-15)
 
-## Excalidraw API
+## ChalkAI API
 
 **_These section lists the updates which may affect your integration, so it is recommended to go through this when upgrading the version._**
 
 ### Features
 
 - Support updating any `appState` properties in [`updateScene`](https://github.com/excalidraw/excalidraw/blob/master/src/components/App.tsx#L282) API. Earlier only `appState.viewBackgroundColor` was supported, now any attribute can be updated with this API.
-- Expose [`serializeAsJSON`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#serializeAsJSON) helper that we use when saving Excalidraw scene to a file [#3538](https://github.com/excalidraw/excalidraw/pull/3538).
+- Expose [`serializeAsJSON`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#serializeAsJSON) helper that we use when saving ChalkAI scene to a file [#3538](https://github.com/excalidraw/excalidraw/pull/3538).
 - Add support to render custom UI in the top right corner via [`renderTopRightUI`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderTopRightUI) prop [#3539](https://github.com/excalidraw/excalidraw/pull/3539), [#3572](https://github.com/excalidraw/excalidraw/pull/3572) .
 
   This also removes the GitHub icon, keeping it local to the https://excalidraw.com app.
@@ -1893,7 +1893,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
   Now `appState` is also passed to [`renderFooter`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderFooter) prop.
 
-## Excalidraw Library
+## ChalkAI Library
 
 **_These section lists the updates made to the excalidraw library and will not affect the integration._**
 
@@ -1922,11 +1922,11 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.7.0 (2021-04-26)
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
-- [`scrollToContent`](https://github.com/excalidraw/excalidraw/blob/master/src/components/App.tsx#L265) API now supports passing just a single Excalidraw element, or none at all (which will default to current elements on the scene) [#3482](https://github.com/excalidraw/excalidraw/pull/3482).
+- [`scrollToContent`](https://github.com/excalidraw/excalidraw/blob/master/src/components/App.tsx#L265) API now supports passing just a single ChalkAI element, or none at all (which will default to current elements on the scene) [#3482](https://github.com/excalidraw/excalidraw/pull/3482).
 
   #### BREAKING CHANGE
 
@@ -1948,7 +1948,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
   #### BREAKING CHANGE
 
-  - Earlier keyboard events were bind to document but now its bind to Excalidraw component by default. So you will need to set [`handleKeyboardGlobally`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#handleKeyboardGlobally) to true if you want the previous behaviour (bind the keyboard events to document).
+  - Earlier keyboard events were bind to document but now its bind to ChalkAI component by default. So you will need to set [`handleKeyboardGlobally`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#handleKeyboardGlobally) to true if you want the previous behaviour (bind the keyboard events to document).
 
 - Recompute offsets on `scroll` of the nearest scrollable container [#3408](https://github.com/excalidraw/excalidraw/pull/3408). This can be disabled by setting [`detectScroll`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#detectScroll) to `false`.
 
@@ -1959,12 +1959,12 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Changing z-index of elements (sorting them below/above other elements) now updates their `version` and `versionNonce` (only applies to the selected elements). This fix will allow you account for z-index changes if you're syncing just the elements that changed (and not the whole scene) [#3483](https://github.com/excalidraw/excalidraw/pull/3483).
 - Only handle cut/paste events inside excalidraw [#3484](https://github.com/excalidraw/excalidraw/pull/3484).
 
-- Make history local to a given Excalidraw instance. This fixes a case where history was getting shared when you have multiple Excalidraw components on the same page [#3481](https://github.com/excalidraw/excalidraw/pull/3481).
-- Use active Excalidraw component when editing text. This fixes a case where text editing was not working when you have multiple Excalidraw components on the same page [#3478](https://github.com/excalidraw/excalidraw/pull/3478).
+- Make history local to a given ChalkAI instance. This fixes a case where history was getting shared when you have multiple ChalkAI components on the same page [#3481](https://github.com/excalidraw/excalidraw/pull/3481).
+- Use active ChalkAI component when editing text. This fixes a case where text editing was not working when you have multiple ChalkAI components on the same page [#3478](https://github.com/excalidraw/excalidraw/pull/3478).
 
 - Fix library being pasted off-center [#3462](https://github.com/excalidraw/excalidraw/pull/3462).
 
-- When switching theme, apply it only to the active Excalidraw component. This fixes a case where the theme was getting applied to the first Excalidraw component if you had multiple Excalidraw components on the same page [#3446](https://github.com/excalidraw/excalidraw/pull/3446).
+- When switching theme, apply it only to the active ChalkAI component. This fixes a case where the theme was getting applied to the first ChalkAI component if you had multiple ChalkAI components on the same page [#3446](https://github.com/excalidraw/excalidraw/pull/3446).
 
 ### Refactor
 
@@ -1973,7 +1973,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
   - Removed exposing `getSyncableElements` helper which was specific to excalidraw app collab implementation [#3471](https://github.com/excalidraw/excalidraw/pull/3471). If you happened to use it, you can easily reimplement it yourself using the newly exposed [isInvisiblySmallElement](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#isInvisiblySmallElement) helper:
 
     ```ts
-    const getSyncableElements = (elements: readonly ExcalidrawElement[]) =>
+    const getSyncableElements = (elements: readonly ChalkAIElement[]) =>
       elements.filter((el) => el.isDeleted || !isInvisiblySmallElement(el));
     ```
 
@@ -1987,7 +1987,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
   - `DataState` → `ExportedDataState`
   - `LibraryData` → `ExportedLibraryData`
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2011,14 +2011,14 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.6.0 (2021-04-04)
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
 - Add `UIOptions` prop to customise `canvas actions` which includes customising `background color picker`, `clear canvas`, `export`, `load`, `save`, `save as` & `theme toggle` [#3364](https://github.com/excalidraw/excalidraw/pull/3364). Check the [readme](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#uioptions) for more details.
 - Calculate `width/height` of canvas based on excalidraw component (".excalidraw" selector) & also resize and update offsets whenever the dimensions of excalidraw component gets updated [#3379](https://github.com/excalidraw/excalidraw/pull/3379). You also don't need to add a resize handler anymore for excalidraw as its handled now in excalidraw itself.
   #### BREAKING CHANGE
-  - `width/height` props have been removed. Instead now it takes `100%` of `width` and `height` of the container so you need to make sure the container in which you are rendering Excalidraw has non zero dimensions (It should have non zero width and height so Excalidraw can match the dimensions of containing block)
+  - `width/height` props have been removed. Instead now it takes `100%` of `width` and `height` of the container so you need to make sure the container in which you are rendering ChalkAI has non zero dimensions (It should have non zero width and height so ChalkAI can match the dimensions of containing block)
 - Calculate offsets when excalidraw container resizes using resize observer api [#3374](https://github.com/excalidraw/excalidraw/pull/3374).
 - Export types for the package so now it can be used with typescript [#3337](https://github.com/excalidraw/excalidraw/pull/3337). The types are available at `@excalidraw/excalidraw/types`.
 - Add `renderCustomStats` prop to render extra stats on host, and expose `setToastMessage` API via refs which can be used to show toast with custom message [#3360](https://github.com/excalidraw/excalidraw/pull/3360).
@@ -2040,7 +2040,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 - Rename the API `setCanvasOffsets` exposed via [`ref`](https://github.com/excalidraw/excalidraw/blob/master/src/components/App.tsx#L265) to `refresh` [#3398](https://github.com/excalidraw/excalidraw/pull/3398).
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2071,17 +2071,17 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.5.0 (2021-03-21)
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
 - Set the target to `window.name` if present during excalidraw libraries installation so it opens in same tab for the host. If `window.name` is not set it will open in a new tab [#3299](https://github.com/excalidraw/excalidraw/pull/3299).
-- Add `name` prop to indicate the name of the drawing which will be used when exporting the drawing. When supplied, the value takes precedence over `intialData.appState.name`, the `name` will be fully controlled by host app and the users won't be able to edit from within Excalidraw [#3273](https://github.com/excalidraw/excalidraw/pull/3273).
-- Export API `setCanvasOffsets` via `ref` to set the offsets for Excalidraw[#3265](https://github.com/excalidraw/excalidraw/pull/3265).
+- Add `name` prop to indicate the name of the drawing which will be used when exporting the drawing. When supplied, the value takes precedence over `intialData.appState.name`, the `name` will be fully controlled by host app and the users won't be able to edit from within ChalkAI [#3273](https://github.com/excalidraw/excalidraw/pull/3273).
+- Export API `setCanvasOffsets` via `ref` to set the offsets for ChalkAI[#3265](https://github.com/excalidraw/excalidraw/pull/3265).
   #### BREAKING CHANGE
   - `offsetLeft` and `offsetTop` props have been removed now so you have to use the `setCanvasOffsets` via `ref` to achieve the same.
 - Export API to export the drawing to canvas, svg and blob [#3258](https://github.com/excalidraw/excalidraw/pull/3258). For more info you can check the [readme](https://github.com/excalidraw/excalidraw/tree/master/src/packages/excalidraw/README.md#user-content-export-utils)
-- Add a `theme` prop to indicate Excalidraw's theme. [#3228](https://github.com/excalidraw/excalidraw/pull/3228). When this prop is passed, the theme is fully controlled by host app.
+- Add a `theme` prop to indicate ChalkAI's theme. [#3228](https://github.com/excalidraw/excalidraw/pull/3228). When this prop is passed, the theme is fully controlled by host app.
 - Support `libraryReturnUrl` prop to indicate what URL to install libraries to [#3227](https://github.com/excalidraw/excalidraw/pull/3227).
 
 ### Refactor
@@ -2094,7 +2094,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
   - The class `Appearance_dark` is renamed to `theme--dark`.
   - The class `Appearance_dark-background-none` is renamed to `theme--dark-background-none`.
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2116,7 +2116,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.4.3 (2021-03-12)
 
-## Excalidraw API
+## ChalkAI API
 
 ### Fixes
 
@@ -2124,16 +2124,16 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Position text editor absolute and fix the offsets so it doesn't remain fixed when the container is scrolled [#3200](https://github.com/excalidraw/excalidraw/pull/3200).
 - Scope CSS variables so that host CSS vars don't clash with excalidraw [#3199](https://github.com/excalidraw/excalidraw/pull/3199).
 
-## Excalidraw Library
+## ChalkAI Library
 
 - Apply correct translation when text editor overflows when zoom not 100% [#3225](https://github.com/excalidraw/excalidraw/pull/3225)
-- Don't overflow text beyond width of Excalidraw [#3215](https://github.com/excalidraw/excalidraw/pull/3215).
+- Don't overflow text beyond width of ChalkAI [#3215](https://github.com/excalidraw/excalidraw/pull/3215).
 
 ---
 
 ## 0.4.2
 
-## Excalidraw API
+## ChalkAI API
 
 ### Fixes
 
@@ -2141,7 +2141,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Reduce the scroll debounce timeout to `100ms` so `offsets` gets updated faster if changed when container scrolled [#3182](https://github.com/excalidraw/excalidraw/pull/3182).
 - Rerender UI on `renderFooter` prop change [#3183](https://github.com/excalidraw/excalidraw/pull/3183)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Fixes
 
@@ -2151,13 +2151,13 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.4.1
 
-## Excalidraw API
+## ChalkAI API
 
 ### Fixes
 
 - Use `Array.from` when spreading over set so that typescript transpiles correctly in the umd build[#3165](https://github.com/excalidraw/excalidraw/pull/3165).
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2172,7 +2172,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.4.0
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
@@ -2188,7 +2188,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 - Show user state only when [userState](https://github.com/excalidraw/excalidraw/blob/master/src/types.ts#L35) is passed on remote pointers during collaboration [#3050](https://github.com/excalidraw/excalidraw/pull/3050)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2200,13 +2200,13 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.3.1
 
-## Excalidraw API
+## ChalkAI API
 
 ### Fixes
 
-- Support Excalidraw inside scrollable container [#3018](https://github.com/excalidraw/excalidraw/pull/3018)
+- Support ChalkAI inside scrollable container [#3018](https://github.com/excalidraw/excalidraw/pull/3018)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Fixes
 
@@ -2214,7 +2214,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.3.0
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
@@ -2228,7 +2228,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 - Remove publicPath so host can use `__webpack_public_path__` to host the assets[#2835](https://github.com/excalidraw/excalidraw/pull/2835)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2238,7 +2238,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Support supplying custom scale when exporting canvas [#2904](https://github.com/excalidraw/excalidraw/pull/2904)
 - Show version in the stats dialog [#2908](https://github.com/excalidraw/excalidraw/pull/2908)
 - Add idle detection to collaboration feature [#2877](https://github.com/excalidraw/excalidraw/pull/2877)
-- Add view mode in Excalidraw [#2840](https://github.com/excalidraw/excalidraw/pull/2840)
+- Add view mode in ChalkAI [#2840](https://github.com/excalidraw/excalidraw/pull/2840)
 - Increase max zoom [#2881](https://github.com/excalidraw/excalidraw/pull/2881)
 - Remove copy & paste from context menu on desktop [#2872](https://github.com/excalidraw/excalidraw/pull/2872)
 - Add separators on context menu [#2659](https://github.com/excalidraw/excalidraw/pull/2659)
@@ -2268,7 +2268,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Show correct state of Nerd stats in context menu when nerd stats dialog closed [#2874](https://github.com/excalidraw/excalidraw/pull/2874)
 - Remote pointers not accounting for offset [#2855](https://github.com/excalidraw/excalidraw/pull/2855)
 - Toggle help dialog when "shift+?" is pressed [#2828](https://github.com/excalidraw/excalidraw/pull/2828)
-- Add safe check for process so Excalidraw can be loaded via script [#2824](https://github.com/excalidraw/excalidraw/pull/2824)
+- Add safe check for process so ChalkAI can be loaded via script [#2824](https://github.com/excalidraw/excalidraw/pull/2824)
 - Fix UI pointer-events not disabled when dragging on canvas [#2856](https://github.com/excalidraw/excalidraw/pull/2856).
 - Fix remote pointers not accounting for offset [#2855](https://github.com/excalidraw/excalidraw/pull/2855).
 
@@ -2285,7 +2285,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.2.1
 
-## Excalidraw API
+## ChalkAI API
 
 ### Build
 
@@ -2293,14 +2293,14 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 ## 0.2.0
 
-## Excalidraw API
+## ChalkAI API
 
 ### Features
 
-- Exported few [Extra API's](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#extra-apis) which can be used by the host to communicate with Excalidraw.
+- Exported few [Extra API's](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#extra-apis) which can be used by the host to communicate with ChalkAI.
 
 - Remove language picker, and add `langCode`, `renderFooter` [#2644](https://github.com/excalidraw/excalidraw/pull/2644):
-  - BREAKING: removed the language picker from UI. It is now the host app's responsibility to implement a language picker if desirable, using the newly added [`renderFooter`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderFooter) prop. The reasoning is that the i18n should be controlled by the app itself, not by the nested Excalidraw component.
+  - BREAKING: removed the language picker from UI. It is now the host app's responsibility to implement a language picker if desirable, using the newly added [`renderFooter`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#renderFooter) prop. The reasoning is that the i18n should be controlled by the app itself, not by the nested ChalkAI component.
   - Added [`langCode`](https://github.com/excalidraw/excalidraw/blob/master/src/packages/excalidraw/README.md#langCode) prop to control the UI language.
 - Add support for `exportToBackend` prop to allow host apps to implement shareable links [#2612](https://github.com/excalidraw/excalidraw/pull/2612/files)
 
@@ -2308,7 +2308,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 
 - Hide collaboration button when the prop `onCollabButtonClick` is not provided [#2598](https://github.com/excalidraw/excalidraw/pull/2598)
 
-## Excalidraw Library
+## ChalkAI Library
 
 ### Features
 
@@ -2317,7 +2317,7 @@ Check out the [release notes](https://github.com/excalidraw/excalidraw/releases/
 - Require use of a preset dialog size; adjust dialog sizing [#2684](https://github.com/excalidraw/excalidraw/pull/2684)
 - Add line chart and paste dialog selection [#2670](https://github.com/excalidraw/excalidraw/pull/2670)
 - Tweak editing behavior [#2668](https://github.com/excalidraw/excalidraw/pull/2668)
-- Change title to Excalidraw after a timeout
+- Change title to ChalkAI after a timeout
 - Checkmark to toggle context-menu-items [#2645](https://github.com/excalidraw/excalidraw/pull/2645)
 - Add zoom to selection [#2522](https://github.com/excalidraw/excalidraw/pull/2522)
 - Insert Library items in the middle of the screen [#2527](https://github.com/excalidraw/excalidraw/pull/2527)

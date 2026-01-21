@@ -26,18 +26,18 @@ import { selectGroupsForSelectedElements } from "@excalidraw/element";
 import { FONT_SIZES } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawGenericElement,
-  ExcalidrawTextElement,
-  ExcalidrawLinearElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawImageElement,
+  ChalkAIElement,
+  ChalkAIGenericElement,
+  ChalkAITextElement,
+  ChalkAILinearElement,
+  ChalkAIFreeDrawElement,
+  ChalkAIImageElement,
   FileId,
-  ExcalidrawFrameElement,
-  ExcalidrawElementType,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawArrowElement,
+  ChalkAIFrameElement,
+  ChalkAIElementType,
+  ChalkAIMagicFrameElement,
+  ChalkAIElbowArrowElement,
+  ChalkAIArrowElement,
   FixedSegment,
 } from "@excalidraw/element/types";
 
@@ -74,13 +74,13 @@ export class API {
     });
   };
 
-  static setElements = (elements: readonly ExcalidrawElement[]) => {
+  static setElements = (elements: readonly ChalkAIElement[]) => {
     act(() => {
       h.elements = elements;
     });
   };
 
-  static setSelectedElements = (elements: ExcalidrawElement[], editingGroupId?: string | null) => {
+  static setSelectedElements = (elements: ChalkAIElement[], editingGroupId?: string | null) => {
     act(() => {
       h.setState({
         ...selectGroupsForSelectedElements(
@@ -89,7 +89,7 @@ export class API {
           selectedElementIds: elements.reduce((acc, element) => {
             acc[element.id] = true;
             return acc;
-          }, {} as Record<ExcalidrawElement["id"], true>),
+          }, {} as Record<ChalkAIElement["id"], true>),
         },
         elements,
         h.state,
@@ -100,7 +100,7 @@ export class API {
   };
 
   // eslint-disable-next-line prettier/prettier
-  static updateElement = <T extends ExcalidrawElement>(
+  static updateElement = <T extends ChalkAIElement>(
     ...args: Parameters<typeof h.app.scene.mutateElement<T>>
   ) => {
     act(() => {
@@ -111,14 +111,14 @@ export class API {
   static getSelectedElements = (
     includeBoundTextElement: boolean = false,
     includeElementsInFrames: boolean = false,
-  ): ExcalidrawElement[] => {
+  ): ChalkAIElement[] => {
     return getSelectedElements(h.elements, h.state, {
       includeBoundTextElement,
       includeElementsInFrames,
     });
   };
 
-  static getSelectedElement = (): ExcalidrawElement => {
+  static getSelectedElement = (): ChalkAIElement => {
     const selectedElements = API.getSelectedElements();
     if (selectedElements.length !== 1) {
       throw new Error(
@@ -150,12 +150,12 @@ export class API {
     expect(API.getSelectedElements().length).toBe(0);
   };
 
-  static getElement = <T extends ExcalidrawElement>(element: T): T => {
+  static getElement = <T extends ChalkAIElement>(element: T): T => {
     return h.app.scene.getElementsMapIncludingDeleted().get(element.id) as T || element;
   }
 
   static createElement = <
-    T extends Exclude<ExcalidrawElementType, "selection"> = "rectangle",
+    T extends Exclude<ChalkAIElementType, "selection"> = "rectangle",
   >({
     // @ts-ignore
     type = "rectangle",
@@ -176,68 +176,68 @@ export class API {
     angle?: number;
     id?: string;
     isDeleted?: boolean;
-    frameId?: ExcalidrawElement["id"] | null;
-    index?: ExcalidrawElement["index"];
-    groupIds?: ExcalidrawElement["groupIds"];
+    frameId?: ChalkAIElement["id"] | null;
+    index?: ChalkAIElement["index"];
+    groupIds?: ChalkAIElement["groupIds"];
     // generic element props
-    strokeColor?: ExcalidrawGenericElement["strokeColor"];
-    backgroundColor?: ExcalidrawGenericElement["backgroundColor"];
-    fillStyle?: ExcalidrawGenericElement["fillStyle"];
-    strokeWidth?: ExcalidrawGenericElement["strokeWidth"];
-    strokeStyle?: ExcalidrawGenericElement["strokeStyle"];
-    roundness?: ExcalidrawGenericElement["roundness"];
-    roughness?: ExcalidrawGenericElement["roughness"];
-    opacity?: ExcalidrawGenericElement["opacity"];
+    strokeColor?: ChalkAIGenericElement["strokeColor"];
+    backgroundColor?: ChalkAIGenericElement["backgroundColor"];
+    fillStyle?: ChalkAIGenericElement["fillStyle"];
+    strokeWidth?: ChalkAIGenericElement["strokeWidth"];
+    strokeStyle?: ChalkAIGenericElement["strokeStyle"];
+    roundness?: ChalkAIGenericElement["roundness"];
+    roughness?: ChalkAIGenericElement["roughness"];
+    opacity?: ChalkAIGenericElement["opacity"];
     // text props
-    text?: T extends "text" ? ExcalidrawTextElement["text"] : never;
-    fontSize?: T extends "text" ? ExcalidrawTextElement["fontSize"] : never;
-    fontFamily?: T extends "text" ? ExcalidrawTextElement["fontFamily"] : never;
-    textAlign?: T extends "text" ? ExcalidrawTextElement["textAlign"] : never;
+    text?: T extends "text" ? ChalkAITextElement["text"] : never;
+    fontSize?: T extends "text" ? ChalkAITextElement["fontSize"] : never;
+    fontFamily?: T extends "text" ? ChalkAITextElement["fontFamily"] : never;
+    textAlign?: T extends "text" ? ChalkAITextElement["textAlign"] : never;
     verticalAlign?: T extends "text"
-      ? ExcalidrawTextElement["verticalAlign"]
+      ? ChalkAITextElement["verticalAlign"]
       : never;
-    boundElements?: ExcalidrawGenericElement["boundElements"];
+    boundElements?: ChalkAIGenericElement["boundElements"];
     containerId?: T extends "text"
-      ? ExcalidrawTextElement["containerId"]
+      ? ChalkAITextElement["containerId"]
       : never;
     points?: T extends "arrow" | "line" | "freedraw" ? readonly LocalPoint[] : never;
     locked?: boolean;
     fileId?: T extends "image" ? string : never;
-    scale?: T extends "image" ? ExcalidrawImageElement["scale"] : never;
-    status?: T extends "image" ? ExcalidrawImageElement["status"] : never;
+    scale?: T extends "image" ? ChalkAIImageElement["scale"] : never;
+    status?: T extends "image" ? ChalkAIImageElement["status"] : never;
     startBinding?: T extends "arrow"
-      ? ExcalidrawArrowElement["startBinding"] | ExcalidrawElbowArrowElement["startBinding"]
+      ? ChalkAIArrowElement["startBinding"] | ChalkAIElbowArrowElement["startBinding"]
       : never;
     endBinding?: T extends "arrow"
-      ? ExcalidrawArrowElement["endBinding"] | ExcalidrawElbowArrowElement["endBinding"]
+      ? ChalkAIArrowElement["endBinding"] | ChalkAIElbowArrowElement["endBinding"]
       : never;
     startArrowhead?: T extends "arrow"
-      ? ExcalidrawArrowElement["startArrowhead"] | ExcalidrawElbowArrowElement["startArrowhead"]
+      ? ChalkAIArrowElement["startArrowhead"] | ChalkAIElbowArrowElement["startArrowhead"]
       : never;
     endArrowhead?: T extends "arrow"
-      ? ExcalidrawArrowElement["endArrowhead"] | ExcalidrawElbowArrowElement["endArrowhead"]
+      ? ChalkAIArrowElement["endArrowhead"] | ChalkAIElbowArrowElement["endArrowhead"]
       : never;
     elbowed?: boolean;
     fixedSegments?: FixedSegment[] | null;
   }): T extends "arrow" | "line"
-    ? ExcalidrawLinearElement
+    ? ChalkAILinearElement
     : T extends "freedraw"
-    ? ExcalidrawFreeDrawElement
+    ? ChalkAIFreeDrawElement
     : T extends "text"
-    ? ExcalidrawTextElement
+    ? ChalkAITextElement
     : T extends "image"
-    ? ExcalidrawImageElement
+    ? ChalkAIImageElement
     : T extends "frame"
-    ? ExcalidrawFrameElement
+    ? ChalkAIFrameElement
     : T extends "magicframe"
-    ? ExcalidrawMagicFrameElement
-    : ExcalidrawGenericElement => {
-    let element: Mutable<ExcalidrawElement> = null!;
+    ? ChalkAIMagicFrameElement
+    : ChalkAIGenericElement => {
+    let element: Mutable<ChalkAIElement> = null!;
 
     const appState = h?.state || getDefaultAppState();
 
     const base: Omit<
-      ExcalidrawGenericElement,
+      ChalkAIGenericElement,
       | "id"
       | "type"
       | "version"
@@ -389,12 +389,12 @@ export class API {
   };
 
   static createTextContainer = (opts?: {
-    frameId?: ExcalidrawElement["id"];
-    groupIds?: ExcalidrawElement["groupIds"];
+    frameId?: ChalkAIElement["id"];
+    groupIds?: ChalkAIElement["groupIds"];
     label?: {
       text?: string;
-      frameId?: ExcalidrawElement["id"] | null;
-      groupIds?: ExcalidrawElement["groupIds"];
+      frameId?: ChalkAIElement["id"] | null;
+      groupIds?: ChalkAIElement["groupIds"];
     };
   }) => {
     const rectangle = API.createElement({
@@ -431,10 +431,10 @@ export class API {
   };
 
   static createLabeledArrow = (opts?: {
-    frameId?: ExcalidrawElement["id"];
+    frameId?: ChalkAIElement["id"];
     label?: {
       text?: string;
-      frameId?: ExcalidrawElement["id"] | null;
+      frameId?: ChalkAIElement["id"] | null;
     };
   }) => {
     const arrow = API.createElement({

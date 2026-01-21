@@ -10,7 +10,7 @@ import {
   arrayToMap,
 } from "@excalidraw/common";
 
-import { Excalidraw } from "@excalidraw/excalidraw";
+import { ChalkAI } from "@excalidraw/excalidraw";
 import * as InteractiveCanvas from "@excalidraw/excalidraw/renderer/interactiveScene";
 import * as StaticScene from "@excalidraw/excalidraw/renderer/staticScene";
 import { API } from "@excalidraw/excalidraw/tests/helpers/api";
@@ -38,9 +38,9 @@ import {
 } from "../../excalidraw/tests/queries/dom";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawTextElementWithContainer,
+  ChalkAIElement,
+  ChalkAILinearElement,
+  ChalkAITextElementWithContainer,
   FontString,
 } from "../src/types";
 
@@ -63,7 +63,7 @@ describe("Test Linear Elements", () => {
     renderInteractiveScene.mockClear();
     renderStaticScene.mockClear();
     reseed(7);
-    const comp = await render(<Excalidraw handleKeyboardGlobally={true} />);
+    const comp = await render(<ChalkAI handleKeyboardGlobally={true} />);
     h.state.width = 1000;
     h.state.height = 1000;
     container = comp.container;
@@ -77,9 +77,9 @@ describe("Test Linear Elements", () => {
   const mouse = new Pointer("mouse");
 
   const createTwoPointerLinearElement = (
-    type: ExcalidrawLinearElement["type"],
-    roundness: ExcalidrawElement["roundness"] = null,
-    roughness: ExcalidrawLinearElement["roughness"] = 0,
+    type: ChalkAILinearElement["type"],
+    roundness: ChalkAIElement["roundness"] = null,
+    roughness: ChalkAILinearElement["roughness"] = 0,
   ) => {
     const line = API.createElement({
       x: p1[0],
@@ -98,9 +98,9 @@ describe("Test Linear Elements", () => {
   };
 
   const createThreePointerLinearElement = (
-    type: ExcalidrawLinearElement["type"],
-    roundness: ExcalidrawElement["roundness"] = null,
-    roughness: ExcalidrawLinearElement["roughness"] = 0,
+    type: ChalkAILinearElement["type"],
+    roundness: ChalkAIElement["roundness"] = null,
+    roughness: ChalkAILinearElement["roughness"] = 0,
   ) => {
     //dragging line from midpoint
     const p3 = [midpoint[0] + delta - p1[0], midpoint[1] + delta - p1[1]];
@@ -125,7 +125,7 @@ describe("Test Linear Elements", () => {
   };
 
   const enterLineEditingMode = (
-    line: ExcalidrawLinearElement,
+    line: ChalkAILinearElement,
     selectProgrammatically = false,
   ) => {
     if (selectProgrammatically) {
@@ -187,7 +187,7 @@ describe("Test Linear Elements", () => {
 
   it("should not drag line and add midpoint until dragged beyond a threshold", () => {
     createTwoPointerLinearElement("line");
-    const line = h.elements[0] as ExcalidrawLinearElement;
+    const line = h.elements[0] as ChalkAILinearElement;
     const originalX = line.x;
     const originalY = line.y;
     expect(line.points.length).toEqual(2);
@@ -209,11 +209,11 @@ describe("Test Linear Elements", () => {
 
   it("should allow dragging line from midpoint in 2 pointer lines outside editor", async () => {
     createTwoPointerLinearElement("line");
-    const line = h.elements[0] as ExcalidrawLinearElement;
+    const line = h.elements[0] as ChalkAILinearElement;
 
     expect(renderInteractiveScene.mock.calls.length).toMatchInlineSnapshot(`5`);
     expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`5`);
-    expect((h.elements[0] as ExcalidrawLinearElement).points.length).toEqual(2);
+    expect((h.elements[0] as ChalkAILinearElement).points.length).toEqual(2);
 
     // drag line from midpoint
     drag(midpoint, pointFrom(midpoint[0] + delta, midpoint[1] + delta));
@@ -335,7 +335,7 @@ describe("Test Linear Elements", () => {
 
   it("shouldn't create text element on double click in line editor (arrow)", async () => {
     createTwoPointerLinearElement("arrow");
-    const arrow = h.elements[0] as ExcalidrawLinearElement;
+    const arrow = h.elements[0] as ChalkAILinearElement;
     enterLineEditingMode(arrow);
 
     expect(h.state.selectedLinearElement?.isEditing).toBe(true);
@@ -352,7 +352,7 @@ describe("Test Linear Elements", () => {
   describe("Inside editor", () => {
     it("should not drag line and add midpoint when dragged irrespective of threshold", () => {
       createTwoPointerLinearElement("line");
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       const originalX = line.x;
       const originalY = line.y;
       enterLineEditingMode(line);
@@ -372,7 +372,7 @@ describe("Test Linear Elements", () => {
     it("should allow dragging line from midpoint in 2 pointer lines", async () => {
       createTwoPointerLinearElement("line");
 
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       enterLineEditingMode(line);
 
       // drag line from midpoint
@@ -404,7 +404,7 @@ describe("Test Linear Elements", () => {
     it("should update the midpoints when element roundness changed", async () => {
       createThreePointerLinearElement("line");
 
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       expect(line.points.length).toEqual(3);
 
       enterLineEditingMode(line);
@@ -424,7 +424,7 @@ describe("Test Linear Elements", () => {
       expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`6`);
 
       const midPointsWithRoundEdge = LinearElementEditor.getEditorMidPoints(
-        h.elements[0] as ExcalidrawLinearElement,
+        h.elements[0] as ChalkAILinearElement,
         h.app.scene.getNonDeletedElementsMap(),
         h.state,
       );
@@ -452,7 +452,7 @@ describe("Test Linear Elements", () => {
         type: ROUNDNESS.PROPORTIONAL_RADIUS,
       });
 
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       expect(line.points.length).toEqual(3);
       enterLineEditingMode(line);
 
@@ -517,7 +517,7 @@ describe("Test Linear Elements", () => {
       const firstSegmentMidpoint = pointFrom<GlobalPoint>(55, 45);
       const lastSegmentMidpoint = pointFrom<GlobalPoint>(75, 40);
 
-      let line: ExcalidrawLinearElement;
+      let line: ChalkAILinearElement;
 
       beforeEach(() => {
         line = createThreePointerLinearElement("line");
@@ -554,7 +554,7 @@ describe("Test Linear Elements", () => {
 
         expect(line.points.length).toEqual(5);
 
-        expect((h.elements[0] as ExcalidrawLinearElement).points)
+        expect((h.elements[0] as ChalkAILinearElement).points)
           .toMatchInlineSnapshot(`
             [
               [
@@ -664,7 +664,7 @@ describe("Test Linear Elements", () => {
       });
 
       it("should remove the midpoint when one of the points in the segment is deleted", async () => {
-        const line = h.elements[0] as ExcalidrawLinearElement;
+        const line = h.elements[0] as ChalkAILinearElement;
         enterLineEditingMode(line);
         const points = LinearElementEditor.getPointsGlobalCoordinates(
           line,
@@ -715,7 +715,7 @@ describe("Test Linear Elements", () => {
         76.08587175006699,
         43.294165939653226,
       );
-      let line: ExcalidrawLinearElement;
+      let line: ChalkAILinearElement;
 
       beforeEach(() => {
         line = createThreePointerLinearElement("line", {
@@ -751,7 +751,7 @@ describe("Test Linear Elements", () => {
         expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`9`);
         expect(line.points.length).toEqual(5);
 
-        expect((h.elements[0] as ExcalidrawLinearElement).points)
+        expect((h.elements[0] as ChalkAILinearElement).points)
           .toMatchInlineSnapshot(`
             [
               [
@@ -918,7 +918,7 @@ describe("Test Linear Elements", () => {
 
     it("in-editor dragging a line point covered by another element", () => {
       createTwoPointerLinearElement("line");
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       API.setElements([
         line,
         API.createElement({
@@ -961,7 +961,7 @@ describe("Test Linear Elements", () => {
 
     const createBoundTextElement = (
       text: string,
-      container: ExcalidrawLinearElement,
+      container: ChalkAILinearElement,
     ) => {
       const textElement = API.createElement({
         type: "text",
@@ -971,7 +971,7 @@ describe("Test Linear Elements", () => {
         containerId: container.id,
         width: 30,
         height: 20,
-      }) as ExcalidrawTextElementWithContainer;
+      }) as ChalkAITextElementWithContainer;
 
       container = {
         ...container,
@@ -981,7 +981,7 @@ describe("Test Linear Elements", () => {
         }),
       };
 
-      const elements: ExcalidrawElement[] = [];
+      const elements: ChalkAIElement[] = [];
       h.elements.forEach((element) => {
         if (element.id === container.id) {
           elements.push(container);
@@ -997,7 +997,7 @@ describe("Test Linear Elements", () => {
     describe("Test getBoundTextElementPosition", () => {
       it("should return correct position for 2 pointer arrow", () => {
         createTwoPointerLinearElement("arrow");
-        const arrow = h.elements[0] as ExcalidrawLinearElement;
+        const arrow = h.elements[0] as ChalkAILinearElement;
         const { textElement, container } = createBoundTextElement(
           DEFAULT_TEXT,
           arrow,
@@ -1019,7 +1019,7 @@ describe("Test Linear Elements", () => {
         createThreePointerLinearElement("arrow", {
           type: ROUNDNESS.PROPORTIONAL_RADIUS,
         });
-        const arrow = h.elements[0] as ExcalidrawLinearElement;
+        const arrow = h.elements[0] as ChalkAILinearElement;
         const { textElement, container } = createBoundTextElement(
           DEFAULT_TEXT,
           arrow,
@@ -1042,7 +1042,7 @@ describe("Test Linear Elements", () => {
         createThreePointerLinearElement("arrow", {
           type: ROUNDNESS.PROPORTIONAL_RADIUS,
         });
-        const arrow = h.elements[0] as ExcalidrawLinearElement;
+        const arrow = h.elements[0] as ChalkAILinearElement;
         const { textElement, container } = createBoundTextElement(
           DEFAULT_TEXT,
           arrow,
@@ -1087,14 +1087,14 @@ describe("Test Linear Elements", () => {
 
     it("should bind text to arrow when double clicked", async () => {
       createTwoPointerLinearElement("arrow");
-      const arrow = h.elements[0] as ExcalidrawLinearElement;
+      const arrow = h.elements[0] as ChalkAILinearElement;
 
       expect(h.elements.length).toBe(1);
       expect(h.elements[0].id).toBe(arrow.id);
       mouse.doubleClickAt(arrow.x, arrow.y);
       expect(h.elements.length).toBe(2);
 
-      const text = h.elements[1] as ExcalidrawTextElementWithContainer;
+      const text = h.elements[1] as ChalkAITextElementWithContainer;
       expect(text.type).toBe("text");
       expect(text.containerId).toBe(arrow.id);
       mouse.down();
@@ -1109,7 +1109,7 @@ describe("Test Linear Elements", () => {
         { id: text.id, type: "text" },
       ]);
       expect(
-        (h.elements[1] as ExcalidrawTextElementWithContainer).text,
+        (h.elements[1] as ChalkAITextElementWithContainer).text,
       ).toMatchSnapshot();
     });
 
@@ -1123,7 +1123,7 @@ describe("Test Linear Elements", () => {
 
       expect(h.elements.length).toBe(2);
 
-      const textElement = h.elements[1] as ExcalidrawTextElementWithContainer;
+      const textElement = h.elements[1] as ChalkAITextElementWithContainer;
       expect(textElement.type).toBe("text");
       expect(textElement.containerId).toBe(arrow.id);
       const editor = await getTextEditor();
@@ -1136,7 +1136,7 @@ describe("Test Linear Elements", () => {
         { id: textElement.id, type: "text" },
       ]);
       expect(
-        (h.elements[1] as ExcalidrawTextElementWithContainer).text,
+        (h.elements[1] as ChalkAITextElementWithContainer).text,
       ).toMatchSnapshot();
     });
 
@@ -1158,7 +1158,7 @@ describe("Test Linear Elements", () => {
         type: ROUNDNESS.PROPORTIONAL_RADIUS,
       });
 
-      const arrow = h.elements[0] as ExcalidrawLinearElement;
+      const arrow = h.elements[0] as ChalkAILinearElement;
 
       const { textElement, container } = createBoundTextElement(
         DEFAULT_TEXT,
@@ -1219,7 +1219,7 @@ describe("Test Linear Elements", () => {
         }
       `);
       expect(
-        (h.elements[1] as ExcalidrawTextElementWithContainer).text,
+        (h.elements[1] as ChalkAITextElementWithContainer).text,
       ).toMatchSnapshot();
       expect(
         LinearElementEditor.getElementAbsoluteCoords(
@@ -1242,7 +1242,7 @@ describe("Test Linear Elements", () => {
     it("should resize and position the bound text correctly when 2 pointer linear element resized", () => {
       createTwoPointerLinearElement("arrow");
 
-      const arrow = h.elements[0] as ExcalidrawLinearElement;
+      const arrow = h.elements[0] as ChalkAILinearElement;
       const { textElement, container } = createBoundTextElement(
         DEFAULT_TEXT,
         arrow,
@@ -1285,7 +1285,7 @@ describe("Test Linear Elements", () => {
 
     it("should not render vertical align tool when element selected", () => {
       createTwoPointerLinearElement("arrow");
-      const arrow = h.elements[0] as ExcalidrawLinearElement;
+      const arrow = h.elements[0] as ChalkAILinearElement;
 
       createBoundTextElement(DEFAULT_TEXT, arrow);
       API.setSelectedElements([arrow]);
@@ -1314,7 +1314,7 @@ describe("Test Linear Elements", () => {
       fireEvent.change(editor, { target: { value: DEFAULT_TEXT } });
       Keyboard.exitTextEditor(editor);
 
-      const textElement = h.elements[2] as ExcalidrawTextElementWithContainer;
+      const textElement = h.elements[2] as ChalkAITextElementWithContainer;
 
       expect(arrow.endBinding?.elementId).toBe(rect.id);
       expect(arrow.width).toBeCloseTo(399);
@@ -1356,7 +1356,7 @@ describe("Test Linear Elements", () => {
 
     it("should not render horizontal align tool when element selected", () => {
       createTwoPointerLinearElement("arrow");
-      const arrow = h.elements[0] as ExcalidrawLinearElement;
+      const arrow = h.elements[0] as ChalkAILinearElement;
 
       createBoundTextElement(DEFAULT_TEXT, arrow);
       API.setSelectedElements([arrow]);
@@ -1370,7 +1370,7 @@ describe("Test Linear Elements", () => {
       createTwoPointerLinearElement("arrow");
       const text = API.createElement({
         type: "text",
-        text: "Hello Excalidraw",
+        text: "Hello ChalkAI",
       });
       expect(text.x).toBe(0);
       expect(text.y).toBe(0);
@@ -1425,9 +1425,9 @@ describe("Test Linear Elements", () => {
 
     it("should not update label position when arrow dragged", () => {
       createTwoPointerLinearElement("arrow");
-      let arrow = h.elements[0] as ExcalidrawLinearElement;
+      let arrow = h.elements[0] as ChalkAILinearElement;
       createBoundTextElement(DEFAULT_TEXT, arrow);
-      let label = h.elements[1] as ExcalidrawTextElementWithContainer;
+      let label = h.elements[1] as ChalkAITextElementWithContainer;
       expect(arrow.x).toBe(20);
       expect(arrow.y).toBe(20);
       expect(label.x).toBe(0);
@@ -1439,8 +1439,8 @@ describe("Test Linear Elements", () => {
       mouse.moveTo(arrow.x + 20, arrow.y + 30);
       mouse.up(arrow.x + 20, arrow.y + 30);
 
-      arrow = h.elements[0] as ExcalidrawLinearElement;
-      label = h.elements[1] as ExcalidrawTextElementWithContainer;
+      arrow = h.elements[0] as ChalkAILinearElement;
+      label = h.elements[1] as ChalkAITextElementWithContainer;
       expect(arrow.x).toBe(80);
       expect(arrow.y).toBe(100);
       expect(label.x).toBe(0);
@@ -1488,7 +1488,7 @@ describe("Test Linear Elements", () => {
 
     it("should preserve original angle when dragging endpoint with SHIFT key", () => {
       createTwoPointerLinearElement("line");
-      const line = h.elements[0] as ExcalidrawLinearElement;
+      const line = h.elements[0] as ChalkAILinearElement;
       enterLineEditingMode(line);
 
       const elementsMap = arrayToMap(h.elements);

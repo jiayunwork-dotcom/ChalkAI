@@ -23,7 +23,7 @@ import { t } from "../../i18n";
 import {
   useApp,
   useAppProps,
-  useExcalidrawContainer,
+  useChalkAIContainer,
   useStylesPanelMode,
 } from "../App";
 import { PropertiesPopover } from "../PropertiesPopover";
@@ -94,7 +94,7 @@ export const FontPickerList = React.memo(
     onOpen,
     onClose,
   }: FontPickerListProps) => {
-    const { container } = useExcalidrawContainer();
+    const { container } = useChalkAIContainer();
     const app = useApp();
     const { fonts } = app;
     const { showDeprecatedFonts } = useAppProps();

@@ -1,10 +1,10 @@
-import * as MermaidToExcalidraw from "@excalidraw/mermaid-to-excalidraw";
+import * as MermaidToChalkAI from "@excalidraw/mermaid-to-excalidraw";
 import React from "react";
 import { vi } from "vitest";
 
 import type { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 
-export const mockMermaidToExcalidraw = (opts: {
+export const mockMermaidToChalkAI = (opts: {
   parseMermaidToExcalidraw: typeof parseMermaidToExcalidraw;
   mockRef?: boolean;
 }) => {
@@ -17,7 +17,7 @@ export const mockMermaidToExcalidraw = (opts: {
     };
   });
   const parseMermaidToExcalidrawSpy = vi.spyOn(
-    MermaidToExcalidraw,
+    MermaidToChalkAI,
     "parseMermaidToExcalidraw",
   );
 

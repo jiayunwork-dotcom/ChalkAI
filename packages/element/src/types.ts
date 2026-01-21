@@ -33,11 +33,11 @@ export type VerticalAlign = typeof VERTICAL_ALIGN[VerticalAlignKeys];
 export type FractionalIndex = string & { _brand: "franctionalIndex" };
 
 export type BoundElement = Readonly<{
-  id: ExcalidrawLinearElement["id"];
+  id: ChalkAILinearElement["id"];
   type: "arrow" | "text";
 }>;
 
-type _ExcalidrawElementBase = Readonly<{
+type _ChalkAIElementBase = Readonly<{
   id: string;
   x: number;
   y: number;
@@ -81,23 +81,23 @@ type _ExcalidrawElementBase = Readonly<{
   customData?: Record<string, any>;
 }>;
 
-export type ExcalidrawSelectionElement = _ExcalidrawElementBase & {
+export type ChalkAISelectionElement = _ChalkAIElementBase & {
   type: "selection";
 };
 
-export type ExcalidrawRectangleElement = _ExcalidrawElementBase & {
+export type ChalkAIRectangleElement = _ChalkAIElementBase & {
   type: "rectangle";
 };
 
-export type ExcalidrawDiamondElement = _ExcalidrawElementBase & {
+export type ChalkAIDiamondElement = _ChalkAIElementBase & {
   type: "diamond";
 };
 
-export type ExcalidrawEllipseElement = _ExcalidrawElementBase & {
+export type ChalkAIEllipseElement = _ChalkAIElementBase & {
   type: "ellipse";
 };
 
-export type ExcalidrawEmbeddableElement = _ExcalidrawElementBase &
+export type ChalkAIEmbeddableElement = _ChalkAIElementBase &
   Readonly<{
     type: "embeddable";
   }>;
@@ -113,16 +113,16 @@ export type MagicGenerationData =
       code: "ERR_GENERATION_INTERRUPTED" | string;
     };
 
-export type ExcalidrawIframeElement = _ExcalidrawElementBase &
+export type ChalkAIIframeElement = _ChalkAIElementBase &
   Readonly<{
     type: "iframe";
     // TODO move later to AI-specific frame
     customData?: { generationData?: MagicGenerationData };
   }>;
 
-export type ExcalidrawIframeLikeElement =
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement;
+export type ChalkAIIframeLikeElement =
+  | ChalkAIIframeElement
+  | ChalkAIEmbeddableElement;
 
 export type IframeData =
   | {
@@ -143,7 +143,7 @@ export type ImageCrop = {
   naturalHeight: number;
 };
 
-export type ExcalidrawImageElement = _ExcalidrawElementBase &
+export type ChalkAIImageElement = _ChalkAIElementBase &
   Readonly<{
     type: "image";
     fileId: FileId | null;
@@ -155,84 +155,84 @@ export type ExcalidrawImageElement = _ExcalidrawElementBase &
     crop: ImageCrop | null;
   }>;
 
-export type InitializedExcalidrawImageElement = MarkNonNullable<
-  ExcalidrawImageElement,
+export type InitializedChalkAIImageElement = MarkNonNullable<
+  ChalkAIImageElement,
   "fileId"
 >;
 
-export type ExcalidrawFrameElement = _ExcalidrawElementBase & {
+export type ChalkAIFrameElement = _ChalkAIElementBase & {
   type: "frame";
   name: string | null;
 };
 
-export type ExcalidrawMagicFrameElement = _ExcalidrawElementBase & {
+export type ChalkAIMagicFrameElement = _ChalkAIElementBase & {
   type: "magicframe";
   name: string | null;
 };
 
-export type ExcalidrawFrameLikeElement =
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement;
+export type ChalkAIFrameLikeElement =
+  | ChalkAIFrameElement
+  | ChalkAIMagicFrameElement;
 
 /**
  * These are elements that don't have any additional properties.
  */
-export type ExcalidrawGenericElement =
-  | ExcalidrawSelectionElement
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement;
+export type ChalkAIGenericElement =
+  | ChalkAISelectionElement
+  | ChalkAIRectangleElement
+  | ChalkAIDiamondElement
+  | ChalkAIEllipseElement;
 
-export type ExcalidrawFlowchartNodeElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement;
+export type ChalkAIFlowchartNodeElement =
+  | ChalkAIRectangleElement
+  | ChalkAIDiamondElement
+  | ChalkAIEllipseElement;
 
-export type ExcalidrawRectanguloidElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawImageElement
-  | ExcalidrawTextElement
-  | ExcalidrawFreeDrawElement
-  | ExcalidrawIframeLikeElement
-  | ExcalidrawFrameLikeElement
-  | ExcalidrawEmbeddableElement
-  | ExcalidrawSelectionElement;
+export type ChalkAIRectanguloidElement =
+  | ChalkAIRectangleElement
+  | ChalkAIImageElement
+  | ChalkAITextElement
+  | ChalkAIFreeDrawElement
+  | ChalkAIIframeLikeElement
+  | ChalkAIFrameLikeElement
+  | ChalkAIEmbeddableElement
+  | ChalkAISelectionElement;
 
 /**
- * ExcalidrawElement should be JSON serializable and (eventually) contain
- * no computed data. The list of all ExcalidrawElements should be shareable
+ * ChalkAIElement should be JSON serializable and (eventually) contain
+ * no computed data. The list of all ChalkAIElements should be shareable
  * between peers and contain no state local to the peer.
  */
-export type ExcalidrawElement =
-  | ExcalidrawGenericElement
-  | ExcalidrawTextElement
-  | ExcalidrawLinearElement
-  | ExcalidrawArrowElement
-  | ExcalidrawFreeDrawElement
-  | ExcalidrawImageElement
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement;
+export type ChalkAIElement =
+  | ChalkAIGenericElement
+  | ChalkAITextElement
+  | ChalkAILinearElement
+  | ChalkAIArrowElement
+  | ChalkAIFreeDrawElement
+  | ChalkAIImageElement
+  | ChalkAIFrameElement
+  | ChalkAIMagicFrameElement
+  | ChalkAIIframeElement
+  | ChalkAIEmbeddableElement;
 
-export type ExcalidrawNonSelectionElement = Exclude<
-  ExcalidrawElement,
-  ExcalidrawSelectionElement
+export type ChalkAINonSelectionElement = Exclude<
+  ChalkAIElement,
+  ChalkAISelectionElement
 >;
 
-export type Ordered<TElement extends ExcalidrawElement> = TElement & {
+export type Ordered<TElement extends ChalkAIElement> = TElement & {
   index: FractionalIndex;
 };
 
-export type OrderedExcalidrawElement = Ordered<ExcalidrawElement>;
+export type OrderedChalkAIElement = Ordered<ChalkAIElement>;
 
-export type NonDeleted<TElement extends ExcalidrawElement> = TElement & {
+export type NonDeleted<TElement extends ChalkAIElement> = TElement & {
   isDeleted: boolean;
 };
 
-export type NonDeletedExcalidrawElement = NonDeleted<ExcalidrawElement>;
+export type NonDeletedChalkAIElement = NonDeleted<ChalkAIElement>;
 
-export type ExcalidrawTextElement = _ExcalidrawElementBase &
+export type ChalkAITextElement = _ChalkAIElementBase &
   Readonly<{
     type: "text";
     fontSize: number;
@@ -240,7 +240,7 @@ export type ExcalidrawTextElement = _ExcalidrawElementBase &
     text: string;
     textAlign: TextAlign;
     verticalAlign: VerticalAlign;
-    containerId: ExcalidrawGenericElement["id"] | null;
+    containerId: ChalkAIGenericElement["id"] | null;
     originalText: string;
     /**
      * If `true` the width will fit the text. If `false`, the text will
@@ -256,33 +256,33 @@ export type ExcalidrawTextElement = _ExcalidrawElementBase &
     lineHeight: number & { _brand: "unitlessLineHeight" };
   }>;
 
-export type ExcalidrawBindableElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement
-  | ExcalidrawTextElement
-  | ExcalidrawImageElement
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement;
+export type ChalkAIBindableElement =
+  | ChalkAIRectangleElement
+  | ChalkAIDiamondElement
+  | ChalkAIEllipseElement
+  | ChalkAITextElement
+  | ChalkAIImageElement
+  | ChalkAIIframeElement
+  | ChalkAIEmbeddableElement
+  | ChalkAIFrameElement
+  | ChalkAIMagicFrameElement;
 
-export type ExcalidrawTextContainer =
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement
-  | ExcalidrawArrowElement;
+export type ChalkAITextContainer =
+  | ChalkAIRectangleElement
+  | ChalkAIDiamondElement
+  | ChalkAIEllipseElement
+  | ChalkAIArrowElement;
 
-export type ExcalidrawTextElementWithContainer = {
-  containerId: ExcalidrawTextContainer["id"];
-} & ExcalidrawTextElement;
+export type ChalkAITextElementWithContainer = {
+  containerId: ChalkAITextContainer["id"];
+} & ChalkAITextElement;
 
 export type FixedPoint = [number, number];
 
 export type BindMode = "inside" | "orbit" | "skip";
 
 export type FixedPointBinding = {
-  elementId: ExcalidrawBindableElement["id"];
+  elementId: ChalkAIBindableElement["id"];
 
   // Represents the fixed point binding information in form of a vertical and
   // horizontal ratio (i.e. a percentage value in the 0.0-1.0 range). This ratio
@@ -317,7 +317,7 @@ export type Arrowhead =
   | "crowfoot_many"
   | "crowfoot_one_or_many";
 
-export type ExcalidrawLinearElement = _ExcalidrawElementBase &
+export type ChalkAILinearElement = _ChalkAIElementBase &
   Readonly<{
     type: "line" | "arrow";
     points: readonly LocalPoint[];
@@ -327,7 +327,7 @@ export type ExcalidrawLinearElement = _ExcalidrawElementBase &
     endArrowhead: Arrowhead | null;
   }>;
 
-export type ExcalidrawLineElement = ExcalidrawLinearElement &
+export type ChalkAILineElement = ChalkAILinearElement &
   Readonly<{
     type: "line";
     polygon: boolean;
@@ -339,14 +339,14 @@ export type FixedSegment = {
   index: Index;
 };
 
-export type ExcalidrawArrowElement = ExcalidrawLinearElement &
+export type ChalkAIArrowElement = ChalkAILinearElement &
   Readonly<{
     type: "arrow";
     elbowed: boolean;
   }>;
 
-export type ExcalidrawElbowArrowElement = Merge<
-  ExcalidrawArrowElement,
+export type ChalkAIElbowArrowElement = Merge<
+  ChalkAIArrowElement,
   {
     elbowed: true;
     fixedSegments: readonly FixedSegment[] | null;
@@ -371,7 +371,7 @@ export type ExcalidrawElbowArrowElement = Merge<
   }
 >;
 
-export type ExcalidrawFreeDrawElement = _ExcalidrawElementBase &
+export type ChalkAIFreeDrawElement = _ChalkAIElementBase &
   Readonly<{
     type: "freedraw";
     points: readonly LocalPoint[];
@@ -381,22 +381,22 @@ export type ExcalidrawFreeDrawElement = _ExcalidrawElementBase &
 
 export type FileId = string & { _brand: "FileId" };
 
-export type ExcalidrawElementType = ExcalidrawElement["type"];
+export type ChalkAIElementType = ChalkAIElement["type"];
 
 /**
  * Map of excalidraw elements.
  * Unspecified whether deleted or non-deleted.
  * Can be a subset of Scene elements.
  */
-export type ElementsMap = Map<ExcalidrawElement["id"], ExcalidrawElement>;
+export type ElementsMap = Map<ChalkAIElement["id"], ChalkAIElement>;
 
 /**
  * Map of non-deleted elements.
  * Can be a subset of Scene elements.
  */
 export type NonDeletedElementsMap = Map<
-  ExcalidrawElement["id"],
-  NonDeletedExcalidrawElement
+  ChalkAIElement["id"],
+  NonDeletedChalkAIElement
 > &
   MakeBrand<"NonDeletedElementsMap">;
 
@@ -405,8 +405,8 @@ export type NonDeletedElementsMap = Map<
  * Not a subset. Use this type when you need access to current Scene elements.
  */
 export type SceneElementsMap = Map<
-  ExcalidrawElement["id"],
-  Ordered<ExcalidrawElement>
+  ChalkAIElement["id"],
+  Ordered<ChalkAIElement>
 > &
   MakeBrand<"SceneElementsMap">;
 
@@ -415,21 +415,21 @@ export type SceneElementsMap = Map<
  * Not a subset. Use this type when you need access to current Scene elements.
  */
 export type NonDeletedSceneElementsMap = Map<
-  ExcalidrawElement["id"],
-  Ordered<NonDeletedExcalidrawElement>
+  ChalkAIElement["id"],
+  Ordered<NonDeletedChalkAIElement>
 > &
   MakeBrand<"NonDeletedSceneElementsMap">;
 
 export type ElementsMapOrArray =
-  | readonly ExcalidrawElement[]
+  | readonly ChalkAIElement[]
   | Readonly<ElementsMap>;
 
-export type ExcalidrawLinearElementSubType =
+export type ChalkAILinearElementSubType =
   | "line"
   | "sharpArrow"
   | "curvedArrow"
   | "elbowArrow";
 
 export type ConvertibleGenericTypes = "rectangle" | "diamond" | "ellipse";
-export type ConvertibleLinearTypes = ExcalidrawLinearElementSubType;
+export type ConvertibleLinearTypes = ChalkAILinearElementSubType;
 export type ConvertibleTypes = ConvertibleGenericTypes | ConvertibleLinearTypes;

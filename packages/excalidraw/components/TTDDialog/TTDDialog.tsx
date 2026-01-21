@@ -6,7 +6,7 @@ import { useApp } from "../App";
 import { Dialog } from "../Dialog";
 import { withInternalFallback } from "../hoc/withInternalFallback";
 
-import MermaidToExcalidraw from "./MermaidToExcalidraw";
+import MermaidToChalkAI from "./MermaidToChalkAI";
 import TextToDiagram from "./TextToDiagram";
 import TTDDialogTabs from "./TTDDialogTabs";
 import { TTDDialogTabTriggers } from "./TTDDialogTabTriggers";
@@ -16,7 +16,7 @@ import { TTDDialogTab } from "./TTDDialogTab";
 import "./TTDDialog.scss";
 
 import type {
-  MermaidToExcalidrawLibProps,
+  MermaidToChalkAILibProps,
   TTDPersistenceAdapter,
   TTTDDialog,
 } from "./types";
@@ -61,19 +61,19 @@ const TTDDialogBase = withInternalFallback(
   )) => {
     const app = useApp();
 
-    const [mermaidToExcalidrawLib, setMermaidToExcalidrawLib] =
-      useState<MermaidToExcalidrawLibProps>({
+    const [mermaidToChalkAILib, setMermaidToChalkAILib] =
+      useState<MermaidToChalkAILibProps>({
         loaded: false,
         api: import("@excalidraw/mermaid-to-excalidraw"),
       });
 
     useEffect(() => {
       const fn = async () => {
-        await mermaidToExcalidrawLib.api;
-        setMermaidToExcalidrawLib((prev) => ({ ...prev, loaded: true }));
+        await mermaidToChalkAILib.api;
+        setMermaidToChalkAILib((prev) => ({ ...prev, loaded: true }));
       };
       fn();
-    }, [mermaidToExcalidrawLib.api]);
+    }, [mermaidToChalkAILib.api]);
 
     return (
       <Dialog
@@ -108,7 +108,7 @@ const TTDDialogBase = withInternalFallback(
           {!("__fallback" in rest) && (
             <TTDDialogTab className="ttd-dialog-content" tab="text-to-diagram">
               <TextToDiagram
-                mermaidToExcalidrawLib={mermaidToExcalidrawLib}
+                mermaidToChalkAILib={mermaidToChalkAILib}
                 onTextSubmit={rest.onTextSubmit}
                 renderWarning={rest.renderWarning}
                 persistenceAdapter={rest.persistenceAdapter}
@@ -116,8 +116,8 @@ const TTDDialogBase = withInternalFallback(
             </TTDDialogTab>
           )}
           <TTDDialogTab className="ttd-dialog-content" tab="mermaid">
-            <MermaidToExcalidraw
-              mermaidToExcalidrawLib={mermaidToExcalidrawLib}
+            <MermaidToChalkAI
+              mermaidToChalkAILib={mermaidToChalkAILib}
               isActive={tab === "mermaid"}
             />
           </TTDDialogTab>

@@ -2,24 +2,24 @@ import React from "react";
 
 import { resolvablePromise } from "@excalidraw/common";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
 import { Pointer } from "./helpers/ui";
 import { act, render } from "./test-utils";
 
-import type { ExcalidrawImperativeAPI } from "../types";
+import type { ChalkAIImperativeAPI } from "../types";
 
 describe("setActiveTool()", () => {
   const h = window.h;
 
-  let excalidrawAPI: ExcalidrawImperativeAPI;
+  let excalidrawAPI: ChalkAIImperativeAPI;
 
   const mouse = new Pointer("mouse");
 
   beforeEach(async () => {
-    const excalidrawAPIPromise = resolvablePromise<ExcalidrawImperativeAPI>();
+    const excalidrawAPIPromise = resolvablePromise<ChalkAIImperativeAPI>();
     await render(
-      <Excalidraw
+      <ChalkAI
         excalidrawAPI={(api) => excalidrawAPIPromise.resolve(api as any)}
       />,
     );

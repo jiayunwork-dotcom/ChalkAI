@@ -7,9 +7,9 @@ import {
 } from "@excalidraw/common";
 
 import type {
-  ExcalidrawTextElement,
+  ChalkAITextElement,
   FractionalIndex,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { prepareElementsForExport } from "../../data";
@@ -51,7 +51,7 @@ describe("exportToSvg", () => {
       width: ELEMENT_WIDTH,
       index: "a3",
     },
-  ] as NonDeletedExcalidrawElement[];
+  ] as NonDeletedChalkAIElement[];
 
   const DEFAULT_OPTIONS = {
     exportBackground: false,
@@ -81,7 +81,7 @@ describe("exportToSvg", () => {
           originalText:
             "中国你好！这是一个测试。中国你好！日本こんにちは！これはテストです。한국 안녕하세요! 이것은 테스트입니다.",
           index: "a4" as FractionalIndex,
-        } as ExcalidrawTextElement,
+        } as ChalkAITextElement,
       ],
       DEFAULT_OPTIONS,
       null,

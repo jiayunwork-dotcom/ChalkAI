@@ -91,7 +91,7 @@
     "untitled": "தலைப்பற்றது",
     "name": "பெயர்",
     "yourName": "உங்கள் பெயர்",
-    "madeWithExcalidraw": "எக்ஸ்கேலிட்ரா கொண்டு ஆனது",
+    "madeWithChalkAI": "எக்ஸ்கேலிட்ரா கொண்டு ஆனது",
     "group": "தேர்ந்ததை ஒன்றிணை",
     "ungroup": "தேர்ந்ததைப் பிரி",
     "collaborators": "கூட்டுப்பணியினர்",
@@ -312,7 +312,7 @@
     "laser": "சீரொளி குறிமுள்",
     "hand": "கை (பார்வை நகர்கும் கருவி)",
     "extraTools": "மற்ற கருவிகள்",
-    "mermaidToExcalidraw": "",
+    "mermaidToChalkAI": "",
     "convertElementType": ""
   },
   "element": {
@@ -558,7 +558,7 @@
   "welcomeScreen": {
     "app": {
       "center_heading": "",
-      "center_heading_plus": "நீங்கள் Excalidraw+க்கு செல்ல விரும்புகிறீர்களா?",
+      "center_heading_plus": "நீங்கள் ChalkAI+க்கு செல்ல விரும்புகிறீர்களா?",
       "menuHint": "விருப்பத்தேர்வுகள், மொழிகள் போன்றனவை ஏற்றுமதிசெய்..."
     },
     "defaults": {

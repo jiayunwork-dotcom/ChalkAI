@@ -3,8 +3,8 @@ import React from "react";
 import { isPromiseLike } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
-  OrderedExcalidrawElement,
+  ChalkAIElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { trackEvent } from "../analytics";
@@ -23,7 +23,7 @@ const trackAction = (
   action: Action,
   source: ActionSource,
   appState: Readonly<AppState>,
-  elements: readonly ExcalidrawElement[],
+  elements: readonly ChalkAIElement[],
   app: AppClassProperties,
   value: any,
 ) => {
@@ -55,13 +55,13 @@ export class ActionManager {
   updater: (actionResult: ActionResult | Promise<ActionResult>) => void;
 
   getAppState: () => Readonly<AppState>;
-  getElementsIncludingDeleted: () => readonly OrderedExcalidrawElement[];
+  getElementsIncludingDeleted: () => readonly OrderedChalkAIElement[];
   app: AppClassProperties;
 
   constructor(
     updater: UpdaterFn,
     getAppState: () => AppState,
-    getElementsIncludingDeleted: () => readonly OrderedExcalidrawElement[],
+    getElementsIncludingDeleted: () => readonly OrderedChalkAIElement[],
     app: AppClassProperties,
   ) {
     this.updater = (actionResult) => {

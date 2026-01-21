@@ -2,9 +2,9 @@ import { DEFAULT_FONT_FAMILY } from "@excalidraw/common";
 
 import type { Radians } from "@excalidraw/math";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
-const elementBase: Omit<ExcalidrawElement, "type"> = {
+const elementBase: Omit<ChalkAIElement, "type"> = {
   id: "vWrqOAfkind2qcm7LDAGZ",
   x: 414,
   y: 237,
@@ -32,29 +32,29 @@ const elementBase: Omit<ExcalidrawElement, "type"> = {
   locked: false,
 };
 
-export const rectangleFixture: ExcalidrawElement = {
+export const rectangleFixture: ChalkAIElement = {
   ...elementBase,
   type: "rectangle",
 };
-export const embeddableFixture: ExcalidrawElement = {
+export const embeddableFixture: ChalkAIElement = {
   ...elementBase,
   type: "embeddable",
 };
-export const ellipseFixture: ExcalidrawElement = {
+export const ellipseFixture: ChalkAIElement = {
   ...elementBase,
   type: "ellipse",
 };
-export const diamondFixture: ExcalidrawElement = {
+export const diamondFixture: ChalkAIElement = {
   ...elementBase,
   type: "diamond",
 };
-export const rectangleWithLinkFixture: ExcalidrawElement = {
+export const rectangleWithLinkFixture: ChalkAIElement = {
   ...elementBase,
   type: "rectangle",
   link: "excalidraw.com",
 };
 
-export const textFixture: ExcalidrawElement = {
+export const textFixture: ChalkAIElement = {
   ...elementBase,
   type: "text",
   fontSize: 20,

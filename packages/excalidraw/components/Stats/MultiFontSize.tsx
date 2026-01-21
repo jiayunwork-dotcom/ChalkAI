@@ -7,8 +7,8 @@ import { hasBoundTextElement, isTextElement } from "@excalidraw/element";
 import { isInGroup } from "@excalidraw/element";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawTextElement,
+  ChalkAIElement,
+  ChalkAITextElement,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
@@ -23,7 +23,7 @@ import type { DragInputCallbackType } from "./DragInput";
 import type { AppState } from "../../types";
 
 interface MultiFontSizeProps {
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   scene: Scene;
   elementsMap: NonDeletedSceneElementsMap;
   appState: AppState;
@@ -34,11 +34,11 @@ const MIN_FONT_SIZE = 4;
 const STEP_SIZE = 4;
 
 const getApplicableTextElements = (
-  elements: readonly (ExcalidrawElement | undefined)[],
+  elements: readonly (ChalkAIElement | undefined)[],
   elementsMap: NonDeletedSceneElementsMap,
 ) =>
   elements.reduce(
-    (acc: ExcalidrawTextElement[], el) => {
+    (acc: ChalkAITextElement[], el) => {
       if (!el || isInGroup(el)) {
         return acc;
       }
@@ -62,7 +62,7 @@ const getApplicableTextElements = (
 
 const handleFontSizeChange: DragInputCallbackType<
   MultiFontSizeProps["property"],
-  ExcalidrawTextElement
+  ChalkAITextElement
 > = ({
   accumulatedChange,
   originalElements,
@@ -73,7 +73,7 @@ const handleFontSizeChange: DragInputCallbackType<
   const elementsMap = scene.getNonDeletedElementsMap();
   const latestTextElements = originalElements.map((el) =>
     elementsMap.get(el.id),
-  ) as ExcalidrawTextElement[];
+  ) as ChalkAITextElement[];
 
   let nextFontSize;
 
@@ -94,7 +94,7 @@ const handleFontSizeChange: DragInputCallbackType<
 
     scene.triggerUpdate();
   } else {
-    const originalTextElements = originalElements as ExcalidrawTextElement[];
+    const originalTextElements = originalElements as ChalkAITextElement[];
 
     for (let i = 0; i < latestTextElements.length; i++) {
       const latestElement = latestTextElements[i];

@@ -20,8 +20,8 @@ import { getContainerElement } from "@excalidraw/element";
 import { arrayToMap, easeOut, isShallowEqual } from "@excalidraw/common";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawLinearElement,
+  ChalkAIElement,
+  ChalkAILinearElement,
   NonDeleted,
 } from "@excalidraw/element/types";
 
@@ -40,8 +40,8 @@ type CanvasTranslate = {
 };
 
 export class LassoTrail extends AnimatedTrail {
-  private intersectedElements: Set<ExcalidrawElement["id"]> = new Set();
-  private enclosedElements: Set<ExcalidrawElement["id"]> = new Set();
+  private intersectedElements: Set<ChalkAIElement["id"]> = new Set();
+  private enclosedElements: Set<ChalkAIElement["id"]> = new Set();
   private elementsSegments: Map<string, LineSegment<GlobalPoint>[]> | null =
     null;
   private canvasTranslate: CanvasTranslate | null = null;
@@ -94,7 +94,7 @@ export class LassoTrail extends AnimatedTrail {
       const nextSelectedElementIds = ids.reduce((acc, id) => {
         acc[id] = true;
         return acc;
-      }, {} as Record<ExcalidrawElement["id"], true>);
+      }, {} as Record<ChalkAIElement["id"], true>);
 
       if (this.keepPreviousSelection) {
         for (const id of Object.keys(prevState.selectedElementIds)) {
@@ -155,7 +155,7 @@ export class LassoTrail extends AnimatedTrail {
             ? new LinearElementEditor(
                 this.app.scene.getNonDeletedElement(
                   selectedIds[0],
-                ) as NonDeleted<ExcalidrawLinearElement>,
+                ) as NonDeleted<ChalkAILinearElement>,
                 this.app.scene.getNonDeletedElementsMap(),
               )
             : null,

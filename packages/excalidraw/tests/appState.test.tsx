@@ -2,10 +2,10 @@ import React from "react";
 
 import { EXPORT_DATA_TYPES, MIME_TYPES } from "@excalidraw/common";
 
-import type { ExcalidrawTextElement } from "@excalidraw/element/types";
+import type { ChalkAITextElement } from "@excalidraw/element/types";
 
 import { getDefaultAppState } from "../appState";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
 import { API } from "./helpers/api";
 import { Pointer, UI } from "./helpers/ui";
@@ -19,7 +19,7 @@ describe("appState", () => {
     const exportBackground = !defaultAppState.exportBackground;
 
     await render(
-      <Excalidraw
+      <ChalkAI
         initialData={{
           appState: {
             exportBackground,
@@ -64,7 +64,7 @@ describe("appState", () => {
 
   it("changing fontSize with text tool selected (no element created yet)", async () => {
     const { container } = await render(
-      <Excalidraw
+      <ChalkAI
         initialData={{
           appState: {
             currentItemFontSize: 30,
@@ -83,6 +83,6 @@ describe("appState", () => {
 
     mouse.clickAt(100, 100);
 
-    expect((h.elements[0] as ExcalidrawTextElement).fontSize).toBe(16);
+    expect((h.elements[0] as ChalkAITextElement).fontSize).toBe(16);
   });
 });

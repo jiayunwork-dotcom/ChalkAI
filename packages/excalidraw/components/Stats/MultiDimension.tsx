@@ -20,7 +20,7 @@ import { getCommonBounds } from "@excalidraw/utils";
 
 import type {
   ElementsMap,
-  ExcalidrawElement,
+  ChalkAIElement,
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
@@ -39,7 +39,7 @@ import type { AppState } from "../../types";
 
 interface MultiDimensionProps {
   property: "width" | "height";
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   elementsMap: NonDeletedSceneElementsMap;
   atomicUnits: AtomicUnit[];
   scene: Scene;
@@ -52,7 +52,7 @@ const getResizedUpdates = (
   anchorX: number,
   anchorY: number,
   scale: number,
-  origElement: ExcalidrawElement,
+  origElement: ChalkAIElement,
 ) => {
   const offsetX = origElement.x - anchorX;
   const offsetY = origElement.y - anchorY;
@@ -78,8 +78,8 @@ const resizeElementInGroup = (
   anchorY: number,
   property: MultiDimensionProps["property"],
   scale: number,
-  latestElement: ExcalidrawElement,
-  origElement: ExcalidrawElement,
+  latestElement: ChalkAIElement,
+  origElement: ChalkAIElement,
   originalElementsMap: ElementsMap,
   scene: Scene,
 ) => {
@@ -117,8 +117,8 @@ const resizeGroup = (
   aspectRatio: number,
   anchor: GlobalPoint,
   property: MultiDimensionProps["property"],
-  latestElements: ExcalidrawElement[],
-  originalElements: ExcalidrawElement[],
+  latestElements: ChalkAIElement[],
+  originalElements: ChalkAIElement[],
   originalElementsMap: ElementsMap,
   scene: Scene,
 ) => {
@@ -277,7 +277,7 @@ const handleDimensionChange: DragInputCallbackType<
 
   const changeInWidth = property === "width" ? accumulatedChange : 0;
   const changeInHeight = property === "height" ? accumulatedChange : 0;
-  const elementsToHighlight: ExcalidrawElement[] = [];
+  const elementsToHighlight: ChalkAIElement[] = [];
 
   for (const atomicUnit of atomicUnits) {
     const elementsInUnit = getElementsInAtomicUnit(

@@ -36,10 +36,10 @@ import { useEditorInterface } from "./App";
 
 import { Button } from "./Button";
 
-import type { ExcalidrawLibraryIds } from "../data/types";
+import type { ChalkAILibraryIds } from "../data/types";
 
 import type {
-  ExcalidrawProps,
+  ChalkAIProps,
   LibraryItem,
   LibraryItems,
   UIAppState,
@@ -69,7 +69,7 @@ export default function LibraryMenuItems({
   pendingElements: LibraryItem["elements"];
   onInsertLibraryItems: (libraryItems: LibraryItems) => void;
   onAddToLibrary: (elements: LibraryItem["elements"]) => void;
-  libraryReturnUrl: ExcalidrawProps["libraryReturnUrl"];
+  libraryReturnUrl: ChalkAIProps["libraryReturnUrl"];
   theme: UIAppState["theme"];
   id: string;
   selectedItems: LibraryItem["id"][];
@@ -210,7 +210,7 @@ export default function LibraryMenuItems({
     (id: LibraryItem["id"], event: React.DragEvent) => {
       // we want to serialize just the ids so the operation is fast and there's
       // no race condition if people drop the library items on canvas too fast
-      const data: ExcalidrawLibraryIds = {
+      const data: ChalkAILibraryIds = {
         itemIds: selectedItems.includes(id) ? selectedItems : [id],
       };
       event.dataTransfer.setData(

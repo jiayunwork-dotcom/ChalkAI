@@ -4,7 +4,7 @@ import { pointFrom } from "@excalidraw/math";
 
 import { actionWrapTextInContainer } from "@excalidraw/excalidraw/actions/actionBoundText";
 
-import { Excalidraw, isLinearElement } from "@excalidraw/excalidraw";
+import { ChalkAI, isLinearElement } from "@excalidraw/excalidraw";
 
 import { API } from "@excalidraw/excalidraw/tests/helpers/api";
 import { UI, Pointer, Keyboard } from "@excalidraw/excalidraw/tests/helpers/ui";
@@ -23,8 +23,8 @@ import {
 } from "../../excalidraw/tests/queries/dom";
 
 import type {
-  ExcalidrawArrowElement,
-  ExcalidrawLinearElement,
+  ChalkAIArrowElement,
+  ChalkAILinearElement,
   FixedPointBinding,
 } from "../src/types";
 
@@ -40,7 +40,7 @@ describe("binding for simple arrows", () => {
       await act(() => {
         return setLanguage(defaultLang);
       });
-      await render(<Excalidraw handleKeyboardGlobally={true} />);
+      await render(<ChalkAI handleKeyboardGlobally={true} />);
     });
 
     it("should create an `inside` binding", () => {
@@ -59,7 +59,7 @@ describe("binding for simple arrows", () => {
       mouse.moveTo(160, 160);
       mouse.up();
 
-      const arrow = API.getSelectedElement() as ExcalidrawLinearElement;
+      const arrow = API.getSelectedElement() as ChalkAILinearElement;
       expect(arrow.x).toBe(110);
       expect(arrow.y).toBe(110);
 
@@ -185,7 +185,7 @@ describe("binding for simple arrows", () => {
       await act(() => {
         return setLanguage(defaultLang);
       });
-      await render(<Excalidraw handleKeyboardGlobally={true} />);
+      await render(<ChalkAI handleKeyboardGlobally={true} />);
     });
 
     it("should handle new arrow start point binding", () => {
@@ -203,7 +203,7 @@ describe("binding for simple arrows", () => {
       mouse.moveTo(250, 150); // End outside
       mouse.up();
 
-      const arrow = API.getSelectedElement() as ExcalidrawLinearElement;
+      const arrow = API.getSelectedElement() as ChalkAILinearElement;
 
       // Arrow should have start binding to rectangle
       expect(arrow.startBinding?.elementId).toBe(rectangle.id);
@@ -226,7 +226,7 @@ describe("binding for simple arrows", () => {
       mouse.moveTo(95, 95); // End near rectangle edge (should bind as orbit)
       mouse.up();
 
-      const arrow = API.getSelectedElement() as ExcalidrawLinearElement;
+      const arrow = API.getSelectedElement() as ChalkAILinearElement;
 
       // Arrow should have end binding to rectangle
       expect(arrow.endBinding?.elementId).toBe(rectangle.id);
@@ -254,7 +254,7 @@ describe("binding for simple arrows", () => {
       mouse.moveTo(160, 160);
       mouse.up();
 
-      const arrow = API.getSelectedElement() as ExcalidrawLinearElement;
+      const arrow = API.getSelectedElement() as ChalkAILinearElement;
       expect(arrow.x).toBe(10);
       expect(arrow.y).toBe(10);
       expect(arrow.width).toBeCloseTo(85.75985931287957);
@@ -318,7 +318,7 @@ describe("binding for simple arrows", () => {
       await act(() => {
         return setLanguage(defaultLang);
       });
-      await render(<Excalidraw handleKeyboardGlobally={true} />);
+      await render(<ChalkAI handleKeyboardGlobally={true} />);
     });
 
     it(
@@ -448,7 +448,7 @@ describe("binding for simple arrows", () => {
       mouse.moveTo(410, 251);
       mouse.clickAt(410, 251);
 
-      const arrow = API.getSelectedElement() as ExcalidrawArrowElement;
+      const arrow = API.getSelectedElement() as ChalkAIArrowElement;
 
       expect(arrow.startBinding?.elementId).toBe(rectLeft.id);
       expect(arrow.endBinding?.elementId).toBe(rectRight.id);
@@ -525,7 +525,7 @@ describe("binding for simple arrows", () => {
       await act(() => {
         return setLanguage(defaultLang);
       });
-      await render(<Excalidraw handleKeyboardGlobally={true} />);
+      await render(<ChalkAI handleKeyboardGlobally={true} />);
     });
 
     it("should update binding when text containerized", async () => {

@@ -16,11 +16,11 @@ import "./css/app.scss";
 import "./css/styles.scss";
 import "./fonts/fonts.css";
 
-import type { AppProps, ExcalidrawProps } from "./types";
+import type { AppProps, ChalkAIProps } from "./types";
 
 polyfill();
 
-const ExcalidrawBase = (props: ExcalidrawProps) => {
+const ChalkAIBase = (props: ChalkAIProps) => {
   const {
     onChange,
     onIncrement,
@@ -157,7 +157,7 @@ const ExcalidrawBase = (props: ExcalidrawProps) => {
   );
 };
 
-const areEqual = (prevProps: ExcalidrawProps, nextProps: ExcalidrawProps) => {
+const areEqual = (prevProps: ChalkAIProps, nextProps: ChalkAIProps) => {
   // short-circuit early
   if (prevProps.children !== nextProps.children) {
     return false;
@@ -217,8 +217,8 @@ const areEqual = (prevProps: ExcalidrawProps, nextProps: ExcalidrawProps) => {
   return isUIOptionsSame && isShallowEqual(prev, next);
 };
 
-export const Excalidraw = React.memo(ExcalidrawBase, areEqual);
-Excalidraw.displayName = "Excalidraw";
+export const ChalkAI = React.memo(ChalkAIBase, areEqual);
+ChalkAI.displayName = "ChalkAI";
 
 export {
   getSceneVersion,
@@ -303,7 +303,7 @@ export { zoomToFitBounds } from "./actions/actionCanvas";
 export {
   getCommonBounds,
   getVisibleSceneBounds,
-  convertToExcalidrawElements,
+  convertToChalkAIElements,
 } from "@excalidraw/element";
 
 export {

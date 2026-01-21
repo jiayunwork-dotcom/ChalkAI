@@ -11,11 +11,11 @@ import {
 
 import type { ColorTuple, ColorPaletteCustom } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { useAtom } from "../../editor-jotai";
 import { t } from "../../i18n";
-import { useExcalidrawContainer, useStylesPanelMode } from "../App";
+import { useChalkAIContainer, useStylesPanelMode } from "../App";
 import { ButtonSeparator } from "../ButtonSeparator";
 import { activeEyeDropperAtom } from "../EyeDropper";
 import { PropertiesPopover } from "../PropertiesPopover";
@@ -47,7 +47,7 @@ interface ColorPickerProps {
   color: string | null;
   onChange: (color: string) => void;
   label: string;
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   appState: AppState;
   palette?: ColorPaletteCustom | null;
   topPicks?: ColorTuple;
@@ -77,7 +77,7 @@ const ColorPickerPopupContent = ({
 > & {
   getOpenPopup: () => AppState["openPopup"];
 }) => {
-  const { container } = useExcalidrawContainer();
+  const { container } = useChalkAIContainer();
   const stylesPanelMode = useStylesPanelMode();
   const isCompactMode = stylesPanelMode !== "full";
   const isMobileMode = stylesPanelMode === "mobile";

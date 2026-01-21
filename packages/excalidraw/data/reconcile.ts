@@ -8,22 +8,22 @@ import {
   validateFractionalIndices,
 } from "@excalidraw/element";
 
-import type { OrderedExcalidrawElement } from "@excalidraw/element/types";
+import type { OrderedChalkAIElement } from "@excalidraw/element/types";
 
 import type { MakeBrand } from "@excalidraw/common/utility-types";
 
 import type { AppState } from "../types";
 
-export type ReconciledExcalidrawElement = OrderedExcalidrawElement &
+export type ReconciledChalkAIElement = OrderedChalkAIElement &
   MakeBrand<"ReconciledElement">;
 
-export type RemoteExcalidrawElement = OrderedExcalidrawElement &
-  MakeBrand<"RemoteExcalidrawElement">;
+export type RemoteChalkAIElement = OrderedChalkAIElement &
+  MakeBrand<"RemoteChalkAIElement">;
 
 export const shouldDiscardRemoteElement = (
   localAppState: AppState,
-  local: OrderedExcalidrawElement | undefined,
-  remote: RemoteExcalidrawElement,
+  local: OrderedChalkAIElement | undefined,
+  remote: RemoteChalkAIElement,
 ): boolean => {
   if (
     local &&
@@ -45,9 +45,9 @@ export const shouldDiscardRemoteElement = (
 
 const validateIndicesThrottled = throttle(
   (
-    orderedElements: readonly OrderedExcalidrawElement[],
-    localElements: readonly OrderedExcalidrawElement[],
-    remoteElements: readonly RemoteExcalidrawElement[],
+    orderedElements: readonly OrderedChalkAIElement[],
+    localElements: readonly OrderedChalkAIElement[],
+    remoteElements: readonly RemoteChalkAIElement[],
   ) => {
     if (isDevEnv() || isTestEnv() || window?.DEBUG_FRACTIONAL_INDICES) {
       // create new instances due to the mutation
@@ -71,12 +71,12 @@ const validateIndicesThrottled = throttle(
 );
 
 export const reconcileElements = (
-  localElements: readonly OrderedExcalidrawElement[],
-  remoteElements: readonly RemoteExcalidrawElement[],
+  localElements: readonly OrderedChalkAIElement[],
+  remoteElements: readonly RemoteChalkAIElement[],
   localAppState: AppState,
-): ReconciledExcalidrawElement[] => {
+): ReconciledChalkAIElement[] => {
   const localElementsMap = arrayToMap(localElements);
-  const reconciledElements: OrderedExcalidrawElement[] = [];
+  const reconciledElements: OrderedChalkAIElement[] = [];
   const added = new Set<string>();
 
   // process remote elements
@@ -114,5 +114,5 @@ export const reconcileElements = (
   // de-duplicate indices
   syncInvalidIndices(orderedElements);
 
-  return orderedElements as ReconciledExcalidrawElement[];
+  return orderedElements as ReconciledChalkAIElement[];
 };

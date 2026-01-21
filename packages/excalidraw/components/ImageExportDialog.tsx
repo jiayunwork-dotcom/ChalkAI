@@ -9,7 +9,7 @@ import {
   cloneJSON,
 } from "@excalidraw/common";
 
-import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
+import type { NonDeletedChalkAIElement } from "@excalidraw/element/types";
 
 import {
   actionExportWithDarkMode,
@@ -54,7 +54,7 @@ export const ErrorCanvasPreview = () => {
 
 type ImageExportModalProps = {
   appStateSnapshot: Readonly<UIAppState>;
-  elementsSnapshot: readonly NonDeletedExcalidrawElement[];
+  elementsSnapshot: readonly NonDeletedChalkAIElement[];
   files: BinaryFiles;
   actionManager: ActionManager;
   onExportImage: AppClassProperties["onExportImage"];
@@ -374,7 +374,7 @@ export const ImageExportDialog = ({
   name,
 }: {
   appState: UIAppState;
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   files: BinaryFiles;
   actionManager: ActionManager;
   onExportImage: AppClassProperties["onExportImage"];

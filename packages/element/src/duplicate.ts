@@ -40,7 +40,7 @@ import { fixDuplicatedBindingsAfterDuplication } from "./binding";
 
 import type {
   ElementsMap,
-  ExcalidrawElement,
+  ChalkAIElement,
   GroupId,
   NonDeletedSceneElementsMap,
 } from "./types";
@@ -58,7 +58,7 @@ import type {
  *                               amongst all of them
  * @param element Element to duplicate
  */
-export const duplicateElement = <TElement extends ExcalidrawElement>(
+export const duplicateElement = <TElement extends ChalkAIElement>(
   editingGroupId: AppState["editingGroupId"],
   groupIdMapForOperation: Map<GroupId, GroupId>,
   element: TElement,
@@ -92,16 +92,16 @@ export const duplicateElement = <TElement extends ExcalidrawElement>(
 
 export const duplicateElements = (
   opts: {
-    elements: readonly ExcalidrawElement[];
+    elements: readonly ChalkAIElement[];
     randomizeSeed?: boolean;
     overrides?: (data: {
-      duplicateElement: ExcalidrawElement;
-      origElement: ExcalidrawElement;
+      duplicateElement: ChalkAIElement;
+      origElement: ChalkAIElement;
       origIdToDuplicateId: Map<
-        ExcalidrawElement["id"],
-        ExcalidrawElement["id"]
+        ChalkAIElement["id"],
+        ChalkAIElement["id"]
       >;
-    }) => Partial<ExcalidrawElement>;
+    }) => Partial<ChalkAIElement>;
   } & (
     | {
         /**
@@ -122,8 +122,8 @@ export const duplicateElements = (
          */
         type: "in-place";
         idsOfElementsToDuplicate: Map<
-          ExcalidrawElement["id"],
-          ExcalidrawElement
+          ChalkAIElement["id"],
+          ChalkAIElement
         >;
         appState: {
           editingGroupId: AppState["editingGroupId"];
@@ -152,19 +152,19 @@ export const duplicateElements = (
   //
   // For convenience we mark even the newly created ones even though we don't
   // loop over them.
-  const processedIds = new Map<ExcalidrawElement["id"], true>();
+  const processedIds = new Map<ChalkAIElement["id"], true>();
   const groupIdMap = new Map();
-  const duplicatedElements: ExcalidrawElement[] = [];
-  const origElements: ExcalidrawElement[] = [];
+  const duplicatedElements: ChalkAIElement[] = [];
+  const origElements: ChalkAIElement[] = [];
   const origIdToDuplicateId = new Map<
-    ExcalidrawElement["id"],
-    ExcalidrawElement["id"]
+    ChalkAIElement["id"],
+    ChalkAIElement["id"]
   >();
   const duplicateIdToOrigElement = new Map<
-    ExcalidrawElement["id"],
-    ExcalidrawElement
+    ChalkAIElement["id"],
+    ChalkAIElement
   >();
-  const duplicateElementsMap = new Map<string, ExcalidrawElement>();
+  const duplicateElementsMap = new Map<string, ChalkAIElement>();
   const elementsMap = arrayToMap(elements) as ElementsMap;
   const _idsOfElementsToDuplicate =
     opts.type === "in-place"
@@ -182,22 +182,22 @@ export const duplicateElements = (
 
   elements = normalizeElementOrder(elements);
 
-  const elementsWithDuplicates: ExcalidrawElement[] = elements.slice();
+  const elementsWithDuplicates: ChalkAIElement[] = elements.slice();
 
   // helper functions
   // -------------------------------------------------------------------------
 
   // Used for the heavy lifing of copying a single element, a group of elements
   // an element with bound text etc.
-  const copyElements = <T extends ExcalidrawElement | ExcalidrawElement[]>(
+  const copyElements = <T extends ChalkAIElement | ChalkAIElement[]>(
     element: T,
-  ): T extends ExcalidrawElement[]
-    ? ExcalidrawElement[]
-    : ExcalidrawElement | null => {
+  ): T extends ChalkAIElement[]
+    ? ChalkAIElement[]
+    : ChalkAIElement | null => {
     const elements = castArray(element);
 
     const _newElements = elements.reduce(
-      (acc: ExcalidrawElement[], element) => {
+      (acc: ChalkAIElement[], element) => {
         if (processedIds.has(element.id)) {
           return acc;
         }
@@ -228,15 +228,15 @@ export const duplicateElements = (
 
     return (
       Array.isArray(element) ? _newElements : _newElements[0] || null
-    ) as T extends ExcalidrawElement[]
-      ? ExcalidrawElement[]
-      : ExcalidrawElement | null;
+    ) as T extends ChalkAIElement[]
+      ? ChalkAIElement[]
+      : ChalkAIElement | null;
   };
 
   // Helper to position cloned elements in the Z-order the product needs it
   const insertBeforeOrAfterIndex = (
     index: number,
-    elements: ExcalidrawElement | null | ExcalidrawElement[],
+    elements: ChalkAIElement | null | ChalkAIElement[],
   ) => {
     if (!elements) {
       return;
@@ -401,7 +401,7 @@ export const duplicateElements = (
   };
 };
 
-// Simplified deep clone for the purpose of cloning ExcalidrawElement.
+// Simplified deep clone for the purpose of cloning ChalkAIElement.
 //
 // Only clones plain objects and arrays. Doesn't clone Date, RegExp, Map, Set,
 // Typed arrays and other non-null objects.
@@ -409,7 +409,7 @@ export const duplicateElements = (
 // Adapted from https://github.com/lukeed/klona
 //
 // The reason for `deepCopyElement()` wrapper is type safety (only allow
-// passing ExcalidrawElement as the top-level argument).
+// passing ChalkAIElement as the top-level argument).
 const _deepCopyElement = (val: any, depth: number = 0) => {
   // only clone non-primitives
   if (val == null || typeof val !== "object") {
@@ -464,7 +464,7 @@ const _deepCopyElement = (val: any, depth: number = 0) => {
 };
 
 /**
- * Clones ExcalidrawElement data structure. Does not regenerate id, nonce, or
+ * Clones ChalkAIElement data structure. Does not regenerate id, nonce, or
  * any value. The purpose is to to break object references for immutability
  * reasons, whenever we want to keep the original element, but ensure it's not
  * mutated.
@@ -472,7 +472,7 @@ const _deepCopyElement = (val: any, depth: number = 0) => {
  * Only clones plain objects and arrays. Doesn't clone Date, RegExp, Map, Set,
  * Typed arrays and other non-null objects.
  */
-export const deepCopyElement = <T extends ExcalidrawElement>(
+export const deepCopyElement = <T extends ChalkAIElement>(
   val: T,
 ): Mutable<T> => {
   return _deepCopyElement(val);

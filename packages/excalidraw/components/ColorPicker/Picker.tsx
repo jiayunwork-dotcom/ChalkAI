@@ -8,7 +8,7 @@ import {
   KEYS,
 } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import type { ColorPaletteCustom } from "@excalidraw/common";
 
@@ -33,7 +33,7 @@ interface PickerProps {
   color: string | null;
   onChange: (color: string) => void;
   type: ColorPickerType;
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
   palette: ColorPaletteCustom;
   updateData: (formData?: any) => void;
   children?: React.ReactNode;

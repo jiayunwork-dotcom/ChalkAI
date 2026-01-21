@@ -1,7 +1,7 @@
 import * as RadixTabs from "@radix-ui/react-tabs";
 
 import { useUIAppState } from "../../context/ui-appState";
-import { useExcalidrawSetAppState } from "../App";
+import { useChalkAISetAppState } from "../App";
 
 export const SidebarTabs = ({
   children,
@@ -10,7 +10,7 @@ export const SidebarTabs = ({
   children: React.ReactNode;
 } & Omit<React.RefAttributes<HTMLDivElement>, "onSelect">) => {
   const appState = useUIAppState();
-  const setAppState = useExcalidrawSetAppState();
+  const setAppState = useChalkAISetAppState();
 
   if (!appState.openSidebar) {
     return null;

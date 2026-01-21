@@ -32,8 +32,8 @@ import type { Scene } from "@excalidraw/element";
 
 import type {
   ElementsMap,
-  ExcalidrawEmbeddableElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIEmbeddableElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { trackEvent } from "../../analytics";
@@ -41,7 +41,7 @@ import { getTooltipDiv, updateTooltipPosition } from "../../components/Tooltip";
 
 import { t } from "../../i18n";
 
-import { useAppProps, useEditorInterface, useExcalidrawAppState } from "../App";
+import { useAppProps, useEditorInterface, useChalkAIAppState } from "../App";
 import { ToolButton } from "../ToolButton";
 import { FreedrawIcon, TrashIcon, elementLinkIcon } from "../icons";
 import { getSelectedElements } from "../../scene";
@@ -50,7 +50,7 @@ import { getLinkHandleFromCoords } from "./helpers";
 
 import "./Hyperlink.scss";
 
-import type { AppState, ExcalidrawProps, UIAppState } from "../../types";
+import type { AppState, ChalkAIProps, UIAppState } from "../../types";
 
 const POPUP_WIDTH = 380;
 const POPUP_HEIGHT = 42;
@@ -61,7 +61,7 @@ const AUTO_HIDE_TIMEOUT = 500;
 let IS_HYPERLINK_TOOLTIP_VISIBLE = false;
 
 const embeddableLinkCache = new Map<
-  ExcalidrawEmbeddableElement["id"],
+  ChalkAIEmbeddableElement["id"],
   string
 >();
 
@@ -73,20 +73,20 @@ export const Hyperlink = ({
   setToast,
   updateEmbedValidationStatus,
 }: {
-  element: NonDeletedExcalidrawElement;
+  element: NonDeletedChalkAIElement;
   scene: Scene;
   setAppState: React.Component<any, AppState>["setState"];
-  onLinkOpen: ExcalidrawProps["onLinkOpen"];
+  onLinkOpen: ChalkAIProps["onLinkOpen"];
   setToast: (
     toast: { message: string; closable?: boolean; duration?: number } | null,
   ) => void;
   updateEmbedValidationStatus: (
-    element: ExcalidrawEmbeddableElement,
+    element: ChalkAIEmbeddableElement,
     status: boolean,
   ) => void;
 }) => {
   const elementsMap = scene.getNonDeletedElementsMap();
-  const appState = useExcalidrawAppState();
+  const appState = useChalkAIAppState();
   const appProps = useAppProps();
   const editorInterface = useEditorInterface();
 
@@ -354,7 +354,7 @@ export const Hyperlink = ({
 };
 
 const getCoordsForPopover = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
@@ -369,7 +369,7 @@ const getCoordsForPopover = (
 };
 
 export const getContextMenuLabel = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   appState: UIAppState,
 ) => {
   const selectedElements = getSelectedElements(elements, appState);
@@ -383,7 +383,7 @@ export const getContextMenuLabel = (
 
 let HYPERLINK_TOOLTIP_TIMEOUT_ID: number | null = null;
 export const showHyperlinkTooltip = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
@@ -397,7 +397,7 @@ export const showHyperlinkTooltip = (
 };
 
 const renderTooltip = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   appState: AppState,
   elementsMap: ElementsMap,
 ) => {
@@ -451,7 +451,7 @@ export const hideHyperlinkToolip = () => {
 };
 
 const shouldHideLinkPopup = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedChalkAIElement,
   elementsMap: ElementsMap,
   appState: AppState,
   [clientX, clientY]: GlobalPoint,

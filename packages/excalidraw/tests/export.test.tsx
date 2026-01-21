@@ -8,7 +8,7 @@ import { getDefaultAppState } from "../appState";
 import { getDataURL } from "../data/blob";
 import { encodePngMetadata } from "../data/image";
 import { serializeAsJSON } from "../data/json";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import {
   decodeSvgBase64Payload,
   encodeSvgBase64Payload,
@@ -48,7 +48,7 @@ Object.defineProperty(window, "TextDecoder", {
 
 describe("export", () => {
   beforeEach(async () => {
-    await render(<Excalidraw />);
+    await render(<ChalkAI />);
   });
 
   it("export embedded png and reimport", async () => {

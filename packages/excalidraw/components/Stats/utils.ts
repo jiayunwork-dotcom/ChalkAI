@@ -22,8 +22,8 @@ import type { Radians } from "@excalidraw/math";
 
 import type {
   ElementsMap,
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  ChalkAIElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import type { Scene } from "@excalidraw/element";
@@ -43,8 +43,8 @@ export const SMALLEST_DELTA = 0.01;
 export const STEP_SIZE = 10;
 
 export const isPropertyEditable = (
-  element: ExcalidrawElement,
-  property: keyof ExcalidrawElement,
+  element: ChalkAIElement,
+  property: keyof ChalkAIElement,
 ) => {
   if (property === "angle" && isFrameLikeElement(element)) {
     return false;
@@ -69,8 +69,8 @@ export const getElementsInAtomicUnit = (
       latest: elementsMap.get(id),
     }))
     .filter((el) => el.original !== undefined && el.latest !== undefined) as {
-    original: NonDeletedExcalidrawElement;
-    latest: NonDeletedExcalidrawElement;
+    original: NonDeletedChalkAIElement;
+    latest: NonDeletedChalkAIElement;
   }[];
 };
 
@@ -113,7 +113,7 @@ export const newOrigin = (
 export const moveElement = (
   newTopLeftX: number,
   newTopLeftY: number,
-  originalElement: ExcalidrawElement,
+  originalElement: ChalkAIElement,
   scene: Scene,
   appState: AppState,
   originalElementsMap: ElementsMap,
@@ -232,7 +232,7 @@ export const moveElement = (
 };
 
 export const getAtomicUnits = (
-  targetElements: readonly ExcalidrawElement[],
+  targetElements: readonly ChalkAIElement[],
   appState: AppState,
 ) => {
   const selectedGroupIds = getSelectedGroupIds(appState);

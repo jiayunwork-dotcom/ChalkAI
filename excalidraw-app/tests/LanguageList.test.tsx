@@ -7,11 +7,11 @@ import {
   render,
 } from "@excalidraw/excalidraw/tests/test-utils";
 
-import ExcalidrawApp from "../App";
+import ChalkAIApp from "../App";
 
 describe("Test LanguageList", () => {
   it("rerenders UI on language change", async () => {
-    await render(<ExcalidrawApp />);
+    await render(<ChalkAIApp />);
 
     // select rectangle tool to show properties menu
     UI.clickTool("rectangle");

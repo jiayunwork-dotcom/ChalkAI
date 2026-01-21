@@ -1,8 +1,8 @@
 import { LOCAL_FONT_PROTOCOL } from "@excalidraw/common";
 
-import { type ExcalidrawFontFaceDescriptor } from "../Fonts";
+import { type ChalkAIFontFaceDescriptor } from "../Fonts";
 
-export const HelveticaFontFaces: ExcalidrawFontFaceDescriptor[] = [
+export const HelveticaFontFaces: ChalkAIFontFaceDescriptor[] = [
   {
     uri: LOCAL_FONT_PROTOCOL,
   },

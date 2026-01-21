@@ -2,7 +2,7 @@ import React from "react";
 
 import { getFrame } from "@excalidraw/common";
 
-import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
+import type { NonDeletedChalkAIElement } from "@excalidraw/element/types";
 
 import { actionSaveFileToDisk } from "../actions/actionExport";
 
@@ -22,7 +22,7 @@ import type { ActionManager } from "../actions/manager";
 import type { ExportOpts, BinaryFiles, UIAppState } from "../types";
 
 export type ExportCB = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedChalkAIElement[],
   scale?: number,
 ) => void;
 
@@ -39,7 +39,7 @@ const JSONExportModal = ({
   appState: UIAppState;
   setAppState: React.Component<any, UIAppState>["setState"];
   files: BinaryFiles;
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   actionManager: ActionManager;
   onCloseRequest: () => void;
   exportOpts: ExportOpts;
@@ -109,7 +109,7 @@ export const JSONExportDialog = ({
   canvas,
   setAppState,
 }: {
-  elements: readonly NonDeletedExcalidrawElement[];
+  elements: readonly NonDeletedChalkAIElement[];
   appState: UIAppState;
   files: BinaryFiles;
   actionManager: ActionManager;

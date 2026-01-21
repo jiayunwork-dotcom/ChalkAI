@@ -5,15 +5,15 @@ import { isInitializedImageElement } from "@excalidraw/element";
 import { t } from "@excalidraw/excalidraw/i18n";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawImageElement,
+  ChalkAIElement,
+  ChalkAIImageElement,
   FileId,
-  InitializedExcalidrawImageElement,
+  InitializedChalkAIImageElement,
 } from "@excalidraw/element/types";
 import type {
   BinaryFileData,
   BinaryFileMetadata,
-  ExcalidrawImperativeAPI,
+  ChalkAIImperativeAPI,
   BinaryFiles,
 } from "@excalidraw/excalidraw/types";
 
@@ -21,20 +21,20 @@ type FileVersion = Required<BinaryFileData>["version"];
 
 export class FileManager {
   /** files being fetched */
-  private fetchingFiles = new Map<ExcalidrawImageElement["fileId"], true>();
+  private fetchingFiles = new Map<ChalkAIImageElement["fileId"], true>();
   private erroredFiles_fetch = new Map<
-    ExcalidrawImageElement["fileId"],
+    ChalkAIImageElement["fileId"],
     true
   >();
   /** files being saved */
   private savingFiles = new Map<
-    ExcalidrawImageElement["fileId"],
+    ChalkAIImageElement["fileId"],
     FileVersion
   >();
   /* files already saved to persistent storage */
-  private savedFiles = new Map<ExcalidrawImageElement["fileId"], FileVersion>();
+  private savedFiles = new Map<ChalkAIImageElement["fileId"], FileVersion>();
   private erroredFiles_save = new Map<
-    ExcalidrawImageElement["fileId"],
+    ChalkAIImageElement["fileId"],
     FileVersion
   >();
 
@@ -87,7 +87,7 @@ export class FileManager {
     elements,
     files,
   }: {
-    elements: readonly ExcalidrawElement[];
+    elements: readonly ChalkAIElement[];
     files: BinaryFiles;
   }) => {
     const addedFiles: Map<FileId, BinaryFileData> = new Map();
@@ -171,7 +171,7 @@ export class FileManager {
    *  yet saved the `status` update to storage, but that should be taken care
    *  of during regular beforeUnload unsaved files check.
    */
-  shouldPreventUnload = (elements: readonly ExcalidrawElement[]) => {
+  shouldPreventUnload = (elements: readonly ChalkAIElement[]) => {
     return elements.some((element) => {
       return (
         isInitializedImageElement(element) &&
@@ -185,8 +185,8 @@ export class FileManager {
    * helper to determine if image element status needs updating
    */
   shouldUpdateImageElementStatus = (
-    element: ExcalidrawElement,
-  ): element is InitializedExcalidrawImageElement => {
+    element: ChalkAIElement,
+  ): element is InitializedChalkAIImageElement => {
     return (
       isInitializedImageElement(element) &&
       this.savedFiles.has(element.fileId) &&
@@ -248,9 +248,9 @@ export const encodeFilesForUpload = async ({
 };
 
 export const updateStaleImageStatuses = (params: {
-  excalidrawAPI: ExcalidrawImperativeAPI;
+  excalidrawAPI: ChalkAIImperativeAPI;
   erroredFiles: Map<FileId, true>;
-  elements: readonly ExcalidrawElement[];
+  elements: readonly ChalkAIElement[];
 }) => {
   if (!params.erroredFiles.size) {
     return;

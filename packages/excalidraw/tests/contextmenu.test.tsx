@@ -6,7 +6,7 @@ import { KEYS, reseed } from "@excalidraw/common";
 import { setDateTimeForTests } from "@excalidraw/common";
 
 import { copiedStyles } from "../actions/actionStyles";
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 import * as StaticScene from "../renderer/staticScene";
 
 import { API } from "./helpers/api";
@@ -62,7 +62,7 @@ describe("contextMenu element", () => {
     reseed(7);
     setDateTimeForTests("201933152653");
 
-    await render(<Excalidraw handleKeyboardGlobally={true} />);
+    await render(<ChalkAI handleKeyboardGlobally={true} />);
   });
 
   beforeAll(() => {

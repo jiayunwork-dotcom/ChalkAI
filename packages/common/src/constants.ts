@@ -1,5 +1,5 @@
 import type {
-  ExcalidrawElement,
+  ChalkAIElement,
   FontFamilyValues,
 } from "@excalidraw/element/types";
 import type { AppProps, AppState } from "@excalidraw/excalidraw/types";
@@ -9,7 +9,7 @@ import { COLOR_PALETTE } from "./colors";
 export const supportsResizeObserver =
   typeof window !== "undefined" && "ResizeObserver" in window;
 
-export const APP_NAME = "Excalidraw";
+export const APP_NAME = "ChalkAI";
 
 // distance when creating text before it's considered `autoResize: false`
 // we're using higher threshold so that clicks that end up being drags
@@ -191,13 +191,13 @@ export const THEME = {
 } as const;
 
 export const FRAME_STYLE = {
-  strokeColor: "#bbb" as ExcalidrawElement["strokeColor"],
-  strokeWidth: 2 as ExcalidrawElement["strokeWidth"],
-  strokeStyle: "solid" as ExcalidrawElement["strokeStyle"],
-  fillStyle: "solid" as ExcalidrawElement["fillStyle"],
-  roughness: 0 as ExcalidrawElement["roughness"],
-  roundness: null as ExcalidrawElement["roundness"],
-  backgroundColor: "transparent" as ExcalidrawElement["backgroundColor"],
+  strokeColor: "#bbb" as ChalkAIElement["strokeColor"],
+  strokeWidth: 2 as ChalkAIElement["strokeWidth"],
+  strokeStyle: "solid" as ChalkAIElement["strokeStyle"],
+  fillStyle: "solid" as ChalkAIElement["fillStyle"],
+  roughness: 0 as ChalkAIElement["roughness"],
+  roundness: null as ChalkAIElement["roundness"],
+  backgroundColor: "transparent" as ChalkAIElement["backgroundColor"],
   radius: 8,
   nameOffsetY: 3,
   nameColorLightTheme: "#999999",
@@ -228,7 +228,7 @@ export const COLOR_VOICE_CALL = "#a2f1a6";
 
 export const CANVAS_ONLY_ACTIONS = ["selectAll"];
 
-export const DEFAULT_GRID_SIZE = 20;
+export const DEFAULT_GRID_SIZE = 40;
 export const DEFAULT_GRID_STEP = 5;
 
 export const IMAGE_MIME_TYPES = {
@@ -406,14 +406,14 @@ export const STROKE_WIDTH = {
 } as const;
 
 export const DEFAULT_ELEMENT_PROPS: {
-  strokeColor: ExcalidrawElement["strokeColor"];
-  backgroundColor: ExcalidrawElement["backgroundColor"];
-  fillStyle: ExcalidrawElement["fillStyle"];
-  strokeWidth: ExcalidrawElement["strokeWidth"];
-  strokeStyle: ExcalidrawElement["strokeStyle"];
-  roughness: ExcalidrawElement["roughness"];
-  opacity: ExcalidrawElement["opacity"];
-  locked: ExcalidrawElement["locked"];
+  strokeColor: ChalkAIElement["strokeColor"];
+  backgroundColor: ChalkAIElement["backgroundColor"];
+  fillStyle: ChalkAIElement["fillStyle"];
+  strokeWidth: ChalkAIElement["strokeWidth"];
+  strokeStyle: ChalkAIElement["strokeStyle"];
+  roughness: ChalkAIElement["roughness"];
+  opacity: ChalkAIElement["opacity"];
+  locked: ChalkAIElement["locked"];
 } = {
   strokeColor: COLOR_PALETTE.black,
   backgroundColor: COLOR_PALETTE.transparent,

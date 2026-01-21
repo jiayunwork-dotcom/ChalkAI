@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 
 import { trackEvent } from "@excalidraw/excalidraw/analytics";
 import { Card } from "@excalidraw/excalidraw/components/Card";
-import { ExcalidrawLogo } from "@excalidraw/excalidraw/components/ExcalidrawLogo";
+import { ChalkAILogo } from "@excalidraw/excalidraw/components/ChalkAILogo";
 import { ToolButton } from "@excalidraw/excalidraw/components/ToolButton";
 import { MIME_TYPES, getFrame } from "@excalidraw/common";
 import {
@@ -17,7 +17,7 @@ import { useI18n } from "@excalidraw/excalidraw/i18n";
 
 import type {
   FileId,
-  NonDeletedExcalidrawElement,
+  NonDeletedChalkAIElement,
 } from "@excalidraw/element/types";
 import type {
   AppState,
@@ -29,8 +29,8 @@ import { FILE_UPLOAD_MAX_BYTES } from "../app_constants";
 import { encodeFilesForUpload } from "../data/FileManager";
 import { loadFirebaseStorage, saveFilesToFirebase } from "../data/firebase";
 
-export const exportToExcalidrawPlus = async (
-  elements: readonly NonDeletedExcalidrawElement[],
+export const exportToChalkAIPlus = async (
+  elements: readonly NonDeletedChalkAIElement[],
   appState: Partial<AppState>,
   files: BinaryFiles,
   name: string,
@@ -87,8 +87,8 @@ export const exportToExcalidrawPlus = async (
   );
 };
 
-export const ExportToExcalidrawPlus: React.FC<{
-  elements: readonly NonDeletedExcalidrawElement[];
+export const ExportToChalkAIPlus: React.FC<{
+  elements: readonly NonDeletedChalkAIElement[];
   appState: Partial<AppState>;
   files: BinaryFiles;
   name: string;
@@ -99,7 +99,7 @@ export const ExportToExcalidrawPlus: React.FC<{
   return (
     <Card color="primary">
       <div className="Card-icon">
-        <ExcalidrawLogo
+        <ChalkAILogo
           style={{
             [`--color-logo-icon` as any]: "#fff",
             width: "2.8rem",
@@ -107,7 +107,7 @@ export const ExportToExcalidrawPlus: React.FC<{
           }}
         />
       </div>
-      <h2>Excalidraw+</h2>
+      <h2>ChalkAI+</h2>
       <div className="Card-details">
         {t("exportDialog.excalidrawplus_description")}
       </div>
@@ -120,7 +120,7 @@ export const ExportToExcalidrawPlus: React.FC<{
         onClick={async () => {
           try {
             trackEvent("export", "eplus", `ui (${getFrame()})`);
-            await exportToExcalidrawPlus(elements, appState, files, name);
+            await exportToChalkAIPlus(elements, appState, files, name);
             onSuccess();
           } catch (error: any) {
             console.error(error);

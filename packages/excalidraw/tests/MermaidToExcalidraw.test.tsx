@@ -1,13 +1,13 @@
 import React from "react";
 import { expect } from "vitest";
 
-import { Excalidraw } from "../index";
+import { ChalkAI } from "../index";
 
-import { mockMermaidToExcalidraw } from "./helpers/mocks";
+import { mockMermaidToChalkAI } from "./helpers/mocks";
 import { getTextEditor, updateTextEditor } from "./queries/dom";
 import { render, waitFor } from "./test-utils";
 
-mockMermaidToExcalidraw({
+mockMermaidToChalkAI({
   mockRef: true,
   parseMermaidToExcalidraw: async (definition) => {
     const firstLine = definition.split("\n")[0];
@@ -77,10 +77,10 @@ mockMermaidToExcalidraw({
   },
 });
 
-describe("Test <MermaidToExcalidraw/>", () => {
+describe("Test <MermaidToChalkAI/>", () => {
   beforeEach(async () => {
     await render(
-      <Excalidraw
+      <ChalkAI
         initialData={{
           appState: {
             openDialog: { name: "ttd", tab: "mermaid" },

@@ -91,7 +91,7 @@
     "untitled": "অনামী",
     "name": "নাম",
     "yourName": "আপনার নাম",
-    "madeWithExcalidraw": "এক্সক্যালিড্র দ্বারা তৈরি",
+    "madeWithChalkAI": "এক্সক্যালিড্র দ্বারা তৈরি",
     "group": "দল গঠন করুন",
     "ungroup": "দল বিভেদ করুন",
     "collaborators": "সহযোগী",
@@ -312,7 +312,7 @@
     "laser": "",
     "hand": "",
     "extraTools": "",
-    "mermaidToExcalidraw": "",
+    "mermaidToChalkAI": "",
     "convertElementType": ""
   },
   "element": {

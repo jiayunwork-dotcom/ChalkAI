@@ -19,24 +19,22 @@
   --icon-green-fill-color: #{$color-green-9};
   --default-bg-color: #fff;
   --input-bg-color: #fff;
-  --input-border-color: #{$color-gray-4};
-  --input-hover-bg-color: #{$color-gray-1};
-  --input-label-color: #{$color-gray-7};
-  --island-bg-color: #ffffff;
-  --island-bg-color-alt: #fff;
-  --keybinding-color: var(--color-gray-40);
-  --link-color: #{$color-blue-7};
-  --link-color-hover: #{$color-blue-8};
-  --link-color-active: #{$color-blue-2};
-  --overlay-bg-color: #{color.adjust(#fff, $alpha: -0.12)};
+  --input-border-color: #000;
+  --input-hover-bg-color: #f5f5f5;
+  --input-label-color: #000;
+  --island-bg-color: rgba(255, 255, 255, 0.8);
+  --island-bg-color-alt: rgba(255, 255, 255, 0.9);
+  --keybinding-color: #666;
+  --link-color: #000;
+  --link-color-hover: #333;
+  --link-color-active: #000;
+  --overlay-bg-color: rgba(255, 255, 255, 0.4);
   --popup-bg-color: var(--island-bg-color);
-  --popup-secondary-bg-color: #{$color-gray-1};
+  --popup-secondary-bg-color: #f5f5f5;
   --popup-text-color: #000;
   --popup-text-inverted-color: #fff;
-  --select-highlight-color: #{$color-blue-5};
-  --shadow-island: 0px 0px 0.9310142993927002px 0px rgba(0, 0, 0, 0.17),
-    0px 0px 3.1270833015441895px 0px rgba(0, 0, 0, 0.08),
-    0px 7px 14px 0px rgba(0, 0, 0, 0.05);
+  --select-highlight-color: #eee;
+  --shadow-island: none;
 
   --button-hover-bg: var(--color-surface-high);
   --button-active-bg: var(--color-surface-high);
@@ -56,25 +54,13 @@
   --color-slider-track: hsl(240, 100%, 90%);
   --color-slider-thumb: var(--color-gray-80);
 
-  --modal-shadow: 0px 100px 80px rgba(0, 0, 0, 0.07),
-    0px 41.7776px 33.4221px rgba(0, 0, 0, 0.0503198),
-    0px 22.3363px 17.869px rgba(0, 0, 0, 0.0417275),
-    0px 12.5216px 10.0172px rgba(0, 0, 0, 0.035),
-    0px 6.6501px 5.32008px rgba(0, 0, 0, 0.0282725),
-    0px 2.76726px 2.21381px rgba(0, 0, 0, 0.0196802);
+  --modal-shadow: none;
   --avatar-border-color: var(--color-gray-20);
-  --sidebar-shadow: 0px 100px 80px rgba(0, 0, 0, 0.07),
-    0px 41.7776px 33.4221px rgba(0, 0, 0, 0.0503198),
-    0px 22.3363px 17.869px rgba(0, 0, 0, 0.0417275),
-    0px 12.5216px 10.0172px rgba(0, 0, 0, 0.035),
-    0px 6.6501px 5.32008px rgba(0, 0, 0, 0.0282725),
-    0px 2.76726px 2.21381px rgba(0, 0, 0, 0.0196802);
+  --sidebar-shadow: none;
   --sidebar-border-color: var(--color-surface-high);
   --sidebar-bg-color: var(--island-bg-color);
-  --library-dropdown-shadow: 0px 15px 6px rgba(0, 0, 0, 0.01),
-    0px 8px 5px rgba(0, 0, 0, 0.05), 0px 4px 4px rgba(0, 0, 0, 0.09),
-    0px 1px 2px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
-  --chat-msg-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --library-dropdown-shadow: none;
+  --chat-msg-shadow: none;
 
   --space-factor: 0.25rem;
   --text-primary-color: var(--color-on-surface);
@@ -83,12 +69,12 @@
 
   --color-icon-white: #fff;
 
-  --color-primary: #6965db;
-  --color-primary-darker: #5b57d1;
-  --color-primary-darkest: #4a47b1;
-  --color-primary-light: #e3e2fe;
-  --color-primary-light-darker: #d7d5ff;
-  --color-primary-hover: #5753d0;
+  --color-primary: #000;
+  --color-primary-darker: #111;
+  --color-primary-darkest: #000;
+  --color-primary-light: #eee;
+  --color-primary-light-darker: #ddd;
+  --color-primary-hover: #222;
 
   --color-gray-10: #f5f5f5;
   --color-gray-20: #ebebeb;
@@ -148,11 +134,11 @@
   --border-radius-md: 0.375rem;
   --border-radius-lg: 0.5rem;
 
-  --color-surface-high: #f1f0ff;
-  --color-surface-mid: #f6f6f9;
-  --color-surface-low: #ececf4;
-  --color-surface-lowest: #ffffff;
-  --color-on-surface: #1b1b1f;
+  --color-surface-high: #f5f5f5;
+  --color-surface-mid: #eee;
+  --color-surface-low: #ddd;
+  --color-surface-lowest: #fff;
+  --color-on-surface: #000;
   --color-brand-hover: #5753d0;
   --color-on-primary-container: #030064;
   --color-surface-primary-container: #e0dfff;
@@ -196,30 +182,23 @@
     --dropdown-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="292.4" height="292.4" viewBox="0 0 292 292"><path fill="%23ced4da" d="M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z"/></svg>');
     --focus-highlight-color: #{$color-blue-6};
     --icon-green-fill-color: #{$color-green-4};
-    --default-bg-color: #121212;
-    --input-bg-color: #121212;
-    --input-border-color: #2e2e2e;
-    --input-hover-bg-color: #181818;
-    --input-label-color: #{$color-gray-2};
-    --island-bg-color: #232329;
-    --island-bg-color-alt: hsl(240, 12%, 12%);
-    --keybinding-color: var(--color-gray-60);
-    --link-color: #{$color-blue-4};
-    --overlay-bg-color: #{color.adjust($color-gray-8, $alpha: -0.88)};
-    --popup-secondary-bg-color: #222;
-    --popup-text-color: #{$color-gray-4};
-    --popup-text-inverted-color: #2c2c2c;
-    --select-highlight-color: #{$color-blue-4};
-    --shadow-island: 0px 0px 0.9310142993927002px 0px rgba(0, 0, 0, 0.17),
-      0px 0px 3.1270833015441895px 0px rgba(0, 0, 0, 0.08),
-      0px 7px 14px 0px rgba(0, 0, 0, 0.05);
+    --default-bg-color: #000;
+    --input-bg-color: #000;
+    --input-border-color: #fff;
+    --input-hover-bg-color: #111;
+    --input-label-color: #fff;
+    --island-bg-color: rgba(0, 0, 0, 0.7);
+    --island-bg-color-alt: rgba(0, 0, 0, 0.8);
+    --keybinding-color: #aaa;
+    --link-color: #fff;
+    --overlay-bg-color: rgba(0, 0, 0, 0.6);
+    --popup-secondary-bg-color: #111;
+    --popup-text-color: #fff;
+    --popup-text-inverted-color: #000;
+    --select-highlight-color: #222;
+    --shadow-island: none;
 
-    --modal-shadow: 0px 100px 80px rgba(0, 0, 0, 0.07),
-      0px 41.7776px 33.4221px rgba(0, 0, 0, 0.0503198),
-      0px 22.3363px 17.869px rgba(0, 0, 0, 0.0417275),
-      0px 12.5216px 10.0172px rgba(0, 0, 0, 0.035),
-      0px 6.6501px 5.32008px rgba(0, 0, 0, 0.0282725),
-      0px 2.76726px 2.21381px rgba(0, 0, 0, 0.0196802);
+    --modal-shadow: none;
     --avatar-border-color: var(--color-gray-85);
 
     --scrollbar-thumb: #{$color-gray-8};
@@ -232,12 +211,12 @@
 
     --color-icon-white: var(--color-gray-90);
 
-    --color-primary: #a8a5ff;
-    --color-primary-darker: #b2aeff;
-    --color-primary-darkest: #beb9ff;
-    --color-primary-light: #4f4d6f;
-    --color-primary-light-darker: #43415e;
-    --color-primary-hover: #bbb8ff;
+    --color-primary: #fff;
+    --color-primary-darker: #eee;
+    --color-primary-darkest: #ddd;
+    --color-primary-light: #222;
+    --color-primary-light-darker: #333;
+    --color-primary-hover: #eee;
 
     --color-disabled: var(--color-gray-70);
 
@@ -267,11 +246,11 @@
 
     --color-logo-text: #e2dfff;
 
-    --color-surface-high: #2e2d39;
-    --color-surface-low: hsl(240, 8%, 15%);
-    --color-surface-mid: hsl(240 6% 10%);
-    --color-surface-lowest: hsl(0, 0%, 7%);
-    --color-on-surface: #e3e3e8;
+    --color-surface-high: #111;
+    --color-surface-low: #222;
+    --color-surface-mid: #000;
+    --color-surface-lowest: #000;
+    --color-on-surface: #fff;
     --color-brand-hover: #bbb8ff;
     --color-on-primary-container: #e0dfff;
     --color-surface-primary-container: #403e6a;

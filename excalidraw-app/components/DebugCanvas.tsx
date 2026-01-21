@@ -33,10 +33,10 @@ import type {
 } from "@excalidraw/element/visualdebug";
 import type {
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
+  ChalkAIArrowElement,
+  ChalkAIBindableElement,
   FixedPointBinding,
-  OrderedExcalidrawElement,
+  OrderedChalkAIElement,
 } from "@excalidraw/element/types";
 
 import { STORAGE_KEYS } from "../app_constants";
@@ -144,7 +144,7 @@ const _renderBinding = (
 
   const bindable = elementsMap.get(
     binding.elementId,
-  ) as ExcalidrawBindableElement;
+  ) as ChalkAIBindableElement;
   const [x, y] = getGlobalFixedPointForBindableElement(
     binding.fixedPoint,
     bindable,
@@ -179,7 +179,7 @@ const _renderBindableBinding = (
 ) => {
   const bindable = elementsMap.get(
     binding.elementId,
-  ) as ExcalidrawBindableElement;
+  ) as ChalkAIBindableElement;
   if (!binding.fixedPoint) {
     console.warn("Binding must have a fixedPoint");
     return;
@@ -210,7 +210,7 @@ const _renderBindableBinding = (
 
 const renderBindings = (
   context: CanvasRenderingContext2D,
-  elements: readonly OrderedExcalidrawElement[],
+  elements: readonly OrderedChalkAIElement[],
   zoom: number,
 ) => {
   const elementsMap = arrayToMap(elements);
@@ -269,7 +269,7 @@ const renderBindings = (
 
         const arrow = elementsMap.get(
           boundElement.id,
-        ) as ExcalidrawArrowElement;
+        ) as ChalkAIArrowElement;
 
         if (arrow && arrow.startBinding?.elementId === element.id) {
           _renderBindableBinding(
@@ -333,7 +333,7 @@ const render = (
 const _debugRenderer = (
   canvas: HTMLCanvasElement,
   appState: AppState,
-  elements: readonly OrderedExcalidrawElement[],
+  elements: readonly OrderedChalkAIElement[],
   scale: number,
 ) => {
   const [normalizedWidth, normalizedHeight] = getNormalizedCanvasDimensions(
@@ -409,7 +409,7 @@ export const debugRenderer = throttleRAF(
   (
     canvas: HTMLCanvasElement,
     appState: AppState,
-    elements: readonly OrderedExcalidrawElement[],
+    elements: readonly OrderedChalkAIElement[],
     scale: number,
   ) => {
     _debugRenderer(canvas, appState, elements, scale);

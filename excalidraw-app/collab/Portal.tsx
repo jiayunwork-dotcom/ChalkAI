@@ -5,7 +5,7 @@ import { newElementWith } from "@excalidraw/element";
 import throttle from "lodash.throttle";
 
 import type { UserIdleState } from "@excalidraw/common";
-import type { OrderedExcalidrawElement } from "@excalidraw/element/types";
+import type { OrderedChalkAIElement } from "@excalidraw/element/types";
 import type {
   OnUserFollowedPayload,
   SocketId,
@@ -17,7 +17,7 @@ import { isSyncableElement } from "../data";
 import type {
   SocketUpdateData,
   SocketUpdateDataSource,
-  SyncableExcalidrawElement,
+  SyncableChalkAIElement,
 } from "../data";
 import type { TCollabClass } from "./Collab";
 import type { Socket } from "socket.io-client";
@@ -141,7 +141,7 @@ class Portal {
 
   broadcastScene = async (
     updateType: WS_SUBTYPES.INIT | WS_SUBTYPES.UPDATE,
-    elements: readonly OrderedExcalidrawElement[],
+    elements: readonly OrderedChalkAIElement[],
     syncAll: boolean,
   ) => {
     if (updateType === WS_SUBTYPES.INIT && !syncAll) {
@@ -161,7 +161,7 @@ class Portal {
         acc.push(element);
       }
       return acc;
-    }, [] as SyncableExcalidrawElement[]);
+    }, [] as SyncableChalkAIElement[]);
 
     const data: SocketUpdateDataSource[typeof updateType] = {
       type: updateType,

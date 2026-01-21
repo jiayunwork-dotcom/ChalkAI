@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 
 import { EVENT, KEYS, rgbToHex } from "@excalidraw/common";
 
-import type { ExcalidrawElement } from "@excalidraw/element/types";
+import type { ChalkAIElement } from "@excalidraw/element/types";
 
 import { useUIAppState } from "../context/ui-appState";
 import { atom } from "../editor-jotai";
@@ -12,7 +12,7 @@ import { useOutsideClick } from "../hooks/useOutsideClick";
 import { useStable } from "../hooks/useStable";
 import { getSelectedElements } from "../scene";
 
-import { useApp, useExcalidrawContainer, useExcalidrawElements } from "./App";
+import { useApp, useChalkAIContainer, useChalkAIElements } from "./App";
 
 import "./EyeDropper.scss";
 
@@ -40,7 +40,7 @@ export const EyeDropper: React.FC<{
   onChange: (
     type: ColorPickerType,
     color: string,
-    selectedElements: ExcalidrawElement[],
+    selectedElements: ChalkAIElement[],
     event: { altKey: boolean },
   ) => void;
   colorPickerType: EyeDropperProperties["colorPickerType"];
@@ -50,7 +50,7 @@ export const EyeDropper: React.FC<{
     parentSelector: ".excalidraw-eye-dropper-container",
   });
   const appState = useUIAppState();
-  const elements = useExcalidrawElements();
+  const elements = useChalkAIElements();
   const app = useApp();
 
   const selectedElements = getSelectedElements(elements, appState);
@@ -63,7 +63,7 @@ export const EyeDropper: React.FC<{
     selectedElements,
   });
 
-  const { container: excalidrawContainer } = useExcalidrawContainer();
+  const { container: excalidrawContainer } = useChalkAIContainer();
 
   useEffect(() => {
     const colorPreviewDiv = ref.current;
