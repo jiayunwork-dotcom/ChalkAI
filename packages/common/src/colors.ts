@@ -92,7 +92,7 @@ export const applyDarkModeFilter = (color: string): string => {
   // order of operations matters
   // (corresponds to "filter: invert(invertPercent) hue-rotate(hueDegrees)" in css)
   const rgb = tc.toRgb();
-  const inverted = cssInvert(rgb.r, rgb.g, rgb.b, 93);
+  const inverted = cssInvert(rgb.r, rgb.g, rgb.b, 100);
   const rotated = cssHueRotate(
     inverted.r,
     inverted.g,
@@ -142,7 +142,7 @@ export const DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX = 1;
 
 export const COLOR_PALETTE = {
   transparent: "transparent",
-  black: "#1e1e1e",
+  black: "#000000",
   white: "#ffffff",
   // open-color from https://github.com/yeun/open-color/blob/master/open-color.js
   // corresponds to indexes [0,2,4,6,8] (weights: 50, 200, 400, 600, 800)

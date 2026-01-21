@@ -228,8 +228,8 @@ export const COLOR_VOICE_CALL = "#a2f1a6";
 
 export const CANVAS_ONLY_ACTIONS = ["selectAll"];
 
-export const DEFAULT_GRID_SIZE = 40;
-export const DEFAULT_GRID_STEP = 5;
+export const DEFAULT_GRID_SIZE = 80;
+export const DEFAULT_GRID_STEP = 1;
 
 export const IMAGE_MIME_TYPES = {
   svg: "image/svg+xml",

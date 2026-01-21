@@ -86,7 +86,7 @@
   --color-gray-80: #3d3d3d;
   --color-gray-85: #242424;
   --color-gray-90: #1e1e1e;
-  --color-gray-100: #121212;
+  --color-gray-100: #000000;
 
   --color-disabled: var(--color-gray-40);
 
@@ -168,7 +168,7 @@
   }
 
   &.theme--dark {
-    --theme-filter: invert(93%) hue-rotate(180deg);
+    --theme-filter: invert(100%) hue-rotate(180deg);
     --button-destructive-bg-color: #5a0000;
     --button-destructive-color: #{$color-red-3};
 

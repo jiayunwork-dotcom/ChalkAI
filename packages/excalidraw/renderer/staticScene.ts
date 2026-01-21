@@ -96,40 +96,27 @@ const strokeGrid = (
     context.lineWidth = lineWidth;
     const lineDash = [lineWidth * 3, spaceWidth + (lineWidth + spaceWidth)];
 
-    context.beginPath();
-    context.setLineDash([]);
-    // schoolish vertical lines (mostly invisible except the red margin)
+    // schoolish vertical lines (ONLY the red margin)
     const isMargin = Math.round(x - scrollX) === gridSize * 2;
-    context.strokeStyle = isMargin
-      ? "rgba(255, 0, 0, 0.5)"
-      : theme === THEME.LIGHT
-        ? "#f0f0f0"
-        : "#111";
-    context.lineWidth = isMargin ? 2 / zoom.value : lineWidth;
-    context.moveTo(x, offsetY - gridSize);
-    context.lineTo(x, Math.ceil(offsetY + height + gridSize * 2));
-    context.stroke();
+    if (isMargin) {
+      context.beginPath();
+      context.setLineDash([]);
+      context.strokeStyle = "rgba(255, 0, 0, 0.5)";
+      context.lineWidth = 2 / zoom.value;
+      context.moveTo(x, offsetY - gridSize);
+      context.lineTo(x, Math.ceil(offsetY + height + gridSize * 2));
+      context.stroke();
+    }
   }
 
   for (let y = offsetY; y < offsetY + height + gridSize * 2; y += gridSize) {
-    const isBold =
-      gridStep > 1 && Math.round(y - scrollY) % (gridStep * gridSize) === 0;
-    if (!isBold && actualGridSize < 10) {
-      continue;
-    }
-
-    const lineWidth = Math.min(1 / zoom.value, isBold ? 4 : 1);
-    context.lineWidth = lineWidth;
-    const lineDash = [lineWidth * 3, spaceWidth + (lineWidth + spaceWidth)];
-
+    context.lineWidth = 1 / zoom.value;
     context.beginPath();
     context.setLineDash([]);
-    // schoolish notebook blue horizontal lines
-    context.strokeStyle = isBold
-      ? GridLineColor[theme].bold
-      : theme === THEME.LIGHT
-        ? "#d0e0ff" // subtle blue
-        : "#222";
+    // schoolish notebook blue horizontal lines (ruled)
+    context.strokeStyle = theme === THEME.LIGHT
+      ? "#d0e0ff" // subtle blue
+      : "#333"; // slightly brighter for dark mode
     context.moveTo(offsetX - gridSize, y);
     context.lineTo(Math.ceil(offsetX + width + gridSize * 2), y);
     context.stroke();
