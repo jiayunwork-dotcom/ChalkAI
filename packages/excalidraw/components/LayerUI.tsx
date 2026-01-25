@@ -62,9 +62,11 @@ import { ImageExportDialog } from "./ImageExportDialog";
 import { Island } from "./Island";
 import { JSONExportDialog } from "./JSONExportDialog";
 import { LaserPointerButton } from "./LaserPointerButton";
+import { AIChatPanel, AIChatTrigger, AIOCRTrigger } from "./AIChatPanel";
 
 import "./LayerUI.scss";
 import "./Toolbar.scss";
+import "./AIChatPanel/AITriggers.scss";
 
 import type { ActionManager } from "../actions/manager";
 
@@ -118,10 +120,7 @@ const DefaultMainMenu: React.FC<{
       <MainMenu.DefaultItems.SearchMenu />
       <MainMenu.DefaultItems.Help />
       <MainMenu.DefaultItems.ClearCanvas />
-      <MainMenu.Separator />
-      <MainMenu.Group title="ChalkAI links">
-        <MainMenu.DefaultItems.Socials />
-      </MainMenu.Group>
+
       <MainMenu.Separator />
       <MainMenu.DefaultItems.ToggleTheme />
       <MainMenu.DefaultItems.ChangeCanvasBackground />
@@ -186,6 +185,8 @@ const LayerUI = ({
   const TunnelsJotaiProvider = tunnels.tunnelsJotai.Provider;
 
   const [eyeDropperState, setEyeDropperState] = useAtom(activeEyeDropperAtom);
+
+  const [isAIChatOpen, setIsAIChatOpen] = React.useState(false);
 
   const renderJSONExportDialog = () => {
     if (!UIOptions.canvasActions.export) {
@@ -404,6 +405,16 @@ const LayerUI = ({
       {appState.openDialog?.name === "ttd" && <TTDDialog __fallback />}
       {/* ------------------------------------------------------------------ */}
 
+      {/* AI Chat Panel */}
+      <AIChatPanel isOpen={isAIChatOpen} onClose={() => setIsAIChatOpen(false)} />
+      <div className={clsx("ai-triggers-container", { "ai-triggers-container--hidden": isAIChatOpen })}>
+        <AIChatTrigger onClick={() => setIsAIChatOpen(!isAIChatOpen)} isOpen={false} />
+        <AIOCRTrigger onClick={() => {
+          app.setActiveTool({ type: "lasso" });
+          setAppState({ isAIOCRActive: true });
+        }} />
+      </div>
+
       {appState.isLoading && <LoadingMessage delay={250} />}
       {appState.errorMessage && (
         <ErrorDialog onClose={() => setAppState({ errorMessage: null })}>
@@ -511,13 +522,14 @@ const LayerUI = ({
         <>
           <div
             className="layer-ui__wrapper"
-            style={
-              appState.openSidebar &&
+            style={{
+              width: `calc(100% - ${appState.openSidebar &&
                 isSidebarDocked &&
                 editorInterface.canFitSidebar
-                ? { width: `calc(100% - var(--right-sidebar-width))` }
-                : {}
-            }
+                ? "var(--right-sidebar-width)"
+                : "0px"
+                } - ${isAIChatOpen ? "380px" : "0px"})`,
+            }}
           >
             {renderWelcomeScreen && <tunnels.WelcomeScreenCenterTunnel.Out />}
             {!appState.viewModeEnabled &&
@@ -542,12 +554,6 @@ const LayerUI = ({
                               "App-toolbar--compact": isCompactStylesPanel,
                             })}
                           >
-                            <HintViewer
-                              appState={appState}
-                              isMobile={editorInterface.formFactor === "phone"}
-                              editorInterface={editorInterface}
-                              app={app}
-                            />
                             <Stack.Row gap={spacing.toolbarInnerRowGap}>
                               <PenModeButton
                                 zenModeEnabled={appState.zenModeEnabled}

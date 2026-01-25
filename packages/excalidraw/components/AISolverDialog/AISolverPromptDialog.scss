@@ -1,0 +1,363 @@
+.ai-solver-dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-solver-prompt-dialog {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    width: 90%;
+    max-width: 480px;
+    animation: slideUp 0.3s ease-out;
+    overflow: hidden;
+
+    .excalidraw.theme--dark & {
+        background: rgba(30, 30, 30, 0.95);
+        box-shadow:
+            0 25px 50px -12px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+}
+
+.ai-solver-prompt-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    .excalidraw.theme--dark & {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a1a2e;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .excalidraw.theme--dark & {
+            color: #fff;
+        }
+
+        &::before {
+            content: "✨";
+            font-size: 16px;
+        }
+    }
+}
+
+.ai-solver-prompt-dialog__close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: #666;
+
+    &:hover:not(:disabled) {
+        background: rgba(0, 0, 0, 0.1);
+        color: #333;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .excalidraw.theme--dark & {
+        background: rgba(255, 255, 255, 0.1);
+        color: #aaa;
+
+        &:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.ai-solver-prompt-dialog__content {
+    padding: 20px;
+}
+
+.ai-solver-prompt-dialog__ocr-summary {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: rgba(105, 101, 219, 0.08);
+    border-radius: 10px;
+    border: 1px solid rgba(105, 101, 219, 0.15);
+
+    .excalidraw.theme--dark & {
+        background: rgba(105, 101, 219, 0.15);
+        border-color: rgba(105, 101, 219, 0.25);
+    }
+}
+
+.ocr-summary-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6965db;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+
+    .excalidraw.theme--dark & {
+        color: #8b87f0;
+    }
+}
+
+.ocr-summary-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.ocr-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: rgba(105, 101, 219, 0.12);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5b57c5;
+
+    .excalidraw.theme--dark & {
+        background: rgba(105, 101, 219, 0.2);
+        color: #a5a2f0;
+    }
+}
+
+.ocr-summary-text {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.4;
+    font-style: italic;
+    border-top: 1px solid rgba(105, 101, 219, 0.15);
+    padding-top: 8px;
+    margin-top: 4px;
+
+    .excalidraw.theme--dark & {
+        color: #aaa;
+        border-top-color: rgba(105, 101, 219, 0.25);
+    }
+}
+
+.ai-solver-prompt-dialog__input-section {
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+
+        .excalidraw.theme--dark & {
+            color: #ddd;
+        }
+    }
+}
+
+.ai-solver-prompt-dialog__textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    transition: all 0.15s ease;
+    background: #fff;
+    color: #1a1a2e;
+
+    &:focus {
+        outline: none;
+        border-color: #6965db;
+        box-shadow: 0 0 0 3px rgba(105, 101, 219, 0.15);
+    }
+
+    &::placeholder {
+        color: #999;
+    }
+
+    &:disabled {
+        background: rgba(0, 0, 0, 0.03);
+        cursor: not-allowed;
+    }
+
+    .excalidraw.theme--dark & {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #fff;
+
+        &:focus {
+            border-color: #8b87f0;
+            box-shadow: 0 0 0 3px rgba(105, 101, 219, 0.25);
+        }
+
+        &::placeholder {
+            color: #666;
+        }
+
+        &:disabled {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    }
+}
+
+.ai-solver-prompt-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.02);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+    .excalidraw.theme--dark & {
+        background: rgba(255, 255, 255, 0.02);
+        border-top-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.ai-solver-prompt-dialog__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+    min-width: 100px;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &--cancel {
+        background: rgba(0, 0, 0, 0.05);
+        color: #666;
+
+        &:hover:not(:disabled) {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .excalidraw.theme--dark & {
+            background: rgba(255, 255, 255, 0.08);
+            color: #aaa;
+
+            &:hover:not(:disabled) {
+                background: rgba(255, 255, 255, 0.12);
+            }
+        }
+    }
+
+    &--submit {
+        background: linear-gradient(135deg, #6965db 0%, #5b57c5 100%);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(105, 101, 219, 0.3);
+
+        &:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(105, 101, 219, 0.4);
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+    }
+}
+
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 3px;
+
+    span {
+        width: 5px;
+        height: 5px;
+        background: currentColor;
+        border-radius: 50%;
+        animation: loadingDot 1.4s infinite ease-in-out both;
+
+        &:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+    }
+}
+
+@keyframes loadingDot {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

@@ -18,7 +18,6 @@ export const AppFooter = React.memo(
           }}
         >
           {isVisualDebuggerEnabled() && <DebugFooter onChange={onChange} />}
-          {!isChalkAIPlusSignedUser && <EncryptedIcon />}
         </div>
       </Footer>
     );

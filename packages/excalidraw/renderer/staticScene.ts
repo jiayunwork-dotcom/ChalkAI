@@ -116,7 +116,7 @@ const strokeGrid = (
     // schoolish notebook blue horizontal lines (ruled)
     context.strokeStyle = theme === THEME.LIGHT
       ? "#d0e0ff" // subtle blue
-      : "#333"; // slightly brighter for dark mode
+      : "#1a1a1a"; // very subtle for dark mode
     context.moveTo(offsetX - gridSize, y);
     context.lineTo(Math.ceil(offsetX + width + gridSize * 2), y);
     context.stroke();

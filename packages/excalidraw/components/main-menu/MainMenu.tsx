@@ -52,7 +52,7 @@ const MainMenu = Object.assign(
               onSelect={composeEventHandlers(onSelect, () => {
                 setAppState({ openMenu: null });
               })}
-              placement="bottom"
+              placement="top"
               className={
                 editorInterface.formFactor === "phone"
                   ? "main-menu-dropdown"

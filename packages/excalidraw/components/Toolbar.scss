@@ -10,8 +10,8 @@
     height: 48px;
     border: none !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
-    background-color: rgba(0, 0, 0, 0.6) !important;
-    backdrop-filter: blur(10px) saturate(140%) !important;
+    background-color: var(--island-bg-color) !important;
+    backdrop-filter: blur(10px) !important;
 
     .Stack {
       gap: 12px !important;
@@ -70,9 +70,10 @@
   }
 
   .App-toolbar__extra-tools-dropdown {
-    margin-top: 0.375rem;
+    margin-bottom: 0.375rem;
     right: 0;
     min-width: 11.875rem;
     z-index: 1;
+    bottom: 100%;
   }
 }

@@ -139,6 +139,14 @@ import DebugCanvas, {
 } from "./components/DebugCanvas";
 import { AIComponents } from "./components/AI";
 import { ChalkAIPlusIframeExport } from "./ChalkAIPlusIframeExport";
+import { OCRResultsPanel } from "@excalidraw/excalidraw/components/OCRResultsPanel";
+import {
+  analyzeSelection,
+  type OCRResult,
+} from "@excalidraw/excalidraw/services/ocrService";
+import { exportToBlob } from "@excalidraw/excalidraw";
+import { getDataURL } from "@excalidraw/excalidraw/data/blob";
+import { MIME_TYPES } from "@excalidraw/excalidraw";
 
 import "./index.scss";
 
@@ -358,11 +366,11 @@ const initializeScene = async (opts: {
   } else if (scene) {
     return isExternalScene && jsonBackendMatch
       ? {
-          scene,
-          isExternalScene,
-          id: jsonBackendMatch[1],
-          key: jsonBackendMatch[2],
-        }
+        scene,
+        isExternalScene,
+        id: jsonBackendMatch[1],
+        key: jsonBackendMatch[2],
+      }
       : { scene, isExternalScene: false };
   }
   return { scene: null, isExternalScene: false };
@@ -431,6 +439,73 @@ const ChalkAIWrapper = () => {
       }
       forceRefresh((prev) => !prev);
     }
+  }, [excalidrawAPI]);
+
+  // OCR Specialist Feature Integration
+  const [ocrResult, setOcrResult] = useState<OCRResult | null>(null);
+  const [isOCRLoading, setIsOCRLoading] = useState(false);
+  const [isOCRVisible, setIsOCRVisible] = useState(false);
+
+  useEffect(() => {
+    if (!excalidrawAPI) {
+      return;
+    }
+
+    const handleLassoEnd = async (selectedIds: string[]) => {
+      if (selectedIds.length === 0) return;
+
+      const appState = excalidrawAPI.getAppState();
+      if (!appState.isAIOCRActive) {
+        return;
+      }
+
+      setIsOCRVisible(true);
+      setIsOCRLoading(true);
+      setOcrResult(null);
+
+      try {
+        const elements = excalidrawAPI.getSceneElements().filter((el) =>
+          selectedIds.includes(el.id)
+        );
+
+        const appState = excalidrawAPI.getAppState();
+        const exportOpts = {
+          elements,
+          appState: {
+            ...appState,
+            exportBackground: true,
+            viewBackgroundColor: appState.viewBackgroundColor,
+          },
+          files: excalidrawAPI.getFiles(),
+          mimeType: MIME_TYPES.png,
+        };
+
+        const blob = await exportToBlob(exportOpts);
+        const dataURL = await getDataURL(blob);
+
+        // Remove the data:image/png;base64, prefix
+        const base64Image = dataURL.replace(/^data:image\/(png|jpeg);base64,/, "");
+
+        const result = await analyzeSelection(base64Image);
+        setOcrResult(result);
+      } catch (error) {
+        console.error("OCR Analysis failed:", error);
+        setOcrResult({
+          extracted_text: { raw_text: "Error analyzing selection", structured_elements: [] },
+          visual_elements: [],
+          overall_structure: "error",
+          user_intent: "unknown",
+          domain: "unknown",
+          completeness: "unknown",
+          special_notes: "Failed to process the selection. Please try again.",
+        });
+      } finally {
+        setIsOCRLoading(false);
+      }
+    };
+
+    // Use the exposed API to subscribe to lasso end events
+    return excalidrawAPI.onLassoEnd(handleLassoEnd);
   }, [excalidrawAPI]);
 
   useEffect(() => {
@@ -800,8 +875,7 @@ const ChalkAIWrapper = () => {
     keywords: ["plus", "cloud", "server"],
     perform: () => {
       window.open(
-        `${
-          import.meta.env.VITE_APP_PLUS_LP
+        `${import.meta.env.VITE_APP_PLUS_LP
         }/plus?utm_source=excalidraw&utm_medium=app&utm_content=command_palette`,
         "_blank",
       );
@@ -823,8 +897,7 @@ const ChalkAIWrapper = () => {
     ],
     perform: () => {
       window.open(
-        `${
-          import.meta.env.VITE_APP_PLUS_APP
+        `${import.meta.env.VITE_APP_PLUS_APP
         }?utm_source=excalidraw&utm_medium=app&utm_content=command_palette`,
         "_blank",
       );
@@ -849,30 +922,7 @@ const ChalkAIWrapper = () => {
             toggleTheme: true,
             export: {
               onExportToBackend,
-              renderCustomUI: excalidrawAPI
-                ? (elements, appState, files) => {
-                    return (
-                      <ExportToChalkAIPlus
-                        elements={elements}
-                        appState={appState}
-                        files={files}
-                        name={excalidrawAPI.getName()}
-                        onError={(error) => {
-                          excalidrawAPI?.updateScene({
-                            appState: {
-                              errorMessage: error.message,
-                            },
-                          });
-                        }}
-                        onSuccess={() => {
-                          excalidrawAPI.updateScene({
-                            appState: { openDialog: null },
-                          });
-                        }}
-                      />
-                    );
-                  }
-                : undefined,
+              renderCustomUI: undefined,
             },
           },
         }}
@@ -889,11 +939,7 @@ const ChalkAIWrapper = () => {
 
           return (
             <div className="excalidraw-ui-top-right">
-              {excalidrawAPI?.getEditorInterface().formFactor === "desktop" && (
-                <ChalkAIPlusPromoBanner
-                  isSignedIn={isChalkAIPlusSignedUser}
-                />
-              )}
+
 
               {collabError.message && <CollabError collabError={collabError} />}
               <LiveCollaborationTrigger
@@ -928,22 +974,7 @@ const ChalkAIWrapper = () => {
         <OverwriteConfirmDialog>
           <OverwriteConfirmDialog.Actions.ExportToImage />
           <OverwriteConfirmDialog.Actions.SaveToDisk />
-          {excalidrawAPI && (
-            <OverwriteConfirmDialog.Action
-              title={t("overwriteConfirm.action.excalidrawPlus.title")}
-              actionLabel={t("overwriteConfirm.action.excalidrawPlus.button")}
-              onClick={() => {
-                exportToChalkAIPlus(
-                  excalidrawAPI.getSceneElements(),
-                  excalidrawAPI.getAppState(),
-                  excalidrawAPI.getFiles(),
-                  excalidrawAPI.getName(),
-                );
-              }}
-            >
-              {t("overwriteConfirm.action.excalidrawPlus.description")}
-            </OverwriteConfirmDialog.Action>
-          )}
+
         </OverwriteConfirmDialog>
         <AppFooter onChange={() => excalidrawAPI?.refresh()} />
         {excalidrawAPI && <AIComponents excalidrawAPI={excalidrawAPI} />}
@@ -1135,11 +1166,11 @@ const ChalkAIWrapper = () => {
             },
             ...(isChalkAIPlusSignedUser
               ? [
-                  {
-                    ...ChalkAIPlusAppCommand,
-                    label: "Sign in / Go to ChalkAI+",
-                  },
-                ]
+                {
+                  ...ChalkAIPlusAppCommand,
+                  label: "Sign in / Go to ChalkAI+",
+                },
+              ]
               : [ChalkAIPlusCommand, ChalkAIPlusAppCommand]),
 
             {
@@ -1189,6 +1220,14 @@ const ChalkAIWrapper = () => {
             appState={excalidrawAPI.getAppState()}
             scale={window.devicePixelRatio}
             ref={debugCanvasRef}
+          />
+        )}
+        {isOCRVisible && (
+          <OCRResultsPanel
+            result={ocrResult}
+            isLoading={isOCRLoading}
+            isVisible={isOCRVisible}
+            onClose={() => setIsOCRVisible(false)}
           />
         )}
       </ChalkAI>

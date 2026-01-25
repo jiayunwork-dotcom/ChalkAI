@@ -498,7 +498,7 @@ body.excalidraw-cursor-resize * {
     padding: 10px 20px;
     position: absolute;
     left: 50%;
-    bottom: 30px;
+    top: 30px;
     transform: translateX(-50%);
     pointer-events: var(--ui-pointerEvents);
     font-family: inherit;
@@ -553,8 +553,8 @@ body.excalidraw-cursor-resize * {
     }
 
     .scroll-back-to-content {
-      bottom: calc(100px + var(--sab, 0));
-      z-index: -1;
+      top: calc(100px + var(--sat, 0));
+      z-index: var(--zIndex-layerUI);
     }
   }
 

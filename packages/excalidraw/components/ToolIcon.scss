@@ -195,8 +195,8 @@
     }
 
     .ToolIcon_type_radio:checked+.ToolIcon__icon {
-      background: rgba(255, 255, 255, 0.2) !important;
-      color: #fff !important;
+      background: var(--select-highlight-color) !important;
+      color: var(--icon-fill-color) !important;
     }
 
     .ToolIcon__LaserPointer .ToolIcon__icon,

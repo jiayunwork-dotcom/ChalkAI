@@ -94,6 +94,7 @@ export const ToolPopover = ({
         className="tool-popover-content"
         sideOffset={SIDE_OFFSET}
         collisionBoundary={container ?? undefined}
+        side="top"
       >
         {options.map(({ type, icon, title }) => (
           <ToolButton
