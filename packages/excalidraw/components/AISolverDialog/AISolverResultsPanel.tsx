@@ -122,7 +122,7 @@ export const AISolverResultsPanel: React.FC<AISolverResultsPanelProps> = ({
                 )}
 
                 {/* Content Structure - Elements */}
-                {content_structure.main_elements && content_structure.main_elements.length > 0 && (
+                {content_structure?.main_elements && content_structure.main_elements.length > 0 && (
                     <div className="results-section results-section--structure">
                         <h4>Structure Elements</h4>
                         <div className="structure-hierarchy">
@@ -139,7 +139,7 @@ export const AISolverResultsPanel: React.FC<AISolverResultsPanelProps> = ({
                 )}
 
                 {/* Relationships */}
-                {content_structure.relationships && content_structure.relationships.length > 0 && (
+                {content_structure?.relationships && content_structure.relationships.length > 0 && (
                     <div className="results-section results-section--relationships">
                         <h4>Relationships</h4>
                         <div className="relationships-list">

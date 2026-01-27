@@ -6,6 +6,8 @@ import { generateSolution, type SolverResult } from "../../services/solverServic
 import { createExecutionPlan, type PlannerResult, type WhiteboardMetadata } from "../../services/plannerService";
 import { generateVisualization, type InterpreterResult, type WhiteboardContext } from "../../services/interpreterService";
 import { checkAndRoute, type FormatCheckerResult } from "../../services/formatCheckerService";
+import { fixCode } from "../../services/codeFixerService";
+import { insertVisualization, type InsertionContext } from "../../services/insertionService";
 import { exportToCanvas } from "../../scene/export";
 import type { ChalkAIElement, NonDeletedChalkAIElement } from "@excalidraw/element/types";
 import type { AppState, BinaryFiles } from "../../types";
@@ -23,6 +25,12 @@ interface AISolverManagerProps {
     aiEnabled?: boolean;
     // Subscribe to lasso end events - returns unsubscribe function
     onLassoEnd?: (callback: (elementIds: string[]) => void) => () => void;
+    // Callback to update the scene with new elements
+    updateScene: (opts: { elements: readonly ChalkAIElement[] }) => void;
+    // Callback to get all current elements
+    getAllElements: () => readonly ChalkAIElement[];
+    // Callback to add files (for images)
+    addFiles?: (files: { id: string; dataURL: string; mimeType: string }[]) => void;
 }
 
 export const AISolverManager: React.FC<AISolverManagerProps> = ({
@@ -32,6 +40,9 @@ export const AISolverManager: React.FC<AISolverManagerProps> = ({
     files,
     aiEnabled = true,
     onLassoEnd,
+    updateScene,
+    getAllElements,
+    addFiles,
 }) => {
     const [showPromptDialog, setShowPromptDialog] = useState(false);
     const [showResultsPanel, setShowResultsPanel] = useState(false);
@@ -171,12 +182,8 @@ export const AISolverManager: React.FC<AISolverManagerProps> = ({
                 );
 
                 if (visualization) {
-                    setInterpreterResult(visualization);
-                    console.log(`[AI Interpreter] Generated (iteration ${visualization.iteration}, confidence: ${visualization.confidence}%)`);
-
-                    // Phase 5: Format check and route
-                    console.log("[Format Checker] Validating and routing...");
-                    const formatCheck = checkAndRoute(visualization, {
+                    let currentVisualization = visualization;
+                    let formatCheck = checkAndRoute(currentVisualization, {
                         existing_element_ids: Array.from(elementsMap.keys()),
                         element_count: elementsMap.size,
                         canvas_bounds: {
@@ -188,9 +195,83 @@ export const AISolverManager: React.FC<AISolverManagerProps> = ({
                         available_space: elementsMap.size > 50 ? "small" : elementsMap.size > 20 ? "medium" : "large",
                     });
 
+                    // Loop for potential fixes (max 3 retries)
+                    // Loop for potential fixes (max 3 retries)
+                    if (!formatCheck.validation.passed) {
+                        const errorDetails = formatCheck.validation.issues_found.map(i => i.description).join(", ");
+                        console.warn(`[Format Checker] Validation failed: ${errorDetails}`);
+
+                        for (let attempt = 1; attempt <= 3; attempt++) {
+                            console.log(`[Code Fixer] Attempt ${attempt}/3 to fix formatting...`);
+
+                            // Determine broken code and format
+                            let brokenCode = "";
+                            const output = currentVisualization.output;
+                            let format: "mermaid" | "kroki" | "excalidraw" = output.type;
+
+                            if (output.type === "mermaid") {
+                                brokenCode = output.code;
+                            } else if (output.type === "kroki") {
+                                brokenCode = output.source_code;
+                            }
+
+                            if (!brokenCode) break; // Can't fix syntax if no code string
+
+                            const fixedCode = await fixCode({
+                                originalPrompt: prompt,
+                                brokenCode,
+                                errorMessage: errorDetails,
+                                format: output.type === "kroki" ? output.format as any : output.type
+                            });
+
+                            if (fixedCode) {
+                                // Apply fix
+                                if (output.type === "mermaid") {
+                                    output.code = fixedCode;
+                                } else if (output.type === "kroki") {
+                                    output.source_code = fixedCode;
+                                }
+
+                                // Re-check
+                                formatCheck = checkAndRoute(currentVisualization, {
+                                    existing_element_ids: Array.from(elementsMap.keys()),
+                                    element_count: elementsMap.size,
+                                    canvas_bounds: { minX: 0, minY: 0, maxX: appState.width, maxY: appState.height },
+                                    available_space: "large",
+                                });
+
+                                if (formatCheck.validation.passed) {
+                                    console.log(`[Code Fixer] Fix successful on attempt ${attempt}`);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    setInterpreterResult(currentVisualization);
+                    console.log(`[AI Interpreter] Generated (iteration ${currentVisualization.iteration}, confidence: ${currentVisualization.confidence}%)`);
+
                     setFormatCheckResult(formatCheck);
-                    console.log(`[Format Checker] Validation: ${formatCheck.validation.passed ? "PASSED" : "FAILED"} (quality: ${formatCheck.validation.quality_score})`);
+                    console.log(`[Format Checker] Final Validation: ${formatCheck.validation.passed ? "PASSED" : "FAILED"} (quality: ${formatCheck.validation.quality_score})`);
                     console.log(`[Format Checker] Route: ${formatCheck.routing.destination} via ${formatCheck.routing.handler}`);
+
+                    // PHASE 6: Insert visualization onto the canvas
+                    if (formatCheck.validation.passed || formatCheck.validation.ready_for_insertion) {
+                        console.log("[Insertion] Starting insertion...");
+                        const insertionContext: InsertionContext = {
+                            updateScene: updateScene as unknown as InsertionContext["updateScene"],
+                            getElements: getAllElements as unknown as InsertionContext["getElements"],
+                            addFiles,
+                        };
+                        const insertionResult = await insertVisualization(
+                            currentVisualization.output,
+                            formatCheck,
+                            insertionContext
+                        );
+                        console.log(`[Insertion] ${insertionResult.success ? "SUCCESS" : "FAILED"} - ${insertionResult.elementsInserted} elements inserted via ${insertionResult.method}`);
+                    } else {
+                        console.warn("[Insertion] Skipped - validation did not pass");
+                    }
                 } else {
                     console.warn("[AI Interpreter] Visualization generation failed");
                 }

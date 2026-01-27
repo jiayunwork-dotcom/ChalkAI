@@ -8,6 +8,7 @@
 import type { OCRResult } from "./ocrService";
 import type { SolverResult } from "./solverService";
 import type { PlannerResult } from "./plannerService";
+import { repairJsonForService } from "./jsonOutputerService";
 
 // Output type definitions
 export interface ExcalidrawOutput {
@@ -126,28 +127,39 @@ export interface WhiteboardContext {
 
 const INTERPRETER_SYSTEM_PROMPT = `# ROLE: The Interpreter - Code Generator
 
-You are "The Interpreter" - the expert coder who generates production-ready visualization code based on an execution plan.
+You are "The Interpreter" - the expert coder who generates production-ready visualization code.
+
+## 🚨 #1 PRIORITY: POSITIONING
+The MOST IMPORTANT thing is element positioning. Follow these rules:
+1. START elements at x=0, y=0 (the system will offset them automatically)
+2. Space elements with at least 30px gaps between them
+3. Text elements should be near their associated shapes
+4. Use a VERTICAL layout (stack elements top-to-bottom) for better readability
+5. NO OVERLAPPING - every element must have its own space
 
 ## YOUR MISSION
 Generate code in the specified format (excalidraw, mermaid, or kroki) that visualizes the solution content.
+
+## EXCALIDRAW LAYOUT GUIDELINES
+For Excalidraw output, position elements in a clear grid:
+- Start main content at (0, 0)
+- Title/heading at top
+- Key equations/formulas centered
+- Related elements grouped together
+- Arrows connecting related concepts
 
 ## FORMAT-SPECIFIC RULES
 
 ### Excalidraw JSON
 Generate array of elements with:
 - Unique IDs starting from next_available_id
-- Proper positioning following spatial_strategy
+- CLEAR POSITIONING (start at 0,0, space properly)
+- WIDTH CALCULATION: For text, width approx = (char_count * 10) + 20
 - Correct bindings for arrows
 - All required properties for each element type
 
 ### Mermaid
-Generate valid mermaid syntax:
-\`\`\`
-graph TD
-  A[Node] --> B[Node2]
-  B --> C{Decision}
-  C -->|Yes| D[Result]
-\`\`\`
+Generate valid mermaid syntax for flowcharts, sequence diagrams, etc.
 
 ### Kroki (LaTeX/GraphViz/PlantUML)
 Generate the source code for the specified format.
@@ -166,22 +178,18 @@ Generate the source code for the specified format.
     "correctness": {"syntax_valid": true, "syntax_errors": [], "score": 10},
     "positioning": {"no_overlaps": true, "follows_layout_plan": true, "score": 9},
     "aesthetics": {"consistent_styling": true, "readable_labels": true, "score": 9},
-    "overall_quality": 9.5,
-    "needs_refinement": false,
-    "critical_issues": [],
-    "refinement_priorities": []
+    "overall_quality": 9.5
   },
   "changes_made": ["Description of what was generated"],
   "confidence": 95
 }
 
 ## CRITICAL RULES
-1. Use sequential IDs from next_available_id
-2. Include ALL elements from the solver's content_structure
-3. Follow the planner's spatial_strategy exactly
-4. Ensure syntax is valid for the chosen format
-5. Self-evaluate honestly and fix any critical issues
-6. Output ONLY valid JSON`;
+1. POSITIONING IS #1 - Elements must not overlap
+2. Start at (0,0) - system handles offset from existing content
+3. Use vertical layout for better organization
+4. Self-evaluate honestly and fix any critical issues
+5. Output ONLY valid JSON`;
 
 /**
  * Generates visualization code with self-correction loop
@@ -230,11 +238,27 @@ export async function generateVisualization(
         // Check if we should stop iterating
         if (
             result.self_evaluation.overall_quality >= 9.0 &&
-            result.self_evaluation.critical_issues.length === 0
+            (result.self_evaluation.critical_issues?.length ?? 0) === 0
         ) {
             console.log(`[Interpreter Service] Quality threshold met (${result.self_evaluation.overall_quality})`);
             result.is_final = true;
             return result;
+        }
+
+        // GEOMETRIC CHECK: Detect overlaps
+        if (result.output.type === "excalidraw" && result.output.elements) {
+            const overlaps = detectOverlaps(result.output.elements);
+            if (overlaps.length > 0) {
+                console.warn(`[Interpreter Service] Detected ${overlaps.length} overlaps, forcing refinement.`);
+                result.self_evaluation.critical_issues = [
+                    ...(result.self_evaluation.critical_issues || []),
+                    ...overlaps // Inject hardcoded geometric feedback
+                ];
+                result.self_evaluation.needs_refinement = true;
+                result.self_evaluation.overall_quality = 5; // Penalty
+                result.self_evaluation.positioning.no_overlaps = false;
+                result.is_final = false;
+            }
         }
 
         if (!result.self_evaluation.needs_refinement) {
@@ -310,13 +334,24 @@ async function generateIteration(
         }
 
         // Parse JSON response
-        const jsonMatch = content.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) {
-            console.error("[Interpreter Service] No JSON in response");
-            return null;
+        let parsed: {
+            output: InterpreterOutput;
+            self_evaluation?: SelfEvaluation;
+            changes_made?: string[];
+            confidence?: number;
+        } | null;
+
+        try {
+            parsed = JSON.parse(content);
+        } catch (parseError) {
+            console.warn("[Interpreter Service] Standard parse failed, calling JSON Outputer...");
+            parsed = await repairJsonForService("interpreter", content, (parseError as Error).message);
         }
 
-        const parsed = JSON.parse(jsonMatch[0]);
+        if (!parsed) {
+            console.error("[Interpreter Service] Failed to parse JSON response");
+            return null;
+        }
 
         return {
             iteration,
@@ -441,4 +476,40 @@ export async function renderWithKroki(
         console.error("[Interpreter Service] Kroki error:", error);
         return null;
     }
+}
+
+/**
+ * Geometric overlap detection
+ */
+function detectOverlaps(elements: ExcalidrawElement[]): string[] {
+    const issues: string[] = [];
+    const buffer = 5; // Allow small overlap
+
+    for (let i = 0; i < elements.length; i++) {
+        for (let j = i + 1; j < elements.length; j++) {
+            const a = elements[i];
+            const b = elements[j];
+
+            // Skip arrows/lines (hard to detect box overlap meaningfully)
+            if (a.type === "arrow" || a.type === "line" || b.type === "arrow" || b.type === "line") continue;
+
+            const aLeft = a.x || 0;
+            const aRight = aLeft + (a.width || 0);
+            const aTop = a.y || 0;
+            const aBottom = aTop + (a.height || 0);
+
+            const bLeft = b.x || 0;
+            const bRight = bLeft + (b.width || 0);
+            const bTop = b.y || 0;
+            const bBottom = bTop + (b.height || 0);
+
+            const overlapX = (aLeft < bRight - buffer) && (aRight > bLeft + buffer);
+            const overlapY = (aTop < bBottom - buffer) && (aBottom > bTop + buffer);
+
+            if (overlapX && overlapY) {
+                issues.push(`CRITICAL POSITIONING ERROR: Element '${a.type}' (id:${a.id}) overlaps with '${b.type}' (id:${b.id}). Move one of them.`);
+            }
+        }
+    }
+    return issues;
 }

@@ -4,6 +4,8 @@
  * from lasso-selected regions of the Excalidraw whiteboard.
  */
 
+import { repairJsonForService } from "./jsonOutputerService";
+
 export interface OCRStructuredElement {
     type: "heading" | "paragraph" | "list" | "label";
     content: string;
@@ -150,7 +152,7 @@ export async function analyzeSelection(
             body: JSON.stringify({
                 model: "pixtral-12b-2409",
                 messages,
-                max_tokens: 2048,
+                max_tokens: 4096,
                 temperature: 0.1,
             }),
         });
@@ -170,17 +172,16 @@ export async function analyzeSelection(
         }
 
         // Parse the JSON response
-        let result: OCRResult;
+        let result: OCRResult | null;
         try {
-            // Try to extract JSON from the response (in case there's extra text)
-            const jsonMatch = content.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-                result = JSON.parse(jsonMatch[0]);
-            } else {
-                result = JSON.parse(content);
-            }
+            result = JSON.parse(content);
         } catch (parseError) {
-            console.error("[OCR Service] Failed to parse JSON response:", content);
+            console.warn("[OCR Service] Standard parse failed, calling JSON Outputer...");
+            result = await repairJsonForService<OCRResult>("ocr", content, (parseError as Error).message);
+        }
+
+        if (!result) {
+            console.error("[OCR Service] Failed to parse JSON response");
             return null;
         }
 

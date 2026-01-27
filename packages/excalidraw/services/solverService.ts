@@ -5,6 +5,7 @@
  */
 
 import type { OCRResult } from "./ocrService";
+import { repairJsonForService } from "./jsonOutputerService";
 
 // Solution structure interfaces
 export interface DomainExpertise {
@@ -187,7 +188,7 @@ Please analyze the whiteboard content and provide a comprehensive solution to th
             body: JSON.stringify({
                 model: "mistral-large-latest",
                 messages,
-                max_tokens: 4096,
+                max_tokens: 8192,
                 temperature: 0.3,
             }),
         });
@@ -207,17 +208,16 @@ Please analyze the whiteboard content and provide a comprehensive solution to th
         }
 
         // Parse the JSON response
-        let result: SolverResult;
+        let result: SolverResult | null;
         try {
-            // Try to extract JSON from the response (in case there's extra text)
-            const jsonMatch = content.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-                result = JSON.parse(jsonMatch[0]);
-            } else {
-                result = JSON.parse(content);
-            }
+            result = JSON.parse(content);
         } catch (parseError) {
-            console.error("[Solver Service] Failed to parse JSON response:", content);
+            console.warn("[Solver Service] Standard parse failed, calling JSON Outputer...");
+            result = await repairJsonForService<SolverResult>("solver", content, (parseError as Error).message);
+        }
+
+        if (!result) {
+            console.error("[Solver Service] Failed to parse JSON response");
             return null;
         }
 

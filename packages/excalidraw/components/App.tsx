@@ -2207,6 +2207,8 @@ class App extends React.Component<AppProps, AppState> {
                             files={this.files}
                             aiEnabled
                             onLassoEnd={(cb) => this.onLassoEndEmitter.on(cb)}
+                            updateScene={(opts) => this.updateScene({ elements: opts.elements, captureUpdate: CaptureUpdateAction.IMMEDIATELY })}
+                            getAllElements={() => this.scene.getNonDeletedElements()}
                           />
                         )}
                       </ChalkAIActionManagerContext.Provider>

@@ -6,6 +6,7 @@
 
 import type { OCRResult } from "./ocrService";
 import type { SolverResult } from "./solverService";
+import { repairJsonForService } from "./jsonOutputerService";
 
 // Execution Plan interfaces
 export interface ExecutionPlan {
@@ -202,17 +203,17 @@ ${userPrompt}
 Answer: ${solverResult.solution.answer}
 
 Key Points:
-${solverResult.solution.key_points.map((p) => `- ${p}`).join("\n")}
+${solverResult.solution.key_points?.map((p) => `- ${p}`).join("\\n") || "- No key points provided"}
 
 Content Structure:
-- Main Elements: ${solverResult.content_structure.main_elements.join(", ")}
-- Hierarchy: ${solverResult.content_structure.hierarchy}
-- Relationships: ${JSON.stringify(solverResult.content_structure.relationships)}
+- Main Elements: ${solverResult.content_structure?.main_elements?.join(", ") || "N/A"}
+- Hierarchy: ${solverResult.content_structure?.hierarchy || "N/A"}
+- Relationships: ${JSON.stringify(solverResult.content_structure?.relationships || [])}
 
 Visualization Hints:
-- Emphasis: ${solverResult.visualization_hints.suggested_emphasis.join(", ")}
-- Important Flows: ${solverResult.visualization_hints.important_flows.join(", ")}
-- Groupings: ${solverResult.visualization_hints.groupings.join(", ")}
+- Emphasis: ${solverResult.visualization_hints?.suggested_emphasis?.join(", ") || "N/A"}
+- Important Flows: ${solverResult.visualization_hints?.important_flows?.join(", ") || "N/A"}
+- Groupings: ${solverResult.visualization_hints?.groupings?.join(", ") || "N/A"}
 
 ## Whiteboard State:
 - Existing Elements: ${whiteboardMetadata.existing_elements_count}
@@ -246,7 +247,7 @@ Visualization Hints:
             body: JSON.stringify({
                 model: "mistral-large-latest",
                 messages,
-                max_tokens: 4096,
+                max_tokens: 8192,
                 temperature: 0.2,
             }),
         });
@@ -266,16 +267,16 @@ Visualization Hints:
         }
 
         // Parse JSON response
-        let result: PlannerResult;
+        let result: PlannerResult | null;
         try {
-            const jsonMatch = content.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-                result = JSON.parse(jsonMatch[0]);
-            } else {
-                result = JSON.parse(content);
-            }
+            result = JSON.parse(content);
         } catch (parseError) {
-            console.error("[Planner Service] Failed to parse JSON:", content);
+            console.warn("[Planner Service] Standard parse failed, calling JSON Outputer...");
+            result = await repairJsonForService<PlannerResult>("planner", content, (parseError as Error).message);
+        }
+
+        if (!result) {
+            console.error("[Planner Service] Failed to parse JSON response");
             return null;
         }
 
