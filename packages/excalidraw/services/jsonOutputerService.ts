@@ -1,10 +1,12 @@
 /**
  * JSON Outputer Service
- * 
+ *
  * A centralized AI coordinator that handles JSON parsing failures across the pipeline.
  * It knows the expected schema for each service and uses Mistral to intelligently
  * extract or repair the JSON when standard parsing fails.
  */
+
+import { postMistralChatCompletion } from "./aiGateway";
 
 interface ServiceSchema {
     description: string;
@@ -78,21 +80,9 @@ export async function repairJsonForService<T>(
         }
     }
 
-    // Call Mistral to repair
-    const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-    if (!apiKey) {
-        console.error("[JSON Outputer] Missing API key");
-        return null;
-    }
-
+    // Call the AI gateway (the private Mistral key stays server-side) to repair
     try {
-        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
+        const response = await postMistralChatCompletion({
                 model: "mistral-large-latest",
                 messages: [
                     {
@@ -118,8 +108,7 @@ ${rawContent.substring(0, 15000)}` // Limit context
                 max_tokens: 4096,
                 temperature: 0.1,
                 response_format: { type: "json_object" }
-            }),
-        });
+            });
 
         if (!response.ok) {
             console.error(`[JSON Outputer] API error: ${response.status}`);

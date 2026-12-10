@@ -6,6 +6,8 @@
  * falling back to a different format.
  */
 
+import { postMistralChatCompletion } from "./aiGateway";
+
 interface FixerInput {
   originalPrompt: string;
   brokenCode: string;
@@ -47,13 +49,6 @@ You MUST respond with valid JSON:
  * Attempts to fix broken code using Mistral API
  */
 export async function fixCode(input: FixerInput): Promise<string | null> {
-  const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-
-  if (!apiKey) {
-    console.error("[Code Fixer] Missing API key");
-    return null;
-  }
-
   try {
     console.log(
       `[Code Fixer] Attempting to fix ${input.format} error: ${input.errorMessage}`,
@@ -83,18 +78,11 @@ Please fix this code so it parses correctly.`,
       },
     ];
 
-    const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "mistral-large-latest",
-        messages,
-        max_tokens: 4096,
-        temperature: 0.1, // Low temp for precision
-      }),
+    const response = await postMistralChatCompletion({
+      model: "mistral-large-latest",
+      messages,
+      max_tokens: 4096,
+      temperature: 0.1, // Low temp for precision
     });
 
     if (!response.ok) {

@@ -13,6 +13,7 @@
 *.log
 *.tgz
 build
+build-sourcemaps
 dist
 firebase
 logs

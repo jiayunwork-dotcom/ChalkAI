@@ -6,6 +6,7 @@
 
 import type { OCRResult } from "./ocrService";
 import { repairJsonForService } from "./jsonOutputerService";
+import { postMistralChatCompletion } from "./aiGateway";
 
 // Solution structure interfaces
 export interface DomainExpertise {
@@ -133,15 +134,6 @@ export async function generateSolution(
     ocrData: OCRResult,
     userPrompt: string,
 ): Promise<SolverResult | null> {
-    const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-
-    if (!apiKey) {
-        console.error(
-            "[Solver Service] Missing VITE_APP_MISTRAL_API_KEY in environment",
-        );
-        return null;
-    }
-
     try {
         // Build context from OCR data
         const ocrContext = `
@@ -177,20 +169,13 @@ Please analyze the whiteboard content and provide a comprehensive solution to th
             },
         ];
 
-        console.log("[Solver Service] Sending request to Mistral API...");
+        console.log("[Solver Service] Sending request to ChalkAI AI gateway...");
 
-        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: "mistral-large-latest",
-                messages,
-                max_tokens: 8192,
-                temperature: 0.3,
-            }),
+        const response = await postMistralChatCompletion({
+            model: "mistral-large-latest",
+            messages,
+            max_tokens: 8192,
+            temperature: 0.3,
         });
 
         if (!response.ok) {

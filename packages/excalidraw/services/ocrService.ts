@@ -5,6 +5,7 @@
  */
 
 import { repairJsonForService } from "./jsonOutputerService";
+import { postMistralChatCompletion } from "./aiGateway";
 
 export interface OCRStructuredElement {
     type: "heading" | "paragraph" | "list" | "label";
@@ -107,15 +108,6 @@ export async function analyzeSelection(
     imageBase64: string,
     userPrompt?: string,
 ): Promise<OCRResult | null> {
-    const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-
-    if (!apiKey) {
-        console.error(
-            "[OCR Service] Missing VITE_APP_MISTRAL_API_KEY in environment",
-        );
-        return null;
-    }
-
     try {
         const messages = [
             {
@@ -141,20 +133,15 @@ export async function analyzeSelection(
             },
         ];
 
-        console.log("[OCR Service] Sending request to Mistral vision API...");
+        console.log("[OCR Service] Sending request to ChalkAI AI gateway...");
 
-        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: "pixtral-12b-2409",
-                messages,
-                max_tokens: 4096,
-                temperature: 0.1,
-            }),
+        // The private Mistral credential is held by the AI backend; the
+        // browser request carries no API key.
+        const response = await postMistralChatCompletion({
+            model: "pixtral-12b-2409",
+            messages,
+            max_tokens: 4096,
+            temperature: 0.1,
         });
 
         if (!response.ok) {

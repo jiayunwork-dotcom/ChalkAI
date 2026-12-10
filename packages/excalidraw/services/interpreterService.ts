@@ -9,6 +9,7 @@ import type { OCRResult } from "./ocrService";
 import type { SolverResult } from "./solverService";
 import type { PlannerResult } from "./plannerService";
 import { repairJsonForService } from "./jsonOutputerService";
+import { postMistralChatCompletion } from "./aiGateway";
 
 // Output type definitions
 export interface ExcalidrawOutput {
@@ -202,13 +203,6 @@ export async function generateVisualization(
     userPrompt: string,
     maxIterations: number = 3,
 ): Promise<InterpreterResult | null> {
-    const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-
-    if (!apiKey) {
-        console.error("[Interpreter Service] Missing VITE_APP_MISTRAL_API_KEY");
-        return null;
-    }
-
     let currentIteration = 1;
     let previousResult: InterpreterResult | null = null;
 
@@ -216,7 +210,6 @@ export async function generateVisualization(
         console.log(`[Interpreter Service] Iteration ${currentIteration}/${maxIterations}`);
 
         const result = await generateIteration(
-            apiKey,
             ocrData,
             solverResult,
             plannerResult,
@@ -282,7 +275,6 @@ export async function generateVisualization(
 }
 
 async function generateIteration(
-    apiKey: string,
     ocrData: OCRResult,
     solverResult: SolverResult,
     plannerResult: PlannerResult,
@@ -307,18 +299,11 @@ async function generateIteration(
             { role: "user", content: inputContext },
         ];
 
-        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: "mistral-large-latest",
-                messages,
-                max_tokens: 8192,
-                temperature: 0.2,
-            }),
+        const response = await postMistralChatCompletion({
+            model: "mistral-large-latest",
+            messages,
+            max_tokens: 8192,
+            temperature: 0.2,
         });
 
         if (!response.ok) {

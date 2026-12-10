@@ -7,6 +7,7 @@
 import type { OCRResult } from "./ocrService";
 import type { SolverResult } from "./solverService";
 import { repairJsonForService } from "./jsonOutputerService";
+import { postMistralChatCompletion } from "./aiGateway";
 
 // Execution Plan interfaces
 export interface ExecutionPlan {
@@ -187,13 +188,6 @@ export async function createExecutionPlan(
     whiteboardMetadata: WhiteboardMetadata,
     userPrompt: string,
 ): Promise<PlannerResult | null> {
-    const apiKey = import.meta.env.VITE_APP_MISTRAL_API_KEY;
-
-    if (!apiKey) {
-        console.error("[Planner Service] Missing VITE_APP_MISTRAL_API_KEY");
-        return null;
-    }
-
     try {
         const inputContext = `
 ## User Request:
@@ -238,18 +232,11 @@ Visualization Hints:
 
         console.log("[Planner Service] Creating execution plan...");
 
-        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: "mistral-large-latest",
-                messages,
-                max_tokens: 8192,
-                temperature: 0.2,
-            }),
+        const response = await postMistralChatCompletion({
+            model: "mistral-large-latest",
+            messages,
+            max_tokens: 8192,
+            temperature: 0.2,
         });
 
         if (!response.ok) {

@@ -12,6 +12,7 @@ import { safelyParseJSON } from "@excalidraw/common";
 import type { ChalkAIImperativeAPI } from "@excalidraw/excalidraw/types";
 
 import { TTDIndexedDBAdapter } from "../data/TTDStorage";
+import { buildPublicAIBackendURL } from "@excalidraw/excalidraw/services/aiGateway";
 
 export const AIComponents = ({
   excalidrawAPI,
@@ -41,9 +42,9 @@ export const AIComponents = ({
           const textFromFrameChildren = getTextFromElements(children);
 
           const response = await fetch(
-            `${
-              import.meta.env.VITE_APP_AI_BACKEND
-            }/v1/ai/diagram-to-code/generate`,
+            buildPublicAIBackendURL(
+              "/v1/ai/diagram-to-code/generate",
+            ),
             {
               method: "POST",
               headers: {
@@ -106,9 +107,9 @@ export const AIComponents = ({
           const { onChunk, onStreamCreated, signal, messages } = props;
 
           const result = await TTDStreamFetch({
-            url: `${
-              import.meta.env.VITE_APP_AI_BACKEND
-            }/v1/ai/text-to-diagram/chat-streaming`,
+            url: buildPublicAIBackendURL(
+              "/v1/ai/text-to-diagram/chat-streaming",
+            ),
             messages,
             onChunk,
             onStreamCreated,
