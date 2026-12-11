@@ -7,6 +7,8 @@ const { sassPlugin } = require("esbuild-sass-plugin");
 
 const { parseEnvVariables } = require("../packages/excalidraw/env.cjs");
 
+const { relocateDevCssSourceMap } = require("./cssSourceMap.cjs");
+
 const ENV_VARS = {
   development: {
     ...parseEnvVariables(`${__dirname}/../.env.development`),
@@ -121,4 +123,15 @@ const createESMRawBuild = async () => {
 
 (async () => {
   await createESMRawBuild();
+
+  // Make dist/dev/index.css.map relocatable and self-contained inside the
+  // npm tarball: stable repository-relative source ids, original source
+  // contents, shipped Sass files and a checksum manifest for the pack guard.
+  const relocation = relocateDevCssSourceMap({
+    repoRoot: path.resolve(__dirname, ".."),
+    packageDir: path.resolve(__dirname, "../packages/excalidraw"),
+  });
+  console.info(
+    `[buildPackage] Relocated dev CSS source map: ${relocation.uniqueSourceCount} unique Sass sources (${relocation.sourceEntries} map entries)`,
+  );
 })();
